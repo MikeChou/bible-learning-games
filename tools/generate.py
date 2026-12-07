@@ -1,0 +1,93 @@
+"""由知識資料庫自動產生題目（只使用通過驗證的資料）。
+
+用法：python3 tools/generate.py
+輸入：data/knowledge_matthew.json、data/verify_report.json
+輸出：data/questions_matthew.json
+"""
+import json
+import random
+
+SECTIONS = [  # 規格 3.3 關卡結構
+    (1, 4, "降生與預備"), (5, 7, "登山寶訓"), (8, 10, "神蹟與差遣"),
+    (11, 13, "反對與天國比喻"), (14, 18, "門徒的訓練"),
+    (19, 25, "往耶路撒冷"), (26, 28, "受難與復活"),
+]
+# 經文定位計分：依與正確章節的距離
+LOCATE_SCORING = {"0": 100, "1": 60, "2": 30, "else": 0}
+
+
+def section_of(ch):
+    for i, (a, b, name) in enumerate(SECTIONS, 1):
+        if a <= ch <= b:
+            return i, name
+    raise ValueError(ch)
+
+
+def main():
+    kb = json.load(open("data/knowledge_matthew.json", encoding="utf-8"))
+    rep = json.load(open("data/verify_report.json", encoding="utf-8"))
+    ok = {x["id"]: x for x in rep["results"] if x["passed"]}
+    recs = [r for r in kb["records"] if r["id"] in ok]
+
+    locate = []
+    for r in recs:
+        if r["type"] not in ("event", "verse"):
+            continue  # 人物、地點出現在多章，不適合單一章節定位
+        ch = r["ref"][0]
+        sec, sec_name = section_of(ch)
+        prompt = r["title"] if r["type"] == "event" else ok[r["id"]]["verse_text"]
+        locate.append({
+            "qid": "LOC-" + r["id"], "game": "locate", "source": r["id"],
+            "prompt": prompt, "answer_chapter": ch, "ref": ok[r["id"]]["ref"],
+            "section": sec, "section_name": sec_name,
+            "difficulty": r["difficulty"], "explanation": r.get("note", ""),
+            "confusable": r.get("confusable", []),
+        })
+
+    # 事件排序：每組 5 個不同章節的事件
+    events = [r for r in recs if r["type"] == "event"]
+    rng = random.Random(20261207)
+    order = []
+    # 全書組：每組從不同關卡抽事件，確保涵蓋全書
+    by_sec = {}
+    for e in events:
+        by_sec.setdefault(section_of(e["ref"][0])[0], []).append(e)
+    for s in by_sec.values():
+        rng.shuffle(s)
+    for n in range(8):
+        secs = rng.sample(sorted(by_sec), 5)
+        pick = []
+        for s in secs:
+            cands = [e for e in by_sec[s] if e["ref"][0] not in {p["ref"][0] for p in pick}]
+            pick.append(cands[n % len(cands)])
+        pick.sort(key=lambda e: (e["ref"][0], e["ref"][1]))
+        order.append({
+            "qid": f"ORD-{n + 1:02d}", "game": "order", "scope": "全書",
+            "items": [{"source": e["id"], "title": e["title"],
+                       "ref": ok[e["id"]]["ref"]} for e in pick],
+            "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
+        })
+    # 關卡組：同一關卡內至少 4 個不同章節事件時出題
+    for s, evs in sorted(by_sec.items()):
+        uniq = {}
+        for e in sorted(evs, key=lambda e: (e["ref"][0], e["ref"][1])):
+            uniq.setdefault(e["ref"][0], e)
+        if len(uniq) >= 4:
+            pick = list(uniq.values())[:5]
+            order.append({
+                "qid": f"ORD-S{s}", "game": "order", "scope": SECTIONS[s - 1][2],
+                "items": [{"source": e["id"], "title": e["title"],
+                           "ref": ok[e["id"]]["ref"]} for e in pick],
+                "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
+            })
+
+    out = {"book": kb["book"], "kb_version": kb["version"],
+           "locate_scoring": LOCATE_SCORING, "sections": SECTIONS,
+           "locate": locate, "order": order}
+    json.dump(out, open("data/questions_matthew.json", "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    print(f"經文定位 {len(locate)} 題；事件排序 {len(order)} 組")
+
+
+if __name__ == "__main__":
+    main()
