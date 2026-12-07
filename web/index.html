@@ -521,7 +521,7 @@ function leaderSetup(){
       <select id="g"><option value="locate" ${c.game==="locate"?"selected":""}>經文定位（這是第幾章？）</option>
         <option value="order" ${c.game==="order"?"selected":""}>事件排序</option></select>
       <label>範圍</label>
-      <select id="sc0">${SCOPES.map(sc => `<option value="${sc.key}" ${sc.key===c.scope?"selected":""}>${esc(sc.name)}（第 ${sc.range[0]}–${sc.range[1]} 章）</option>`).join("")}</select>
+      <select id="sc0"></select>
       <label>題數</label><input id="n" type="number" min="1" max="30" value="${c.count}">
       <label>組數</label><input id="m" type="number" min="1" max="6" value="${c.teams}">
       <label>計時</label>
@@ -539,7 +539,15 @@ function leaderSetup(){
   const pool = () => leaderCfg.game==="locate"
     ? DATA.locate.filter(q => q.ch>=leaderCfg.from && q.ch<=leaderCfg.to)
     : DATA.order.filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
-  const upd = () => { const p = read(); $("#avail").textContent = `這個範圍有 ${p.length} ${leaderCfg.game==="locate"?"題":"組"}可用。`; $("#go").disabled = !p.length; };
+  /* 範圍選單依玩法重建：顯示各段可用題數；沒有題目的段落停用，原選擇不可用時改回全書 */
+  const fillScopes = () => {
+    const g = $("#g").value, unit = g==="locate" ? "題" : "組", cur = $("#sc0").value || c.scope;
+    const n = sc => g==="locate" ? locateIn(sc).length : orderIn(sc).length;
+    const ok = SCOPES.some(sc => sc.key===cur && n(sc)) ? cur : "all";
+    $("#sc0").innerHTML = SCOPES.map(sc => `<option value="${sc.key}" ${sc.key===ok?"selected":""} ${n(sc)?"":"disabled"}>${esc(sc.name)}（第 ${sc.range[0]}–${sc.range[1]} 章，${n(sc)?`${n(sc)} ${unit}`:"沒有題目"}）</option>`).join("");
+  };
+  fillScopes();
+  const upd = () => { fillScopes(); const p = read(); $("#avail").textContent = `這個範圍有 ${p.length} ${leaderCfg.game==="locate"?"題":"組"}可用。`; $("#go").disabled = !p.length; };
   app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
   $("#go").onclick = () => { const p = read(); sfx.unlock(); leaderPlay(shuffle(p).slice(0, leaderCfg.count)); };
 }
