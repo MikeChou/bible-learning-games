@@ -1,0 +1,14 @@
+# 網頁測試腳本（Playwright，Python）
+
+需先執行 `python3 tools/build_web.py` 產生 web/index.html；截圖存到 tests/out/（不入 repo）。
+所有腳本的第一個參數是 index.html 的**絕對路徑**。
+
+| 腳本 | 測什麼 |
+|---|---|
+| t_setup.py | 帶領者設定頁各欄位可點、可改（手機 390px／桌面 1200px） |
+| t_avail.py | 帶領者範圍選單：兩種玩法 × 全書＋7 段的可用題數與「開始」狀態 |
+| t_sim.py `<路徑> new` | 模擬瀏覽器預設白色欄位文字（深色系統主題），檢查欄位文字仍為深色（D-030） |
+| t_turn.py | 帶領者輪流作答（D-034）：作答遮住、公布後算分與鎖定、每題換組先答、時間到自動送出、未動卡片＝沒有作答、範圍題數不足提示 |
+| t_shots.py | 帶領者畫面截圖、橫向溢出、JS 錯誤 |
+
+例：`mkdir -p tests/out && python3 tests/t_turn.py "$PWD/web/index.html"`
