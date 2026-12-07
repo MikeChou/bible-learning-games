@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/500.css">
 <style>
 :root{
+  color-scheme:light;
   --paper:#F3F5F4; --card:#FFFFFF; --ink:#1D2733; --muted:#5B6672; --line:#D5DBDA;
   --hit:#2E7D5B; --near:#B8860B; --miss:#A3404A;
   --s1:#5E8C6A; --s2:#3F78A8; --s3:#7A63A8; --s4:#B07A2E; --s5:#3D7E7E; --s6:#8E4E6A; --s7:#4A4F7A;
@@ -119,7 +120,8 @@ body.leader{--fs-frag:clamp(2rem,5.4vw,3.6rem);font-size:19px}
 body.leader .wrap{max-width:1280px}
 body.leader header.top{max-width:1280px}
 .form{display:grid;grid-template-columns:max-content 1fr;gap:14px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:620px}
-.form select,.form input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.form select,.form input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.form input[type=checkbox]{accent-color:var(--ink)}
 .form>*{min-width:0}.form select{max-width:100%}
 .teams{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .team{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px}
@@ -128,7 +130,8 @@ body.leader header.top{max-width:1280px}
 .team .aw{display:flex;gap:4px;margin-top:6px}
 .team .aw button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:4px 0;font-size:.85rem}
 .team .ans{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.85rem;color:var(--muted)}
-.team .ans select{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+.team .ans select{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.team .ans select:disabled{opacity:.55}
 .team .gain{font-size:1rem;font-weight:600}.team .gain.hit{color:var(--hit)}.team .gain.near{color:var(--near)}.team .gain.miss{color:var(--miss)}
 .timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
 .timer i{display:block;height:100%;background:var(--ink);width:100%;transition:width 1s linear}
