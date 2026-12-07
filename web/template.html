@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>馬太福音・這是第幾章？</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/500.css">
+<style>
+:root{
+  --paper:#F3F5F4; --card:#FFFFFF; --ink:#1D2733; --muted:#5B6672; --line:#D5DBDA;
+  --hit:#2E7D5B; --near:#B8860B; --miss:#A3404A;
+  --s1:#5E8C6A; --s2:#3F78A8; --s3:#7A63A8; --s4:#B07A2E; --s5:#3D7E7E; --s6:#8E4E6A; --s7:#4A4F7A;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --fs-frag:clamp(1.6rem,4.6vw,2.6rem);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--s2);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 64px}
+header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:960px;margin:0 auto}
+.brand{font-family:var(--serif);font-size:1.35rem;letter-spacing:.04em;background:none;border:0;padding:0}
+.brand small{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-left:.6em;letter-spacing:0}
+.modes{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.modes button{border:0;background:none;padding:6px 16px;border-radius:999px;font-size:.95rem}
+.modes button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* ---------- 章節條：本遊戲的招牌 ---------- */
+.strip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:8px 0 4px}
+.strip .sec-label{grid-row:1;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;border-bottom:3px solid var(--c)}
+.cell{grid-row:2;aspect-ratio:3/4;min-height:38px;border:1px solid var(--line);background:var(--card);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:.9rem;position:relative;padding:0}
+.cell:hover:not(:disabled){border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.cell:disabled{cursor:default}
+.cell.dim{opacity:.35}
+.cell.correct{background:var(--hit);border-color:var(--hit);color:#fff;font-weight:600}
+.cell.picked{box-shadow:0 0 0 3px var(--ink) inset}
+.cell.picked.correct{box-shadow:0 0 0 3px #fff inset}
+.cell .m{position:absolute;left:3px;right:3px;bottom:3px;height:4px;border-radius:2px;background:var(--c);opacity:var(--o,0)}
+@media (max-width:640px){
+  .strip{grid-template-columns:repeat(14,1fr)}
+  .strip .sec-label{display:none}
+  .cell{grid-row:auto;aspect-ratio:auto;min-height:0;height:40px;font-size:.85rem}
+  .brand small{display:none}
+  header.top{padding:14px 16px}
+  .wrap{padding:0 16px 48px}
+}
+
+/* ---------- 題目 ---------- */
+.progress{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:20px 0 8px;font-variant-numeric:tabular-nums}
+.frag{font-family:var(--serif);font-weight:500;font-size:var(--fs-frag);line-height:1.55;margin:28px 0 32px;max-width:24em;text-wrap:balance}
+.frag::before{content:"「"}.frag::after{content:"」"}
+.score{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;margin:16px 0 20px;font-variant-numeric:tabular-nums}
+.score small{font-size:.45em;color:var(--muted);font-weight:400}
+.ask{font-size:1rem;color:var(--muted);margin:0 0 4px}
+
+.reveal{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-top:22px;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.verdict{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.verdict .pts{font-size:1.8rem;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict .pts.hit{color:var(--hit)}.verdict .pts.near{color:var(--near)}.verdict .pts.miss{color:var(--miss)}
+.ref{font-weight:600}
+.ctx{font-family:var(--serif);line-height:1.9;margin:14px 0 0;padding-left:14px;border-left:3px solid var(--line)}
+.ctx p{margin:0 0 4px}
+.ctx sup{font-family:var(--sans);color:var(--muted);font-size:.7rem;margin-right:3px}
+.ctx mark{background:color-mix(in srgb,var(--near) 22%,transparent);color:inherit;padding:0 1px}
+.ctx .other{color:var(--muted)}
+.note{margin-top:14px;padding:10px 14px;background:color-mix(in srgb,var(--s2) 7%,#fff);border-radius:6px;font-size:.95rem}
+.note b{color:var(--s2);margin-right:.5em}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 22px;border-radius:8px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* ---------- 首頁 ---------- */
+.hero{padding:28px 0 8px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,6vw,3.2rem);margin:0;line-height:1.2}
+.hero p{color:var(--muted);margin:10px 0 0;max-width:34em}
+h2{font-size:1.05rem;margin:36px 0 10px}
+.levels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.level{text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:12px 14px}
+.level:hover{border-color:var(--c)}
+.level .n{display:block;font-weight:600}
+.level .r{display:block;color:var(--muted);font-size:.85rem}
+.level.whole{--c:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.legend{color:var(--muted);font-size:.85rem;margin-top:6px}
+
+/* ---------- 事件排序 ---------- */
+.cards{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ocard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 10px 10px 6px;touch-action:none;user-select:none}
+.ocard.dragging{box-shadow:0 8px 24px rgba(29,39,51,.18);border-color:var(--ink);position:relative;z-index:2}
+.handle{width:28px;align-self:stretch;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;border:0;background:none;font-size:1.2rem}
+.ocard .t{flex:1;font-family:var(--serif);font-size:1.15rem;line-height:1.5}
+.ocard .mv{display:flex;flex-direction:column;gap:2px}
+.ocard .mv button{border:1px solid var(--line);background:var(--paper);border-radius:4px;width:34px;height:24px;padding:0;line-height:1}
+.ocard .tag{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.ocard.ok{border-color:var(--hit);background:color-mix(in srgb,var(--hit) 8%,#fff)}
+.ocard.bad{border-color:var(--miss);background:color-mix(in srgb,var(--miss) 6%,#fff)}
+.ocard .letter{font-weight:700;width:28px;text-align:center}
+
+/* ---------- 帶領者模式 ---------- */
+body.leader{--fs-frag:clamp(2rem,5.4vw,3.6rem);font-size:19px}
+body.leader .wrap{max-width:1280px}
+body.leader header.top{max-width:1280px}
+.form{display:grid;grid-template-columns:max-content 1fr;gap:14px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:620px}
+.form select,.form input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.teams{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.team{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px}
+.team .nm{font-weight:600}
+.team .sc{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.team .aw{display:flex;gap:4px;margin-top:6px}
+.team .aw button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:4px 0;font-size:.85rem}
+.timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
+.timer i{display:block;height:100%;background:var(--ink);width:100%;transition:width 1s linear}
+.timer.out i{background:var(--miss)}
+.empty{color:var(--muted);padding:24px 0}
+.list{list-style:none;padding:0;margin:0}
+.list li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:baseline}
+.list .f{font-family:var(--serif);flex:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="home">馬太福音<small>這是第幾章？</small></button>
+  <div class="modes" role="group" aria-label="模式">
+    <button data-mode="solo" aria-pressed="true">個人</button>
+    <button data-mode="leader" aria-pressed="false">帶領者</button>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s, el=document) => el.querySelector(s);
+const app = $("#app");
+const N = DATA.chapters;
+const secOf = ch => DATA.sections.findIndex(([a,b]) => ch>=a && ch<=b) + 1;
+const secColor = i => `var(--s${i})`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
+
+/* ---------- 本機紀錄（只存在這個瀏覽器） ---------- */
+const store = {
+  get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return {}; } },
+  set(v){ try{ localStorage.setItem("mt-ch-game", JSON.stringify(v)); }catch(e){} },
+};
+let rec = Object.assign({ seen:{}, wrong:[] }, store.get());
+function record(q, pts){
+  const s = rec.seen[q.ch] || {n:0, sum:0};
+  s.n++; s.sum += pts; rec.seen[q.ch] = s;
+  rec.wrong = rec.wrong.filter(id => id !== q.id);
+  if (pts < 100) rec.wrong.push(q.id);
+  store.set(rec);
+}
+
+/* ---------- 章節條 ---------- */
+function strip({onPick, mastery=false, range=[1,N]}={}){
+  const el = document.createElement("div");
+  el.className = "strip";
+  el.setAttribute("role","group"); el.setAttribute("aria-label","第 1 到 28 章");
+  DATA.sections.forEach(([a,b,name],i) => {
+    const l = document.createElement("div");
+    l.className = "sec-label"; l.textContent = name;
+    l.style.gridColumn = `${a} / ${b+1}`; l.style.setProperty("--c", secColor(i+1));
+    el.append(l);
+  });
+  for (let ch=1; ch<=N; ch++){
+    const b = document.createElement("button");
+    b.className = "cell"; b.dataset.ch = ch; b.textContent = ch;
+    b.style.setProperty("--c", secColor(secOf(ch)));
+    b.setAttribute("aria-label", `第 ${ch} 章`);
+    if (ch<range[0] || ch>range[1]) b.classList.add("dim");
+    if (mastery){
+      const s = rec.seen[ch]; b.disabled = true;
+      const m = document.createElement("span"); m.className="m";
+      if (s){ m.style.setProperty("--o", (0.25 + 0.75*s.sum/(s.n*100)).toFixed(2));
+        b.title = `第 ${ch} 章：答過 ${s.n} 次，平均 ${Math.round(s.sum/s.n)} 分`; }
+      b.append(m);
+    } else if (onPick) b.onclick = () => onPick(ch);
+    el.append(b);
+  }
+  return el;
+}
+function markStrip(el, correct, picked){
+  el.querySelectorAll(".cell").forEach(c => {
+    const ch = +c.dataset.ch; c.disabled = true;
+    if (ch === correct) c.classList.add("correct");
+    if (ch === picked) c.classList.add("picked");
+    if (ch !== correct && ch !== picked) c.classList.add("dim");
+  });
+}
+
+/* ---------- 揭曉：出處、前後文、說明 ---------- */
+function revealHTML(q){
+  const ctx = q.ctx.map(x => {
+    if (x.v !== q.v) return `<p class="other"><sup>${x.v}</sup>${esc(x.t)}</p>`;
+    const [a,b] = q.hl;
+    return `<p><sup>${x.v}</sup>${esc(x.t.slice(0,a))}<mark>${esc(x.t.slice(a,b))}</mark>${esc(x.t.slice(b))}</p>`;
+  }).join("");
+  const note = q.note ? `<div class="note"><b>說明</b>${esc(q.note)}</div>` : "";
+  const ext = q.ext ? `<div class="note"><b>說明（經外）</b>${esc(q.ext)}</div>` : "";
+  return `<div class="ctx">${ctx}</div>${note}${ext}`;
+}
+
+/* ======================= 個人模式 ======================= */
+function soloHome(){
+  setMode("solo");
+  const levels = DATA.sections.map(([a,b,name],i) => {
+    const n = DATA.locate.filter(q => q.ch>=a && q.ch<=b).length;
+    return `<button class="level" style="--c:${secColor(i+1)}" data-sec="${i+1}">
+      <span class="n">${esc(name)}</span><span class="r">第 ${a}–${b} 章，${n} 題</span></button>`;
+  }).join("");
+  const nw = rec.wrong.filter(id => DATA.locate.some(q => q.id===id)).length;
+  app.innerHTML = `
+    <section class="hero">
+      <h1>讀一句，猜一章。</h1>
+      <p>每題是一段馬太福音的原文。點下你認為它在的章節：猜中得 100 分，差一章 60 分，差兩章 30 分。</p>
+    </section>
+    <h2>經文定位</h2>
+    <div class="levels">${levels}
+      <button class="level whole" data-whole><span class="n">全書挑戰</span><span class="r">從 28 章隨機抽 10 題</span></button>
+    </div>
+    <h2>其他練習</h2>
+    <div class="row">
+      <button class="btn ghost" data-order>事件排序（${DATA.order.length} 組）</button>
+      <button class="btn ghost" data-wrong ${nw?"":"disabled"}>錯題本（${nw} 題）</button>
+    </div>
+    <h2>我的熟練度</h2>
+    <div id="mastery"></div>
+    <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>`;
+  $("#mastery").append(strip({mastery:true}));
+  app.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => {
+    const [a,c] = DATA.sections[b.dataset.sec-1];
+    playLocate(shuffle(DATA.locate.filter(q => q.ch>=a && q.ch<=c)).slice(0,10), DATA.sections[b.dataset.sec-1][2], [a,c]);
+  });
+  $("[data-whole]").onclick = () => playLocate(shuffle(DATA.locate).slice(0,10), "全書挑戰");
+  $("[data-order]").onclick = () => playOrder(shuffle(DATA.order));
+  $("[data-wrong]").onclick = () => playLocate(shuffle(DATA.locate.filter(q => rec.wrong.includes(q.id))).slice(0,10), "錯題本");
+}
+
+function playLocate(qs, title, range){
+  let i = 0, total = 0, log = [];
+  const next = () => {
+    if (i >= qs.length) return summary();
+    const q = qs[i];
+    app.innerHTML = `
+      <div class="progress"><span>${esc(title)}・第 ${i+1} / ${qs.length} 題</span><span>${total} 分</span></div>
+      <p class="frag">${esc(q.frag)}</p>
+      <p class="ask">這是第幾章？</p>
+      <div id="s"></div><div id="r"></div>`;
+    const s = strip({range, onPick: ch => {
+      const d = Math.abs(ch - q.ch), p = points(d);
+      total += p; log.push({q, ch, p}); record(q, p); markStrip(s, q.ch, ch);
+      const cls = p===100?"hit":p>0?"near":"miss";
+      const msg = d===0 ? "答對了" : `你選第 ${ch} 章，差 ${d} 章`;
+      $("#r").innerHTML = `<div class="reveal">
+        <div class="verdict"><span class="pts ${cls}">+${p}</span><span>${msg}</span>
+          <span class="ref">出處：馬太福音 ${q.ch}:${q.v}</span></div>
+        ${revealHTML(q)}
+        <div class="actions"><button class="btn" id="nx">${i+1<qs.length?"下一題":"看結果"}</button></div></div>`;
+      i++; $("#nx").onclick = next; $("#nx").focus();
+    }});
+    $("#s").append(s);
+  };
+  const summary = () => {
+    const max = qs.length*100;
+    app.innerHTML = `<div class="progress"><span>${esc(title)}・結果</span></div>
+      <p class="score">${total} <small>/ ${max} 分</small></p>
+      <ul class="list">${log.map(x => `<li><span class="f">${esc(x.q.frag)}</span>
+        <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
+      <div class="actions"><button class="btn ghost" id="bk">回首頁</button><button class="btn" id="again">再玩一局</button></div>`;
+    $("#bk").onclick = soloHome;
+    $("#again").onclick = () => playLocate(shuffle(qs), title, range);
+  };
+  next();
+}
+
+/* ---------- 事件排序（個人） ---------- */
+function makeSortable(list){
+  let drag = null;
+  list.addEventListener("pointerdown", e => {
+    const h = e.target.closest(".handle"); if (!h) return;
+    drag = h.closest(".ocard"); drag.classList.add("dragging"); h.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener("pointermove", e => {
+    if (!drag) return;
+    const sibs = [...list.children].filter(x => x !== drag);
+    const after = sibs.find(x => e.clientY < x.getBoundingClientRect().top + x.offsetHeight/2);
+    after ? list.insertBefore(drag, after) : list.append(drag);
+  });
+  const end = () => { if (drag){ drag.classList.remove("dragging"); drag = null; } };
+  list.addEventListener("pointerup", end); list.addEventListener("pointercancel", end);
+  list.addEventListener("click", e => {
+    const b = e.target.closest("[data-mv]"); if (!b) return;
+    const li = b.closest(".ocard");
+    if (b.dataset.mv==="up" && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+    if (b.dataset.mv==="dn" && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+    b.focus();
+  });
+}
+function shuffledCards(o){
+  let idx;
+  do { idx = shuffle(o.cards.map((_,k)=>k)); } while (idx.every((v,k)=>v===k));
+  return idx;
+}
+function playOrder(groups){
+  let gi = 0;
+  const next = () => {
+    if (gi >= groups.length) return soloHome();
+    const o = groups[gi], idx = shuffledCards(o);
+    app.innerHTML = `
+      <div class="progress"><span>事件排序・${esc(o.scope)}・第 ${gi+1} / ${groups.length} 組</span></div>
+      <p class="ask" style="margin-top:24px">把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。</p>
+      <ol class="cards" id="L">${idx.map(k => `<li class="ocard" data-k="${k}">
+        <button class="handle" aria-label="拖曳">⠿</button><span class="t">${esc(o.cards[k].frag)}</span>
+        <span class="mv"><button data-mv="up" aria-label="上移">▲</button><button data-mv="dn" aria-label="下移">▼</button></span></li>`).join("")}</ol>
+      <div id="r"></div>
+      <div class="actions"><button class="btn ghost" id="bk">回首頁</button><button class="btn" id="ck">檢查順序</button></div>`;
+    const L = $("#L"); makeSortable(L);
+    $("#bk").onclick = soloHome;
+    $("#ck").onclick = () => {
+      const lis = [...L.children]; let ok = 0;
+      lis.forEach((li,pos) => {
+        const k = +li.dataset.k, c = o.cards[k];
+        const good = k === pos; ok += good;
+        li.classList.add(good?"ok":"bad");
+        li.querySelector(".mv").outerHTML = `<span class="tag">${c.ch}:${c.v}　${good?"✓":"應在第 "+(k+1)+" 位"}</span>`;
+        li.querySelector(".handle").disabled = true;
+      });
+      const p = ok===lis.length ? 100 : ok*20;
+      $("#r").innerHTML = `<div class="reveal"><div class="verdict">
+        <span class="pts ${p===100?"hit":p?"near":"miss"}">+${p}</span>
+        <span>${ok} / ${lis.length} 張放對位置${p===100?"，全對！":"（每張 20 分）"}</span></div></div>`;
+      $("#ck").textContent = gi+1<groups.length ? "下一組" : "回首頁";
+      $("#ck").onclick = () => { gi++; next(); };
+    };
+  };
+  next();
+}
+
+/* ======================= 帶領者模式 ======================= */
+const TEAM_COLORS = [1,2,4,6,5,3];
+let leaderCfg = { from:1, to:N, game:"locate", teams:3, timer:true, secs:30, count:10 };
+function leaderSetup(){
+  setMode("leader");
+  const opts = sel => Array.from({length:N},(_,k)=>`<option ${k+1===sel?"selected":""}>${k+1}</option>`).join("");
+  const c = leaderCfg;
+  app.innerHTML = `
+    <section class="hero"><h1>帶全班一起猜。</h1>
+      <p>把畫面投影出來。各組討論後說出答案，由你公布並替各組加分。</p></section>
+    <div class="form">
+      <label>玩法</label>
+      <select id="g"><option value="locate" ${c.game==="locate"?"selected":""}>經文定位（這是第幾章？）</option>
+        <option value="order" ${c.game==="order"?"selected":""}>事件排序</option></select>
+      <label>章節範圍</label>
+      <span>第 <select id="f">${opts(c.from)}</select> 章到第 <select id="t">${opts(c.to)}</select> 章</span>
+      <label>題數</label><input id="n" type="number" min="1" max="30" value="${c.count}">
+      <label>組數</label><input id="m" type="number" min="1" max="6" value="${c.teams}">
+      <label>計時</label>
+      <span><label><input id="tm" type="checkbox" ${c.timer?"checked":""}> 開啟</label>，每題
+        <input id="sc" type="number" min="5" max="180" step="5" value="${c.secs}"> 秒</span>
+    </div>
+    <p class="legend" id="avail"></p>
+    <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">開始</button></div>`;
+  const read = () => {
+    let from = +$("#f").value, to = +$("#t").value; if (from>to) [from,to] = [to,from];
+    Object.assign(leaderCfg, { from, to, game:$("#g").value, count:Math.max(1,+$("#n").value||10),
+      teams:Math.min(6,Math.max(1,+$("#m").value||3)), timer:$("#tm").checked, secs:Math.max(5,+$("#sc").value||30) });
+    return pool();
+  };
+  const pool = () => leaderCfg.game==="locate"
+    ? DATA.locate.filter(q => q.ch>=leaderCfg.from && q.ch<=leaderCfg.to)
+    : DATA.order.filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
+  const upd = () => { const p = read(); $("#avail").textContent = `這個範圍有 ${p.length} ${leaderCfg.game==="locate"?"題":"組"}可用。`; $("#go").disabled = !p.length; };
+  app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
+  $("#go").onclick = () => { const p = read(); leaderPlay(shuffle(p).slice(0, leaderCfg.count)); };
+}
+
+function leaderPlay(items){
+  const c = leaderCfg;
+  const teams = Array.from({length:c.teams}, (_,k) => ({ name:`第 ${k+1} 組`, score:0, color:secColor(TEAM_COLORS[k]) }));
+  let i = 0, tick = null;
+  const board = (award) => `<div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}">
+    <div class="nm">${t.name}</div><div class="sc">${t.score}</div>
+    ${award ? `<div class="aw">${award.map(p => `<button data-t="${k}" data-p="${p}">+${p}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+  const bindAward = () => app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+    teams[b.dataset.t].score += +b.dataset.p;
+    app.querySelector(`.team:nth-child(${+b.dataset.t+1}) .sc`).textContent = teams[b.dataset.t].score;
+    b.disabled = true;
+  });
+  const startTimer = () => {
+    clearInterval(tick); if (!c.timer) return;
+    let left = c.secs; const bar = $(".timer i"), lab = $("#left");
+    tick = setInterval(() => { left--; bar.style.width = `${100*left/c.secs}%`; lab.textContent = `${Math.max(left,0)} 秒`;
+      if (left<=0){ clearInterval(tick); $(".timer").classList.add("out"); } }, 1000);
+  };
+  const head = () => `<div class="progress"><span>第 ${i+1} / ${items.length} ${c.game==="locate"?"題":"組"}・第 ${c.from}–${c.to} 章</span>
+    <span id="left">${c.timer?c.secs+" 秒":""}</span></div>${c.timer?'<div class="timer"><i></i></div>':""}`;
+  const next = () => {
+    clearInterval(tick);
+    if (i >= items.length) return final();
+    c.game==="locate" ? showLocate(items[i]) : showOrder(items[i]);
+  };
+  const showLocate = q => {
+    app.innerHTML = `${head()}<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p><div id="s"></div>
+      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
+    const s = strip({range:[c.from,c.to]}); $("#s").append(s);
+    s.querySelectorAll(".cell").forEach(x => x.disabled = true);
+    startTimer();
+    $("#rv").onclick = () => {
+      clearInterval(tick); markStrip(s, q.ch, null);
+      $("#rv").parentElement.remove();
+      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">馬太福音 ${q.ch}:${q.v}</span></div>
+        ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一題":"看總分"}</button></div></div>`;
+      app.querySelector(".teams").outerHTML = board([100,60,30]); bindAward();
+      $("#nx").onclick = () => { i++; next(); };
+    };
+  };
+  const showOrder = o => {
+    const idx = shuffledCards(o), L = "ABCDE";
+    app.innerHTML = `${head()}<p class="ask" style="margin-top:24px">這些經文在書中出現的先後順序是？請各組說出字母順序。</p>
+      <ol class="cards">${idx.map((k,pos) => `<li class="ocard" data-k="${k}"><span class="letter">${L[pos]}</span><span class="t">${esc(o.cards[k].frag)}</span></li>`).join("")}</ol>
+      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
+    startTimer();
+    $("#rv").onclick = () => {
+      clearInterval(tick);
+      const ans = o.cards.map((cd,k) => L[idx.indexOf(k)]).join(" → ");
+      $("#rv").parentElement.remove();
+      app.querySelectorAll(".ocard").forEach(li => { const cd = o.cards[+li.dataset.k];
+        li.insertAdjacentHTML("beforeend", `<span class="tag">${cd.ch}:${cd.v}</span>`); });
+      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="pts hit">${ans}</span></div>
+        <div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一組":"看總分"}</button></div></div>`;
+      app.querySelector(".teams").outerHTML = board([100,60]); bindAward();
+      $("#nx").onclick = () => { i++; next(); };
+    };
+  };
+  const final = () => {
+    const top = Math.max(...teams.map(t => t.score));
+    app.innerHTML = `<section class="hero"><h1>${teams.length>1 ? teams.filter(t=>t.score===top).map(t=>t.name).join("、")+" 得分最高" : "完成"}</h1></section>
+      ${board()}<div class="actions" style="justify-content:flex-start"><button class="btn" id="again">再來一輪</button></div>`;
+    $("#again").onclick = leaderSetup;
+  };
+  next();
+}
+
+/* ---------- 模式切換 ---------- */
+function setMode(m){
+  document.body.classList.toggle("leader", m==="leader");
+  document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode===m));
+}
+document.querySelectorAll(".modes button").forEach(b => b.onclick = () => b.dataset.mode==="leader" ? leaderSetup() : soloHome());
+$("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
+soloHome();
+</script>
+</body>
+</html>
