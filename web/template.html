@@ -564,7 +564,7 @@ function leaderPlay(items){
     if (i >= items.length) return final();
     c.game==="locate" ? showLocate(items[i]) : showOrder(items[i]);
   };
-  /* 計分板：每組一個「答案」選單；公布後自動算分，可改正 */
+  /* 計分板：每組一個「答案」選單；公布後自動算分並鎖定（經文定位） */
   const board = (opts, label, enabled) => `<div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}">
     <div class="nm">${t.name}</div><div class="sc"><span class="tot">${total(t)}</span> <span class="gain"></span></div>
     <label class="ans">${label}<select data-t="${k}" ${enabled?"":"disabled"}><option value="">—</option>${opts}</select></label></div>`).join("")}</div>`;
@@ -587,7 +587,7 @@ function leaderPlay(items){
     const chs = []; for (let ch=c.from; ch<=c.to; ch++) chs.push(`<option value="${ch}">第 ${ch} 章</option>`);
     const calc = v => v==="" || v==="x" ? 0 : points(Math.abs(+v - q.ch));
     app.innerHTML = `${head()}<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p>
-      <p class="hint">各組把答案（章數）寫在紙或白板上，時間到一起舉牌；帶領者在下方替每組選出答案，再按「公布答案」。</p><div id="s"></div>
+      <p class="hint">各組把答案（章數）寫在紙或白板上，時間到一起舉牌；帶領者在下方替每組選出答案，再按「公布答案」（公布後就不能再改）。</p><div id="s"></div>
       <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>
       ${board(chs.join("") + '<option value="x">沒有作答</option>', "答案", true)}`;
     addQuit();
@@ -600,9 +600,10 @@ function leaderPlay(items){
       clearInterval(tick); revealed = true; markStrip(s, q.ch, null); sfx.play("reveal");
       $("#rv").parentElement.remove();
       $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">答案：馬太福音 ${q.ch}:${q.v}</span>
-        <span class="legend">猜中 100、差一章 60、差兩章 30。選錯可以直接改，分數會重算。</span></div>
+        <span class="legend">猜中 100、差一章 60、差兩章 30。各組答案已鎖定。</span></div>
         ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一題":"看總分"}</button></div></div>`;
       playResult(scoreRound(calc, true));
+      app.querySelectorAll(".team select").forEach(x => { x.disabled = true; x.onchange = null; });
       $("#nx").onclick = () => { i++; next(); };
     };
   };
