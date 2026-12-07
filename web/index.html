@@ -88,6 +88,18 @@ h2{font-size:1.05rem;margin:36px 0 10px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .legend{color:var(--muted);font-size:.85rem;margin-top:6px}
 
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:24px}
+.game{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px;min-height:150px}
+.game:hover{border-color:var(--ink)}
+.game .gn{font-family:var(--serif);font-size:1.45rem;font-weight:500}
+.game .gd{color:var(--muted);font-size:.92rem;flex:1}
+.game .gc{font-size:.85rem;font-variant-numeric:tabular-nums}
+.level:disabled{opacity:.45;cursor:default}
+.link{border:0;background:none;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;color:var(--muted);font-size:.9rem;min-height:32px}
+.link:hover{color:var(--ink)}
+.link.danger{color:var(--miss);font-weight:600}
+.quit{display:inline-flex;gap:10px;align-items:center;white-space:nowrap;margin-left:auto}
+.progress{align-items:center;flex-wrap:wrap;gap:4px 12px}
 /* ---------- 事件排序 ---------- */
 .cards{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .ocard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 10px 10px 6px;touch-action:none;user-select:none}
@@ -125,7 +137,7 @@ body.leader header.top{max-width:1280px}
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="home">馬太福音<small>這是第幾章？</small></button>
+  <button class="brand" id="home">馬太福音<small>原文小遊戲</small></button>
   <div class="modes" role="group" aria-label="模式">
     <button data-mode="solo" aria-pressed="true">個人</button>
     <button data-mode="leader" aria-pressed="false">帶領者</button>
@@ -149,7 +161,7 @@ const store = {
   get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return {}; } },
   set(v){ try{ localStorage.setItem("mt-ch-game", JSON.stringify(v)); }catch(e){} },
 };
-let rec = Object.assign({ seen:{}, wrong:[] }, store.get());
+let rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[] }, store.get());
 function record(q, pts){
   const s = rec.seen[q.ch] || {n:0, sum:0};
   s.n++; s.sum += pts; rec.seen[q.ch] = s;
@@ -207,52 +219,104 @@ function revealHTML(q){
   return `<div class="ctx">${ctx}</div>${note}${ext}`;
 }
 
-/* ======================= 個人模式 ======================= */
+/* ======================= 個人模式：三種遊戲 ======================= */
+/* 範圍：全書或某一段。以後加「主題」時，在 SCOPES 加上帶 filter 的項目即可。 */
+const SCOPES = [{ key:"all", name:"全書", range:[1,N], color:"var(--ink)" }]
+  .concat(DATA.sections.map(([a,b,name],i) => ({ key:"s"+(i+1), name, range:[a,b], color:secColor(i+1) })));
+const inScope = (sc, ch) => ch>=sc.range[0] && ch<=sc.range[1];
+const locateIn = sc => DATA.locate.filter(q => inScope(sc, q.ch));
+const orderIn = sc => DATA.order.filter(o => o.cards.every(c => inScope(sc, c.ch)));
+const wrongLocate = () => DATA.locate.filter(q => rec.wrong.includes(q.id));
+const wrongOrder = () => DATA.order.filter(o => rec.wrongOrder.includes(o.id));
+
+const GAMES = {
+  locate: { name:"這是第幾章？", desc:"讀一段經文，點出它在第幾章。猜中 100 分，差一章 60 分，差兩章 30 分。", count:() => `${DATA.locate.length} 題` },
+  order:  { name:"事件排序", desc:"把幾段經文排成在書中出現的先後順序。", count:() => `${DATA.order.length} 組` },
+  wrong:  { name:"錯題本", desc:"重練之前沒有答對的題目。答對後會從錯題本移除。", count:() => `${wrongLocate().length + wrongOrder().length} 題` },
+};
+
 function soloHome(){
   setMode("solo");
-  const levels = DATA.sections.map(([a,b,name],i) => {
-    const n = DATA.locate.filter(q => q.ch>=a && q.ch<=b).length;
-    return `<button class="level" style="--c:${secColor(i+1)}" data-sec="${i+1}">
-      <span class="n">${esc(name)}</span><span class="r">第 ${a}–${b} 章，${n} 題</span></button>`;
-  }).join("");
-  const nw = rec.wrong.filter(id => DATA.locate.some(q => q.id===id)).length;
   app.innerHTML = `
     <section class="hero">
       <h1>讀一句，猜一章。</h1>
-      <p>每題是一段馬太福音的原文。點下你認為它在的章節：猜中得 100 分，差一章 60 分，差兩章 30 分。</p>
+      <p>馬太福音的原文小遊戲。選一種遊戲開始。</p>
     </section>
-    <h2>經文定位</h2>
-    <div class="levels">${levels}
-      <button class="level whole" data-whole><span class="n">全書挑戰</span><span class="r">從 28 章隨機抽 10 題</span></button>
-    </div>
-    <h2>其他練習</h2>
-    <div class="row">
-      <button class="btn ghost" data-order>事件排序（${DATA.order.length} 組）</button>
-      <button class="btn ghost" data-wrong ${nw?"":"disabled"}>錯題本（${nw} 題）</button>
+    <div class="games">${Object.entries(GAMES).map(([k,g]) => `
+      <button class="game" data-g="${k}"><span class="gn">${g.name}</span><span class="gd">${g.desc}</span><span class="gc">${g.count()}</span></button>`).join("")}
     </div>
     <h2>我的熟練度</h2>
     <div id="mastery"></div>
     <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>`;
   $("#mastery").append(strip({mastery:true}));
-  app.querySelectorAll("[data-sec]").forEach(b => b.onclick = () => {
-    const [a,c] = DATA.sections[b.dataset.sec-1];
-    playLocate(shuffle(DATA.locate.filter(q => q.ch>=a && q.ch<=c)).slice(0,10), DATA.sections[b.dataset.sec-1][2], [a,c]);
-  });
-  $("[data-whole]").onclick = () => playLocate(shuffle(DATA.locate).slice(0,10), "全書挑戰");
-  $("[data-order]").onclick = () => playOrder(shuffle(DATA.order));
-  $("[data-wrong]").onclick = () => playLocate(shuffle(DATA.locate.filter(q => rec.wrong.includes(q.id))).slice(0,10), "錯題本");
+  app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
 }
 
-function playLocate(qs, title, range){
+function scopePick(game){
+  const g = GAMES[game];
+  const n = sc => game==="locate" ? locateIn(sc).length : orderIn(sc).length;
+  const unit = game==="locate" ? "題" : "組";
+  app.innerHTML = `
+    <div class="progress"><span>${g.name}</span><button class="link" id="bk">回首頁</button></div>
+    <h2 style="margin-top:12px">選擇範圍</h2>
+    <div class="levels">${SCOPES.map(sc => `
+      <button class="level" style="--c:${sc.color}" data-sc="${sc.key}" ${n(sc)?"":"disabled"}>
+        <span class="n">${esc(sc.name)}</span>
+        <span class="r">${sc.key==="all"?"第 1–28 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>10?"，每局抽 10 題":""}</span>
+      </button>`).join("")}</div>`;
+  $("#bk").onclick = soloHome;
+  app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
+    const sc = SCOPES.find(s => s.key===b.dataset.sc);
+    game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,10), sc.name, sc.range)
+                    : playOrder(shuffle(orderIn(sc)), sc.name);
+  });
+}
+
+function wrongHome(){
+  const wl = wrongLocate(), wo = wrongOrder();
+  app.innerHTML = `
+    <div class="progress"><span>錯題本</span><button class="link" id="bk">回首頁</button></div>
+    ${wl.length+wo.length ? `
+    <div class="levels" style="margin-top:16px">
+      <button class="level" style="--c:var(--miss)" data-w="locate" ${wl.length?"":"disabled"}>
+        <span class="n">這是第幾章？</span><span class="r">${wl.length} 題沒有答對${wl.length>10?"，每局抽 10 題":""}</span></button>
+      <button class="level" style="--c:var(--miss)" data-w="order" ${wo.length?"":"disabled"}>
+        <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span></button>
+    </div>
+    <ul class="list" style="margin-top:20px">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span><span>${q.ch}:${q.v}</span></li>`).join("")}</ul>`
+    : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡。</p>
+       <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
+  $("#bk").onclick = soloHome;
+  const go = $("#go"); if (go) go.onclick = () => scopePick("locate");
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => b.dataset.w==="locate"
+    ? playLocate(shuffle(wl).slice(0,10), "錯題本", undefined, wrongHome)
+    : playOrder(shuffle(wo), "錯題本", wrongHome));
+}
+
+/* ---------- 放棄：先確認，避免誤按 ---------- */
+function quitButton(onQuit, label="放棄"){
+  const wrap = document.createElement("span"); wrap.className = "quit";
+  const ask = () => {
+    wrap.innerHTML = `<span>放棄這一局？</span><button class="link danger" data-y>放棄</button><button class="link" data-n>繼續</button>`;
+    wrap.querySelector("[data-y]").onclick = onQuit;
+    wrap.querySelector("[data-n]").onclick = idle;
+    wrap.querySelector("[data-n]").focus();
+  };
+  const idle = () => { wrap.innerHTML = `<button class="link">${label}</button>`; wrap.firstChild.onclick = ask; };
+  idle(); return wrap;
+}
+
+function playLocate(qs, title, range, back=soloHome){
   let i = 0, total = 0, log = [];
   const next = () => {
-    if (i >= qs.length) return summary();
+    if (i >= qs.length) return summary(false);
     const q = qs[i];
     app.innerHTML = `
-      <div class="progress"><span>${esc(title)}・第 ${i+1} / ${qs.length} 題</span><span>${total} 分</span></div>
+      <div class="progress"><span>這是第幾章？・${esc(title)}・第 ${i+1} / ${qs.length} 題・${total} 分</span><span id="q"></span></div>
       <p class="frag">${esc(q.frag)}</p>
       <p class="ask">這是第幾章？</p>
       <div id="s"></div><div id="r"></div>`;
+    $("#q").append(quitButton(() => summary(true)));
     const s = strip({range, onPick: ch => {
       const d = Math.abs(ch - q.ch), p = points(d);
       total += p; log.push({q, ch, p}); record(q, p); markStrip(s, q.ch, ch);
@@ -267,15 +331,15 @@ function playLocate(qs, title, range){
     }});
     $("#s").append(s);
   };
-  const summary = () => {
-    const max = qs.length*100;
-    app.innerHTML = `<div class="progress"><span>${esc(title)}・結果</span></div>
-      <p class="score">${total} <small>/ ${max} 分</small></p>
+  const summary = quit => {
+    if (!log.length) return back();
+    app.innerHTML = `<div class="progress"><span>這是第幾章？・${esc(title)}・${quit?`已放棄（答了 ${log.length} / ${qs.length} 題）`:"結果"}</span></div>
+      <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
       <ul class="list">${log.map(x => `<li><span class="f">${esc(x.q.frag)}</span>
         <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
-      <div class="actions"><button class="btn ghost" id="bk">回首頁</button><button class="btn" id="again">再玩一局</button></div>`;
-    $("#bk").onclick = soloHome;
-    $("#again").onclick = () => playLocate(shuffle(qs), title, range);
+      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
+    $("#bk").onclick = back;
+    $("#again").onclick = () => back===soloHome ? playLocate(shuffle(qs), title, range) : wrongHome();
   };
   next();
 }
@@ -284,7 +348,7 @@ function playLocate(qs, title, range){
 function makeSortable(list){
   let drag = null;
   list.addEventListener("pointerdown", e => {
-    const h = e.target.closest(".handle"); if (!h) return;
+    const h = e.target.closest(".handle"); if (!h || h.disabled) return;
     drag = h.closest(".ocard"); drag.classList.add("dragging"); h.setPointerCapture(e.pointerId);
   });
   list.addEventListener("pointermove", e => {
@@ -308,21 +372,21 @@ function shuffledCards(o){
   do { idx = shuffle(o.cards.map((_,k)=>k)); } while (idx.every((v,k)=>v===k));
   return idx;
 }
-function playOrder(groups){
-  let gi = 0;
+function playOrder(groups, title, back=soloHome){
+  let gi = 0, total = 0, log = [];
   const next = () => {
-    if (gi >= groups.length) return soloHome();
+    if (gi >= groups.length) return summary(false);
     const o = groups[gi], idx = shuffledCards(o);
     app.innerHTML = `
-      <div class="progress"><span>事件排序・${esc(o.scope)}・第 ${gi+1} / ${groups.length} 組</span></div>
+      <div class="progress"><span>事件排序・${esc(title)}・第 ${gi+1} / ${groups.length} 組・${total} 分</span><span id="q"></span></div>
       <p class="ask" style="margin-top:24px">把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。</p>
       <ol class="cards" id="L">${idx.map(k => `<li class="ocard" data-k="${k}">
         <button class="handle" aria-label="拖曳">⠿</button><span class="t">${esc(o.cards[k].frag)}</span>
         <span class="mv"><button data-mv="up" aria-label="上移">▲</button><button data-mv="dn" aria-label="下移">▼</button></span></li>`).join("")}</ol>
       <div id="r"></div>
-      <div class="actions"><button class="btn ghost" id="bk">回首頁</button><button class="btn" id="ck">檢查順序</button></div>`;
+      <div class="actions"><button class="btn" id="ck">檢查順序</button></div>`;
+    $("#q").append(quitButton(() => summary(true)));
     const L = $("#L"); makeSortable(L);
-    $("#bk").onclick = soloHome;
     $("#ck").onclick = () => {
       const lis = [...L.children]; let ok = 0;
       lis.forEach((li,pos) => {
@@ -333,12 +397,26 @@ function playOrder(groups){
         li.querySelector(".handle").disabled = true;
       });
       const p = ok===lis.length ? 100 : ok*20;
+      total += p; log.push({o, p});
+      rec.wrongOrder = rec.wrongOrder.filter(id => id !== o.id);
+      if (p < 100) rec.wrongOrder.push(o.id);
+      store.set(rec);
       $("#r").innerHTML = `<div class="reveal"><div class="verdict">
         <span class="pts ${p===100?"hit":p?"near":"miss"}">+${p}</span>
         <span>${ok} / ${lis.length} 張放對位置${p===100?"，全對！":"（每張 20 分）"}</span></div></div>`;
-      $("#ck").textContent = gi+1<groups.length ? "下一組" : "回首頁";
+      $("#ck").textContent = gi+1<groups.length ? "下一組" : "看結果";
       $("#ck").onclick = () => { gi++; next(); };
+      $("#ck").focus();
     };
+  };
+  const summary = quit => {
+    if (!log.length) return back();
+    app.innerHTML = `<div class="progress"><span>事件排序・${esc(title)}・${quit?`已放棄（完成 ${log.length} / ${groups.length} 組）`:"結果"}</span></div>
+      <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
+      <ul class="list">${log.map(x => `<li><span class="f">${esc(x.o.cards[0].frag)} ……</span>
+        <span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓ 全對":x.p+" 分"}</span></li>`).join("")}</ul>
+      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button></div>`;
+    $("#bk").onclick = back;
   };
   next();
 }
@@ -400,7 +478,8 @@ function leaderPlay(items){
       if (left<=0){ clearInterval(tick); $(".timer").classList.add("out"); } }, 1000);
   };
   const head = () => `<div class="progress"><span>第 ${i+1} / ${items.length} ${c.game==="locate"?"題":"組"}・第 ${c.from}–${c.to} 章</span>
-    <span id="left">${c.timer?c.secs+" 秒":""}</span></div>${c.timer?'<div class="timer"><i></i></div>':""}`;
+    <span><span id="left">${c.timer?c.secs+" 秒　":""}</span><span id="q"></span></span></div>${c.timer?'<div class="timer"><i></i></div>':""}`;
+  const addQuit = () => $("#q").append(quitButton(() => { clearInterval(tick); final(); }, "結束這一輪"));
   const next = () => {
     clearInterval(tick);
     if (i >= items.length) return final();
@@ -409,6 +488,7 @@ function leaderPlay(items){
   const showLocate = q => {
     app.innerHTML = `${head()}<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p><div id="s"></div>
       <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
+    addQuit();
     const s = strip({range:[c.from,c.to]}); $("#s").append(s);
     s.querySelectorAll(".cell").forEach(x => x.disabled = true);
     startTimer();
@@ -426,7 +506,7 @@ function leaderPlay(items){
     app.innerHTML = `${head()}<p class="ask" style="margin-top:24px">這些經文在書中出現的先後順序是？請各組說出字母順序。</p>
       <ol class="cards">${idx.map((k,pos) => `<li class="ocard" data-k="${k}"><span class="letter">${L[pos]}</span><span class="t">${esc(o.cards[k].frag)}</span></li>`).join("")}</ol>
       <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
-    startTimer();
+    addQuit(); startTimer();
     $("#rv").onclick = () => {
       clearInterval(tick);
       const ans = o.cards.map((cd,k) => L[idx.indexOf(k)]).join(" → ");
@@ -441,7 +521,8 @@ function leaderPlay(items){
   };
   const final = () => {
     const top = Math.max(...teams.map(t => t.score));
-    app.innerHTML = `<section class="hero"><h1>${teams.length>1 ? teams.filter(t=>t.score===top).map(t=>t.name).join("、")+" 得分最高" : "完成"}</h1></section>
+    app.innerHTML = `<section class="hero"><h1>${(() => { const w = teams.filter(t=>t.score===top).map(t=>t.name);
+      return top===0 || teams.length===1 ? "這一輪結束" : w.length>1 ? w.join("、")+" 同分最高" : w[0]+" 得分最高"; })()}</h1></section>
       ${board()}<div class="actions" style="justify-content:flex-start"><button class="btn" id="again">再來一輪</button></div>`;
     $("#again").onclick = leaderSetup;
   };
