@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/500.css">
 <style>
 :root{
+  color-scheme:light;
   --paper:#F3F5F4; --card:#FFFFFF; --ink:#1D2733; --muted:#5B6672; --line:#D5DBDA;
   --hit:#2E7D5B; --near:#B8860B; --miss:#A3404A;
   --s1:#5E8C6A; --s2:#3F78A8; --s3:#7A63A8; --s4:#B07A2E; --s5:#3D7E7E; --s6:#8E4E6A; --s7:#4A4F7A;
@@ -119,13 +120,19 @@ body.leader{--fs-frag:clamp(2rem,5.4vw,3.6rem);font-size:19px}
 body.leader .wrap{max-width:1280px}
 body.leader header.top{max-width:1280px}
 .form{display:grid;grid-template-columns:max-content 1fr;gap:14px 18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;max-width:620px}
-.form select,.form input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.form select,.form input[type=number]{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink);opacity:1}
+.form input[type=checkbox]{accent-color:var(--ink)}
+.form>*{min-width:0}.form select{max-width:100%}
 .teams{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .team{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px 12px}
 .team .nm{font-weight:600}
 .team .sc{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .team .aw{display:flex;gap:4px;margin-top:6px}
 .team .aw button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:5px;padding:4px 0;font-size:.85rem}
+.team .ans{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:.85rem;color:var(--muted)}
+.team .ans select{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.team .ans select:disabled{opacity:.55}
+.team .gain{font-size:1rem;font-weight:600}.team .gain.hit{color:var(--hit)}.team .gain.near{color:var(--near)}.team .gain.miss{color:var(--miss)}
 .timer{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px}
 .timer i{display:block;height:100%;background:var(--ink);width:100%;transition:width 1s linear}
 .timer.out i{background:var(--miss)}
@@ -200,6 +207,10 @@ const sfx = {
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
   },
+  unlock(){   // 在點擊時先啟動音訊，之後計時器到點才能發聲
+    if (!this.on) return;
+    try{ this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === "suspended") this.ctx.resume(); }catch(e){}
+  },
   play(kind){
     if (!this.on) return;
     try{
@@ -207,6 +218,8 @@ const sfx = {
       if (this.ctx.state === "suspended") this.ctx.resume();
       if (kind==="hit"){ this.tone(659,0,.16); this.tone(880,.11,.16); this.tone(1319,.22,.32); }   // 答對：上揚三音
       else if (kind==="near"){ this.tone(523,0,.18,"triangle"); this.tone(587,.13,.24,"triangle"); } // 接近：兩聲輕音
+      else if (kind==="reveal"){ [392,494,587,784].forEach((f,k) => this.tone(f, k*.09, .22, "triangle", .16)); this.tone(1175,.38,.45,"sine",.14); } // 公布答案：上行琶音
+      else if (kind==="timeup"){ this.tone(220,0,.5,"sawtooth",.06); this.tone(233,0,.5,"sawtooth",.05); }   // 時間到：短促警示
       else { this.tone(196,0,.2,"square",.07); this.tone(147,.16,.32,"square",.07); }              // 答錯：低沉下降
     }catch(e){}
   },
@@ -496,20 +509,19 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
 
 /* ======================= 帶領者模式 ======================= */
 const TEAM_COLORS = [1,2,4,6,5,3];
-let leaderCfg = { from:1, to:N, game:"locate", teams:3, timer:true, secs:30, count:10 };
+let leaderCfg = { scope:"all", from:1, to:N, game:"locate", teams:3, timer:true, secs:30, count:10 };
 function leaderSetup(){
   setMode("leader");
-  const opts = sel => Array.from({length:N},(_,k)=>`<option ${k+1===sel?"selected":""}>${k+1}</option>`).join("");
   const c = leaderCfg;
   app.innerHTML = `
     <section class="hero"><h1>帶全班一起猜。</h1>
-      <p>把畫面投影出來。各組討論後說出答案，由你公布並替各組加分。</p></section>
+      <p>把畫面投影出來。各組討論後把答案寫在紙或白板上，時間到一起舉牌；你替每組選出答案，按「公布答案」自動算分。</p></section>
     <div class="form">
       <label>玩法</label>
       <select id="g"><option value="locate" ${c.game==="locate"?"selected":""}>經文定位（這是第幾章？）</option>
         <option value="order" ${c.game==="order"?"selected":""}>事件排序</option></select>
-      <label>章節範圍</label>
-      <span>第 <select id="f">${opts(c.from)}</select> 章到第 <select id="t">${opts(c.to)}</select> 章</span>
+      <label>範圍</label>
+      <select id="sc0">${SCOPES.map(sc => `<option value="${sc.key}" ${sc.key===c.scope?"selected":""}>${esc(sc.name)}（第 ${sc.range[0]}–${sc.range[1]} 章）</option>`).join("")}</select>
       <label>題數</label><input id="n" type="number" min="1" max="30" value="${c.count}">
       <label>組數</label><input id="m" type="number" min="1" max="6" value="${c.teams}">
       <label>計時</label>
@@ -519,8 +531,8 @@ function leaderSetup(){
     <p class="legend" id="avail"></p>
     <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">開始</button></div>`;
   const read = () => {
-    let from = +$("#f").value, to = +$("#t").value; if (from>to) [from,to] = [to,from];
-    Object.assign(leaderCfg, { from, to, game:$("#g").value, count:Math.max(1,+$("#n").value||10),
+    const sc = SCOPES.find(x => x.key===$("#sc0").value) || SCOPES[0];
+    Object.assign(leaderCfg, { scope:sc.key, scopeName:sc.name, from:sc.range[0], to:sc.range[1], game:$("#g").value, count:Math.max(1,+$("#n").value||10),
       teams:Math.min(6,Math.max(1,+$("#m").value||3)), timer:$("#tm").checked, secs:Math.max(5,+$("#sc").value||30) });
     return pool();
   };
@@ -529,28 +541,22 @@ function leaderSetup(){
     : DATA.order.filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
   const upd = () => { const p = read(); $("#avail").textContent = `這個範圍有 ${p.length} ${leaderCfg.game==="locate"?"題":"組"}可用。`; $("#go").disabled = !p.length; };
   app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
-  $("#go").onclick = () => { const p = read(); leaderPlay(shuffle(p).slice(0, leaderCfg.count)); };
+  $("#go").onclick = () => { const p = read(); sfx.unlock(); leaderPlay(shuffle(p).slice(0, leaderCfg.count)); };
 }
 
 function leaderPlay(items){
-  const c = leaderCfg;
-  const teams = Array.from({length:c.teams}, (_,k) => ({ name:`第 ${k+1} 組`, score:0, color:secColor(TEAM_COLORS[k]) }));
+  const c = leaderCfg, L = "ABCDE";
+  /* 每組每題只記一筆分數（hist[i]），改答案時重算這一題，不會重複加分 */
+  const teams = Array.from({length:c.teams}, (_,k) => ({ name:`第 ${k+1} 組`, hist:[], color:secColor(TEAM_COLORS[k]) }));
+  const total = t => t.hist.reduce((a,b) => a+(b||0), 0);
   let i = 0, tick = null;
-  const board = (award) => `<div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}">
-    <div class="nm">${t.name}</div><div class="sc">${t.score}</div>
-    ${award ? `<div class="aw">${award.map(p => `<button data-t="${k}" data-p="${p}">+${p}</button>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
-  const bindAward = () => app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
-    teams[b.dataset.t].score += +b.dataset.p;
-    app.querySelector(`.team:nth-child(${+b.dataset.t+1}) .sc`).textContent = teams[b.dataset.t].score;
-    b.disabled = true;
-  });
   const startTimer = () => {
     clearInterval(tick); if (!c.timer) return;
     let left = c.secs; const bar = $(".timer i"), lab = $("#left");
-    tick = setInterval(() => { left--; bar.style.width = `${100*left/c.secs}%`; lab.textContent = `${Math.max(left,0)} 秒`;
-      if (left<=0){ clearInterval(tick); $(".timer").classList.add("out"); } }, 1000);
+    tick = setInterval(() => { left--; bar.style.width = `${100*left/c.secs}%`; lab.textContent = `${Math.max(left,0)} 秒　`;
+      if (left<=0){ clearInterval(tick); $(".timer").classList.add("out"); lab.textContent = "時間到！請各組舉牌　"; sfx.play("timeup"); } }, 1000);
   };
-  const head = () => `<div class="progress"><span>第 ${i+1} / ${items.length} ${c.game==="locate"?"題":"組"}・第 ${c.from}–${c.to} 章</span>
+  const head = () => `<div class="progress"><span>第 ${i+1} / ${items.length} ${c.game==="locate"?"題":"組"}・${esc(c.scopeName||"全書")}（第 ${c.from}–${c.to} 章）</span>
     <span><span id="left">${c.timer?c.secs+" 秒　":""}</span><span id="q"></span></span></div>${c.timer?'<div class="timer"><i></i></div>':""}`;
   const addQuit = () => $("#q").append(quitButton(() => { clearInterval(tick); final(); }, "結束這一輪"));
   const next = () => {
@@ -558,45 +564,80 @@ function leaderPlay(items){
     if (i >= items.length) return final();
     c.game==="locate" ? showLocate(items[i]) : showOrder(items[i]);
   };
+  /* 計分板：每組一個「答案」選單；公布後自動算分並鎖定（經文定位） */
+  const board = (opts, label, enabled) => `<div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}">
+    <div class="nm">${t.name}</div><div class="sc"><span class="tot">${total(t)}</span> <span class="gain"></span></div>
+    <label class="ans">${label}<select data-t="${k}" ${enabled?"":"disabled"}><option value="">—</option>${opts}</select></label></div>`).join("")}</div>`;
+  const scoreRound = (calc, revealed) => {
+    let best = -1;
+    app.querySelectorAll(".team").forEach((el,k) => {
+      const v = el.querySelector("select").value;
+      const pts = revealed ? calc(v) : null;
+      teams[k].hist[i] = pts || 0;
+      el.querySelector(".tot").textContent = total(teams[k]);
+      const g = el.querySelector(".gain");
+      g.textContent = revealed ? `+${pts}` : (v ? "已記錄" : "");
+      g.className = "gain " + (revealed ? (pts===100?"hit":pts>0?"near":"miss") : "");
+      if (revealed) best = Math.max(best, pts);
+    });
+    return best;
+  };
+  const playResult = best => setTimeout(() => sfx.play(best===100 ? "hit" : best>0 ? "near" : "miss"), 650);
   const showLocate = q => {
-    app.innerHTML = `${head()}<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p><div id="s"></div>
-      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
+    const chs = []; for (let ch=c.from; ch<=c.to; ch++) chs.push(`<option value="${ch}">第 ${ch} 章</option>`);
+    const calc = v => v==="" || v==="x" ? 0 : points(Math.abs(+v - q.ch));
+    app.innerHTML = `${head()}<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p>
+      <p class="hint">各組把答案（章數）寫在紙或白板上，時間到一起舉牌；帶領者在下方替每組選出答案，再按「公布答案」（公布後就不能再改）。</p><div id="s"></div>
+      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>
+      ${board(chs.join("") + '<option value="x">沒有作答</option>', "答案", true)}`;
     addQuit();
     const s = strip({range:[c.from,c.to]}); $("#s").append(s);
     s.querySelectorAll(".cell").forEach(x => x.disabled = true);
     startTimer();
+    let revealed = false;
+    app.querySelectorAll(".team select").forEach(x => x.onchange = () => scoreRound(calc, revealed));
     $("#rv").onclick = () => {
-      clearInterval(tick); markStrip(s, q.ch, null);
+      clearInterval(tick); revealed = true; markStrip(s, q.ch, null); sfx.play("reveal");
       $("#rv").parentElement.remove();
-      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">馬太福音 ${q.ch}:${q.v}</span></div>
+      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">答案：馬太福音 ${q.ch}:${q.v}</span>
+        <span class="legend">猜中 100、差一章 60、差兩章 30。各組答案已鎖定。</span></div>
         ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一題":"看總分"}</button></div></div>`;
-      app.querySelector(".teams").outerHTML = board([100,60,30]); bindAward();
+      playResult(scoreRound(calc, true));
+      app.querySelectorAll(".team select").forEach(x => { x.disabled = true; x.onchange = null; });
       $("#nx").onclick = () => { i++; next(); };
     };
   };
   const showOrder = o => {
-    const idx = shuffledCards(o), L = "ABCDE";
-    app.innerHTML = `${head()}<p class="ask" style="margin-top:24px">這些經文在書中出現的先後順序是？請各組說出字母順序。</p>
+    const idx = shuffledCards(o), n = o.cards.length;
+    const calc = v => v==="" ? 0 : (+v===n ? 100 : +v*20);
+    const cnt = Array.from({length:n+1}, (_,k) => `<option value="${k}">${k===n?`全對（${n} 張）`:`放對 ${k} 張`}</option>`).join("");
+    app.innerHTML = `${head()}<p class="ask" style="margin-top:24px">這些經文在書中出現的先後順序是？</p>
+      <p class="hint">各組把字母順序（例如 C A B D E）寫在紙或白板上，時間到一起舉牌。公布答案後，帶領者替每組選出「放對幾張」（每張 20 分，全對 100 分）。</p>
       <ol class="cards">${idx.map((k,pos) => `<li class="ocard" data-k="${k}"><span class="letter">${L[pos]}</span><span class="t">${esc(o.cards[k].frag)}</span></li>`).join("")}</ol>
-      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board()}`;
+      <div class="actions"><button class="btn" id="rv">公布答案</button></div><div id="r"></div>${board(cnt, "放對", false)}`;
     addQuit(); startTimer();
     $("#rv").onclick = () => {
-      clearInterval(tick);
+      clearInterval(tick); sfx.play("reveal");
       const ans = o.cards.map((cd,k) => L[idx.indexOf(k)]).join(" → ");
       $("#rv").parentElement.remove();
       app.querySelectorAll(".ocard").forEach(li => { const cd = o.cards[+li.dataset.k];
         li.insertAdjacentHTML("beforeend", `<span class="tag">${cd.ch}:${cd.v}</span>`); });
-      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="pts hit">${ans}</span></div>
+      $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="pts hit">${ans}</span>
+        <span class="legend">對照各組的字母順序，數一數有幾張放在正確位置，在下方替每組選出來。</span></div>
         <div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一組":"看總分"}</button></div></div>`;
-      app.querySelector(".teams").outerHTML = board([100,60]); bindAward();
+      app.querySelectorAll(".team select").forEach(x => { x.disabled = false;
+        x.onchange = () => { const best = scoreRound(calc, true); sfx.play(calc(x.value)===100 ? "hit" : calc(x.value)>0 ? "near" : "miss"); }; });
+      scoreRound(calc, true);
       $("#nx").onclick = () => { i++; next(); };
     };
   };
   const final = () => {
-    const top = Math.max(...teams.map(t => t.score));
-    app.innerHTML = `<section class="hero"><h1>${(() => { const w = teams.filter(t=>t.score===top).map(t=>t.name);
+    const tots = teams.map(total), top = Math.max(...tots);
+    app.innerHTML = `<section class="hero"><h1>${(() => { const w = teams.filter((t,k)=>tots[k]===top).map(t=>t.name);
       return top===0 || teams.length===1 ? "這一輪結束" : w.length>1 ? w.join("、")+" 同分最高" : w[0]+" 得分最高"; })()}</h1></section>
-      ${board()}<div class="actions" style="justify-content:flex-start"><button class="btn" id="again">再來一輪</button></div>`;
+      <div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}"><div class="nm">${t.name}</div><div class="sc">${tots[k]}</div></div>`).join("")}</div>
+      <div class="actions" style="justify-content:flex-start"><button class="btn" id="again">再來一輪</button></div>`;
+    if (top > 0) sfx.play("reveal");
     $("#again").onclick = leaderSetup;
   };
   next();
