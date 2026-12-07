@@ -1,0 +1,782 @@
+{
+  "reviewer": "independent-agent",
+  "reviewed": 82,
+  "items": [
+    {
+      "id": "E01",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "1:1-17「亞伯拉罕的後裔」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E02",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「以約瑟的角度敘述」屬與其他福音書比較的詮釋，馬太經文本身無法驗證（經外/詮釋，需人工審核）",
+      "evidence": "1:18-25 敘事確實以約瑟為主（1:19「她丈夫約瑟是個義人」、1:20「主的使者向他夢中顯現」），但「角度」之說是比較路加的經外判斷",
+      "suggestion": "改為可驗證說法，如「本段記載天使在夢中向約瑟顯現，吩咐他娶馬利亞並給孩子起名叫耶穌（1:20-21）」，或標記為詮釋"
+    },
+    {
+      "id": "E03",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "2:1-12「有幾個博士從東方來到耶路撒冷」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E04",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "用字：和合本此段稱耶穌為「小孩子」，title 用「嬰孩」（「嬰孩」在馬太只出現於 11:25、21:16，非指耶穌）",
+      "evidence": "2:13「帶著小孩子同他母親逃往埃及」；2:14「夜間帶著小孩子和他母親往埃及去」",
+      "suggestion": "title 改為「約瑟帶著小孩子和他母親逃往埃及」"
+    },
+    {
+      "id": "E05",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "用字小差異：經文作「兩歲以裡」，title 作「兩歲以內」（意思相同，屬可選的用字統一）",
+      "evidence": "2:16「凡兩歲以裡的，都殺盡了」",
+      "suggestion": "可保留；若要與和合本一致，改「兩歲以裡」"
+    },
+    {
+      "id": "E06",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "3:1-12「你們應當悔改」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E07",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "3:13-17「這是我的愛子，我所喜悅的」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E08",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「三次都引用申命記」事實正確，但馬太經文只說「經上記著說」，未指明申命記，屬經外知識（經外/詮釋，需人工審核）",
+      "evidence": "4:4、4:7、4:10 均為「經上記著說／經上又記著說」，未提書名",
+      "suggestion": "保留但標註為經外知識（申8:3、6:16、6:13），或改為「耶穌三次都以『經上記著說』回答」"
+    },
+    {
+      "id": "E09",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "ref 4:18-22 過寬：4:21-22 是另一組呼召（雅各和約翰），但 title 只提彼得和安得烈",
+      "evidence": "4:18「那稱呼彼得的西門和他兄弟安得烈」；4:21「又看見弟兄二人，西庇太的兒子雅各和他兄弟約翰」",
+      "suggestion": "ref 改為 [4,18,20]，或 title 改為「呼召四個打魚的門徒：得人如得魚」"
+    },
+    {
+      "id": "E10",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「五大講論」為學術詮釋框架（經外/詮釋，需人工審核）；「5–7章」範圍可由 7:28 驗證",
+      "evidence": "5:1「就上了山」；7:28「耶穌講完了這些話」",
+      "suggestion": "標記為詮釋；可補充經文依據「耶穌講完了這些話」(7:28)"
+    },
+    {
+      "id": "E11",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "6:9-13「我們在天上的父」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E12",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "7:24-27「把房子蓋在磐石上」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E13",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "8:1-4「長大痲瘋的」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E14",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "8:5-13「百夫長」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E15",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "8:23-27「斥責風和海」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E16",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「本書以馬太命名」是書名傳統，馬太福音經文本身未提書名或作者（經外/詮釋，需人工審核）。title「稅吏」可由 10:3 驗證，9:9 本身未說稅吏",
+      "evidence": "9:9「看見一個人名叫馬太，坐在稅關上」；10:3「稅吏馬太」",
+      "suggestion": "note 標記為經外知識，或改為「10:3 的使徒名單稱他為『稅吏馬太』」"
+    },
+    {
+      "id": "E17",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "9:20-22「患了十二年的血漏」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E18",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「第10章是五大講論的第二段」為詮釋框架（經外/詮釋，需人工審核）",
+      "evidence": "11:1「耶穌吩咐完了十二個門徒」可作為段落結束依據",
+      "suggestion": "標記為詮釋"
+    },
+    {
+      "id": "E19",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "11:2-6「那將要來的是你嗎」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E20",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "12:1-8「掐起麥穗來吃」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E21",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「五大講論的第三段」為詮釋框架（經外/詮釋，需人工審核）；「集中講天國的比喻」可驗證",
+      "evidence": "13:53「耶穌說完了這些比喻」；13:31、13:33「天國好像……」",
+      "suggestion": "標記為詮釋"
+    },
+    {
+      "id": "E22",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "13:31-32「一粒芥菜種」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E23",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "14:1-12「在監裡斬了約翰」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E24",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "14:13-21「約有五千」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E25",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "14:22-33「在海面上走」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E26",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "15:21-28「迦南婦人」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E27",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "15:32-39「共有四千」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E28",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note 前半「全書的轉折點」為詮釋（經外/詮釋，需人工審核）；後半「之後耶穌開始預言受難」可驗證",
+      "evidence": "16:21「從此，耶穌才指示門徒，他必須上耶路撒冷去……被殺，第三日復活」",
+      "suggestion": "分開敘述：保留 16:21 的事實，「轉折點」標記為詮釋"
+    },
+    {
+      "id": "E29",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "17:1-8「變了形像」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E30",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「第18章是五大講論的第四段」為詮釋框架（經外/詮釋，需人工審核）",
+      "evidence": "19:1「耶穌說完了這些話」",
+      "suggestion": "標記為詮釋"
+    },
+    {
+      "id": "E31",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "19:16-22「憂憂愁愁地走了」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E32",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "20:1-16「雇人進他的葡萄園」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E33",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "21:1-11「歸於大衛的子孫！奉主名來的」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E34",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "21:12-13「推倒兌換銀錢之人的桌子」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E35",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "22:15-22「凱撒的物當歸給凱撒」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E36",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "22:34-40「盡心、盡性、盡意愛主」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E37",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "title 語法不順（「責備……有禍了」）；另 ref 內 23:14 在和合本中為「有古卷加」的異文",
+      "evidence": "23:13「你們這假冒為善的文士和法利賽人有禍了！」；23:13 末「（有古卷加：」、23:14 結尾「）」",
+      "suggestion": "title 改為「耶穌宣告文士和法利賽人有禍了」；note 可提 23:14 為異文"
+    },
+    {
+      "id": "E38",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「24–25章是五大講論的第五段」為詮釋框架（經外/詮釋，需人工審核）",
+      "evidence": "24:1 起門徒問末世；26:1「耶穌說完了這一切的話」",
+      "suggestion": "標記為詮釋"
+    },
+    {
+      "id": "E39",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "25:14-30「五千銀子」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E40",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "25:31-46「這弟兄中一個最小的」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E41",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:6-13「極貴的香膏」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E42",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:14-16「三十塊錢」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E43",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:26-29「這是我的身體」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E44",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:36-46「客西馬尼」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E45",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:69-75「你要三次不認我」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E46",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:3-5「出去吊死了」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E47",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:24「拿水在眾人面前洗手」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E48",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:32-44「釘在十字架上」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E49",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:50-51「殿裡的幔子從上到下裂為兩半」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "E50",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "ref 28:1-10 含 28:9-10 復活的耶穌親自向婦女顯現，是 title（天使宣告）以外的另一事件",
+      "evidence": "28:6「已經復活了」（天使）；28:9「忽然，耶穌遇見她們，說：『願你們平安！』」",
+      "suggestion": "ref 改為 [28,1,8]，或另立「復活的耶穌向婦女顯現」一筆"
+    },
+    {
+      "id": "E51",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "28:16-20「使萬民作我的門徒」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "P01",
+      "verdict": "flag",
+      "severity": "medium",
+      "issue": "clue 3「有一卷福音書用我的名字命名」在馬太經文中沒有依據（書名是傳統，非經文內容）；clue 1「稅吏」依據在 10:3 而非 9:9",
+      "evidence": "10:3「多馬和稅吏馬太」；9:9「坐在稅關上……你跟從我來」",
+      "suggestion": "clue 3 改為經文可證者，如「十二使徒名單中，我被稱為『稅吏馬太』」(10:3) 或「耶穌在我家中與許多稅吏和罪人一同坐席」(9:10)"
+    },
+    {
+      "id": "P02",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "3:4「吃的是蝗蟲、野蜜」；title、ref、note、clues經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "P03",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "clue 2「卻因害怕而下沉」略為誇大：經文說「將要沉下去」，隨即被耶穌拉住",
+      "evidence": "14:30「只因見風甚大，就害怕，將要沉下去」；14:31「耶穌趕緊伸手拉住他」",
+      "suggestion": "改為「……卻因害怕，將要沉下去」；其他兩條可證（4:18、16:16、26:69-75）"
+    },
+    {
+      "id": "P04",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note 中「希律安提帕」之名是經外歷史知識（經外/詮釋，需人工審核）；「兩人是不同的人」可由經文驗證。clue 2 用「嬰孩」，經文作「小孩子」",
+      "evidence": "2:19「希律死了以後」；14:1「分封的王希律」；2:8「你們去仔細尋訪那小孩子，尋到了就來報信」",
+      "suggestion": "note 改為「第14章是『分封的王希律』；第2章的希律王在 2:19 已經死了」，人名另標經外；clue 2 改「小孩子」"
+    },
+    {
+      "id": "P05",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "26:14「加略人猶大」；title、ref、note、clues經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "P06",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:2「巡撫彼拉多」；title、ref、note、clues經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "P07",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "clue 3 用「嬰孩」，和合本作「小孩子」；clue 1「把婚約解除」是對「把她休了」的意譯（可接受）",
+      "evidence": "2:14「夜間帶著小孩子和他母親往埃及去」；1:19「想要暗暗地把她休了」",
+      "suggestion": "clue 3 改為「我夜間帶著小孩子和他母親往埃及去」"
+    },
+    {
+      "id": "P08",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:32「古利奈人」；title、ref、note、clues經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "P09",
+      "verdict": "flag",
+      "severity": "medium",
+      "issue": "三條 clue 都同樣適用於「那個馬利亞」（雅各和約西的母親），無法唯一指向抹大拉的馬利亞；馬太福音中沒有她獨有的細節（七鬼見路加8:2、獨自見主見約翰20章，不可使用）",
+      "evidence": "27:56「內中有抹大拉的馬利亞，又有雅各和約西的母親馬利亞」；28:1「抹大拉的馬利亞和那個馬利亞來看墳墓」；28:5「天使對婦女說」",
+      "suggestion": "加一條經文可證的區別線索，如「我的名字前面帶著家鄉名（抹大拉）」；或在題目中接受兩位馬利亞、或改問「哪兩位婦女」"
+    },
+    {
+      "id": "P10",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:57「亞利馬太」；title、ref、note、clues經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V01",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "5:3「虛心的人有福了」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V02",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "5:14「你們是世上的光」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V03",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "5:44「要愛你們的仇敵」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V04",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "6:33「你們要先求他的國和他的義」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V05",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "7:7「你們祈求，就給你們」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V06",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「常被稱為『金律』」是經外的通稱（經外/詮釋，需人工審核）；說法本身普遍正確。title 只是半句",
+      "evidence": "7:12「所以，無論何事，你們願意人怎樣待你們，你們也要怎樣待人」",
+      "suggestion": "標記為經外通稱；title 可改為「你們願意人怎樣待你們，你們也要怎樣待人」"
+    },
+    {
+      "id": "V07",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "11:28「凡勞苦擔重擔的人」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V08",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "16:24「就當捨己」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V09",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "18:20「有兩三個人奉我的名聚會」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V10",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "22:39「要愛人如己」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V11",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "28:20「我就常與你們同在」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V12",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "4:4「人活著，不是單靠食物」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "V13",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "1:23「以馬內利」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L01",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "2:1「伯利恆」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L02",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "note「耶穌在此長大」：馬太只記約瑟一家「住在那裡」，未明說耶穌在此長大（「長大」細節來自路加2:39-40,51）；屬合理推論（經外/詮釋，需人工審核）",
+      "evidence": "2:23「到了一座城，名叫拿撒勒，就住在那裡」；4:13「後又離開拿撒勒」；21:11「加利利拿撒勒的先知耶穌」",
+      "suggestion": "改為「約瑟一家從埃及回來後住在這裡（2:23），耶穌被稱為『拿撒勒人』」"
+    },
+    {
+      "id": "L03",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "3:6「約旦河」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L04",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "4:13「迦百農」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L05",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "4:18「加利利海」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L06",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "16:13「凱撒利亞•腓立比」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L07",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "21:10「耶路撒冷」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "L08",
+      "verdict": "pass",
+      "severity": null,
+      "issue": "",
+      "evidence": "27:33「各各他」；title、ref、note經逐節查核無誤",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E02",
+      "verdict": "flag",
+      "severity": "high",
+      "issue": "「天使在夢中向約瑟顯現」在馬太出現三次，玩家答 2 章也有經文依據，答案有爭議",
+      "evidence": "1:20「有主的使者向他夢中顯現」；2:13「有主的使者向約瑟夢中顯現」；2:19「有主的使者在埃及向約瑟夢中顯現」",
+      "suggestion": "prompt 改為「天使在夢中叫約瑟娶馬利亞，並給孩子起名叫耶穌」"
+    },
+    {
+      "id": "LOC-E32",
+      "verdict": "flag",
+      "severity": "medium",
+      "issue": "「葡萄園工人的比喻」與第21章兩個葡萄園比喻（兩個兒子、惡園戶）易混，惡園戶也可視為葡萄園工人",
+      "evidence": "20:1「雇人進他的葡萄園做工」；21:28「你今天到葡萄園裡去做工」；21:33「有個家主栽了一個葡萄園……租給園戶」",
+      "suggestion": "prompt 加區別細節，如「葡萄園工人的比喻：後來的和先來的都得一錢銀子」"
+    },
+    {
+      "id": "LOC-V10",
+      "verdict": "flag",
+      "severity": "medium",
+      "issue": "prompt 以「其次也相倣」開頭，是依附上一節的半句；「愛人如己」也出現在 19:19",
+      "evidence": "22:39「其次也相倣，就是要愛人如己」；19:19「當孝敬父母；又當愛人如己」",
+      "suggestion": "prompt 改為 22:37-39 合併節錄，或加上「最大的誡命之外，其次也相倣」的情境"
+    },
+    {
+      "id": "LOC-V13",
+      "verdict": "flag",
+      "severity": "medium",
+      "issue": "prompt 含開頭「說：」與括號注釋「（以馬內利翻出來就是……）」，不是乾淨的金句",
+      "evidence": "1:23「說：必有童女懷孕生子；人要稱他的名為以馬內利。（以馬內利翻出來就是「神與我們同在」。）」",
+      "suggestion": "prompt 改為「必有童女懷孕生子；人要稱他的名為以馬內利」，括號注釋移到 explanation"
+    },
+    {
+      "id": "LOC-E07",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "「天上有聲音」說「這是我的愛子，我所喜悅的」在變像時又出現一次；prompt 有「受洗」可區分，但建議在 explanation 提醒",
+      "evidence": "3:17「從天上有聲音說：這是我的愛子，我所喜悅的」；17:5「有聲音從雲彩裡出來，說：這是我的愛子，我所喜悅的」",
+      "suggestion": "explanation 加註 17:5 也有同樣的聲音，可設 confusable"
+    },
+    {
+      "id": "LOC-E24",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "第16章耶穌回顧此事，可能有玩家答 16",
+      "evidence": "16:9「不記得那五個餅分給五千人……嗎？」",
+      "suggestion": "explanation 註明 16:9 是回顧，事件本身在 14 章"
+    },
+    {
+      "id": "LOC-E27",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "第16章耶穌回顧此事，可能有玩家答 16",
+      "evidence": "16:10「也不記得那七個餅分給四千人……嗎？」",
+      "suggestion": "explanation 註明 16:10 是回顧，事件本身在 15 章"
+    },
+    {
+      "id": "LOC-E28",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "第14章船上的人已經說過「你真是神的兒子了」，與彼得認信類似",
+      "evidence": "14:33「在船上的人都拜他，說：『你真是神的兒子了。』」；16:16「你是基督，是永生神的兒子」",
+      "suggestion": "prompt 可加地點：「在凱撒利亞•腓立比，彼得認耶穌是基督」"
+    },
+    {
+      "id": "LOC-E42",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "「三十塊錢」在第27章又出現（猶大退還、買血田）",
+      "evidence": "26:15「他們就給了他三十塊錢」；27:3「把那三十塊錢拿回來」；27:9",
+      "suggestion": "prompt 改為「猶大去見祭司長，講定三十塊錢要出賣耶穌」"
+    },
+    {
+      "id": "LOC-E48",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "「釘在十字架上」在 20:19、26:2 預言中逐字出現；prompt 是事件，答案仍是 27，但用字可能誤導",
+      "evidence": "20:19「釘在十字架上；第三日他要復活」；26:2「人子將要被交給人，釘在十字架上」；27:35「他們既將他釘在十字架上」",
+      "suggestion": "prompt 可改為「耶穌在各各他被釘十字架，兵丁拈鬮分他的衣服」"
+    },
+    {
+      "id": "LOC-V05",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "prompt 開頭殘留引號「「」",
+      "evidence": "7:7「「你們祈求，就給你們……」（原文以引號起一段講論）",
+      "suggestion": "去除開頭「「」"
+    },
+    {
+      "id": "LOC-V06",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "prompt 結尾殘留引號「」」",
+      "evidence": "7:12「……這就是律法和先知的道理。」」",
+      "suggestion": "去除結尾「」」"
+    },
+    {
+      "id": "LOC-V08",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "prompt 含敘述語「於是耶穌對門徒說：」且引號「「」未閉合；另 10:38 有相近說法",
+      "evidence": "16:24「若有人要跟從我，就當捨己，背起他的十字架來跟從我」；10:38「不背著他的十字架跟從我的，也不配作我的門徒」",
+      "suggestion": "prompt 改為「若有人要跟從我，就當捨己，背起他的十字架來跟從我」"
+    },
+    {
+      "id": "LOC-V09",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "prompt 結尾殘留引號「」」",
+      "evidence": "18:20「……那裡就有我在他們中間。」」",
+      "suggestion": "去除結尾「」」"
+    },
+    {
+      "id": "LOC-V11",
+      "verdict": "flag",
+      "severity": "low",
+      "issue": "prompt 從句子中間開始（承接 28:19），且結尾殘留「」」；1:23「神與我們同在」主題相近",
+      "evidence": "28:19「所以，你們要去，使萬民作我的門徒……」；28:20「凡我所吩咐你們的……直到世界的末了。」」",
+      "suggestion": "prompt 改為「我就常與你們同在，直到世界的末了」"
+    }
+  ]
+}

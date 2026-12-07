@@ -37,6 +37,10 @@ def main(text_path, kb_path, out_path="data/verify_report.json"):
                                  for v, t in cv.items() if r["anchor"] in t]
                     if elsewhere:
                         issues.append("錨點實際出現於：" + "、".join(elsewhere[:8]))
+        if r.get("prompt") and chap is not None:
+            joined = "".join(chap.get(str(v), "") for v in range(vs, ve + 1))
+            if r["prompt"] not in joined.replace("「", "").replace("」", ""):
+                issues.append("自訂題目文字（prompt）不是所標經文的逐字片段")
         if r["type"] == "verse" and not issues:
             r_text = "".join(chap[str(v)] for v in range(vs, ve + 1))
         else:

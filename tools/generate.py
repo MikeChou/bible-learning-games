@@ -16,6 +16,17 @@ SECTIONS = [  # 規格 3.3 關卡結構
 LOCATE_SCORING = {"0": 100, "1": 60, "2": 30, "else": 0}
 
 
+def clean_verse(t):
+    """金句題目清理：去掉括號注釋、句首敘述語（…說：）、引號。"""
+    import re
+    t = re.sub(r"（[^）]*）", "", t)
+    m = re.search(r"說：", t[:15])
+    if m:
+        t = t[m.end():]
+    t = re.sub(r"[「」『』]", "", t)
+    return t.rstrip("。")
+
+
 def section_of(ch):
     for i, (a, b, name) in enumerate(SECTIONS, 1):
         if a <= ch <= b:
@@ -31,16 +42,20 @@ def main():
 
     locate = []
     for r in recs:
-        if r["type"] not in ("event", "verse"):
+        if r["type"] not in ("event", "verse") or r.get("locate") is False:
             continue  # 人物、地點出現在多章，不適合單一章節定位
         ch = r["ref"][0]
         sec, sec_name = section_of(ch)
-        prompt = r["title"] if r["type"] == "event" else ok[r["id"]]["verse_text"]
+        if r["type"] == "event":
+            prompt = r["title"]
+        else:
+            prompt = r.get("prompt") or clean_verse(ok[r["id"]]["verse_text"])
         locate.append({
             "qid": "LOC-" + r["id"], "game": "locate", "source": r["id"],
             "prompt": prompt, "answer_chapter": ch, "ref": ok[r["id"]]["ref"],
             "section": sec, "section_name": sec_name,
             "difficulty": r["difficulty"], "explanation": r.get("note", ""),
+            "explanation_ext": r.get("note_ext", ""),
             "confusable": r.get("confusable", []),
         })
 

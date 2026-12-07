@@ -1,6 +1,6 @@
 {
  "book": "馬太福音",
- "kb_version": "0.2",
+ "kb_version": "0.3",
  "locate_scoring": {
   "0": 100,
   "1": 60,
@@ -56,19 +56,21 @@
    "section_name": "降生與預備",
    "difficulty": 1,
    "explanation": "全書以家譜開頭，強調耶穌是大衛的子孫、亞伯拉罕的後裔。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E02",
    "game": "locate",
    "source": "E02",
-   "prompt": "天使在夢中向約瑟顯現",
+   "prompt": "天使在夢中叫約瑟娶馬利亞，給孩子起名叫耶穌",
    "answer_chapter": 1,
    "ref": "1:18-25",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
-   "explanation": "馬太福音的降生記載以約瑟的角度敘述。",
+   "explanation": "注意：2:13、2:19 天使又兩次在夢中向約瑟顯現；本題指的是第一次（1:20-21）。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -82,32 +84,35 @@
    "section_name": "降生與預備",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E04",
    "game": "locate",
    "source": "E04",
-   "prompt": "約瑟帶著嬰孩和母親逃往埃及",
+   "prompt": "約瑟帶著小孩子和他母親逃往埃及",
    "answer_chapter": 2,
    "ref": "2:13-15",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E05",
    "game": "locate",
    "source": "E05",
-   "prompt": "希律殺伯利恆兩歲以內的男孩",
+   "prompt": "希律殺伯利恆兩歲以裡的男孩",
    "answer_chapter": 2,
    "ref": "2:16-18",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -121,6 +126,7 @@
    "section_name": "降生與預備",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -133,7 +139,8 @@
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "注意：17:5 耶穌變像時，天上也有同樣的聲音。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -146,7 +153,8 @@
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
-   "explanation": "耶穌三次都引用申命記的經文回答。",
+   "explanation": "耶穌三次都以「經上記著說」回答。",
+   "explanation_ext": "所引經文出自申命記（申8:3、6:16、6:13）。",
    "confusable": []
   },
   {
@@ -155,11 +163,12 @@
    "source": "E09",
    "prompt": "呼召彼得和安得烈：得人如得魚",
    "answer_chapter": 4,
-   "ref": "4:18-22",
+   "ref": "4:18-20",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -172,7 +181,8 @@
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
-   "explanation": "登山寶訓是馬太福音五大講論的第一段（5–7章）。",
+   "explanation": "7:28 說「耶穌講完了這些話」，登山寶訓到此結束。",
+   "explanation_ext": "學者常把馬太福音的講論分為五大段（5–7、10、13、18、24–25章），登山寶訓是第一段。",
    "confusable": []
   },
   {
@@ -186,6 +196,7 @@
    "section_name": "登山寶訓",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -199,6 +210,7 @@
    "section_name": "登山寶訓",
    "difficulty": 2,
    "explanation": "登山寶訓以這個比喻作結尾。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -212,6 +224,7 @@
    "section_name": "神蹟與差遣",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -225,6 +238,7 @@
    "section_name": "神蹟與差遣",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -238,6 +252,7 @@
    "section_name": "神蹟與差遣",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -250,7 +265,8 @@
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
-   "explanation": "本書以馬太命名。",
+   "explanation": "10:3 的使徒名單稱他為「稅吏馬太」。",
+   "explanation_ext": "傳統上本書以馬太命名。",
    "confusable": []
   },
   {
@@ -264,6 +280,7 @@
    "section_name": "神蹟與差遣",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -276,7 +293,8 @@
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
-   "explanation": "第10章是五大講論的第二段。",
+   "explanation": "",
+   "explanation_ext": "五大講論的第二段。",
    "confusable": []
   },
   {
@@ -290,6 +308,7 @@
    "section_name": "反對與天國比喻",
    "difficulty": 3,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -303,6 +322,7 @@
    "section_name": "反對與天國比喻",
    "difficulty": 3,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -315,7 +335,8 @@
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 1,
-   "explanation": "第13章是五大講論的第三段，集中講天國的比喻。",
+   "explanation": "第13章集中記載天國的比喻。",
+   "explanation_ext": "五大講論的第三段。",
    "confusable": []
   },
   {
@@ -329,6 +350,7 @@
    "section_name": "反對與天國比喻",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -342,6 +364,7 @@
    "section_name": "門徒的訓練",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -354,7 +377,8 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 1,
-   "explanation": "注意：第15章另有七個餅餵飽四千人，兩次不可混淆。",
+   "explanation": "注意：第15章另有七個餅餵飽四千人；16:9 耶穌回顧此事，但事件本身在第14章。",
+   "explanation_ext": "",
    "confusable": [
     "E27"
    ]
@@ -370,6 +394,7 @@
    "section_name": "門徒的訓練",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -383,6 +408,7 @@
    "section_name": "門徒的訓練",
    "difficulty": 3,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -395,7 +421,8 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 3,
-   "explanation": "注意：第14章是五餅二魚餵飽五千人。",
+   "explanation": "注意：第14章是五餅二魚餵飽五千人；16:10 耶穌回顧此事，但事件本身在第15章。",
+   "explanation_ext": "",
    "confusable": [
     "E24"
    ]
@@ -404,13 +431,14 @@
    "qid": "LOC-E28",
    "game": "locate",
    "source": "E28",
-   "prompt": "彼得認耶穌是基督",
+   "prompt": "在凱撒利亞•腓立比，彼得認耶穌是基督",
    "answer_chapter": 16,
    "ref": "16:13-20",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
-   "explanation": "這是全書的轉折點，之後耶穌開始預言自己的受難。",
+   "explanation": "16:21 起，耶穌開始指示門徒自己必須受苦、被殺、第三日復活。",
+   "explanation_ext": "常被視為全書的轉折點。",
    "confusable": []
   },
   {
@@ -424,6 +452,7 @@
    "section_name": "門徒的訓練",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -436,7 +465,8 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
-   "explanation": "第18章是五大講論的第四段。",
+   "explanation": "",
+   "explanation_ext": "五大講論的第四段。",
    "confusable": []
   },
   {
@@ -450,19 +480,21 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E32",
    "game": "locate",
    "source": "E32",
-   "prompt": "葡萄園工人的比喻",
+   "prompt": "葡萄園工人的比喻：先來後來的都得一錢銀子",
    "answer_chapter": 20,
    "ref": "20:1-16",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 3,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -476,6 +508,7 @@
    "section_name": "往耶路撒冷",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -489,6 +522,7 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -502,6 +536,7 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -515,19 +550,21 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E37",
    "game": "locate",
    "source": "E37",
-   "prompt": "耶穌責備文士和法利賽人有禍了",
+   "prompt": "耶穌宣告文士和法利賽人有禍了",
    "answer_chapter": 23,
    "ref": "23:13-36",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "23:14 在和合本中是「有古卷加」的異文。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -540,7 +577,8 @@
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
-   "explanation": "24–25章是五大講論的第五段，講末世與預備。",
+   "explanation": "",
+   "explanation_ext": "24–25章是五大講論的第五段，講末世與預備。",
    "confusable": []
   },
   {
@@ -554,6 +592,7 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -567,6 +606,7 @@
    "section_name": "往耶路撒冷",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -580,19 +620,21 @@
    "section_name": "受難與復活",
    "difficulty": 3,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E42",
    "game": "locate",
    "source": "E42",
-   "prompt": "猶大以三十塊錢出賣耶穌",
+   "prompt": "猶大去見祭司長，講定三十塊錢出賣耶穌",
    "answer_chapter": 26,
    "ref": "26:14-16",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -606,6 +648,7 @@
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -619,6 +662,7 @@
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -632,6 +676,7 @@
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -645,6 +690,7 @@
    "section_name": "受難與復活",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -658,19 +704,21 @@
    "section_name": "受難與復活",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-E48",
    "game": "locate",
    "source": "E48",
-   "prompt": "耶穌被釘在十字架上",
+   "prompt": "耶穌在各各他被釘十字架，兵丁拈鬮分他的衣服",
    "answer_chapter": 27,
    "ref": "27:32-44",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -684,6 +732,7 @@
    "section_name": "受難與復活",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -692,11 +741,12 @@
    "source": "E50",
    "prompt": "天使宣告：他已經復活了",
    "answer_chapter": 28,
-   "ref": "28:1-10",
+   "ref": "28:1-8",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
@@ -710,175 +760,175 @@
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "全書以大使命結束。",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V01",
    "game": "locate",
    "source": "V01",
-   "prompt": "虛心的人有福了！因為天國是他們的。",
+   "prompt": "虛心的人有福了！因為天國是他們的",
    "answer_chapter": 5,
    "ref": "5:3",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V02",
    "game": "locate",
    "source": "V02",
-   "prompt": "你們是世上的光。城造在山上是不能隱藏的。",
+   "prompt": "你們是世上的光。城造在山上是不能隱藏的",
    "answer_chapter": 5,
    "ref": "5:14",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V03",
    "game": "locate",
    "source": "V03",
-   "prompt": "只是我告訴你們，要愛你們的仇敵，為那逼迫你們的禱告。",
+   "prompt": "只是我告訴你們，要愛你們的仇敵，為那逼迫你們的禱告",
    "answer_chapter": 5,
    "ref": "5:44",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V04",
    "game": "locate",
    "source": "V04",
-   "prompt": "你們要先求他的國和他的義，這些東西都要加給你們了。",
+   "prompt": "你們要先求他的國和他的義，這些東西都要加給你們了",
    "answer_chapter": 6,
    "ref": "6:33",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V05",
    "game": "locate",
    "source": "V05",
-   "prompt": "「你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。",
+   "prompt": "你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門",
    "answer_chapter": 7,
    "ref": "7:7",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V06",
    "game": "locate",
    "source": "V06",
-   "prompt": "所以，無論何事，你們願意人怎樣待你們，你們也要怎樣待人，因為這就是律法和先知的道理。」",
+   "prompt": "所以，無論何事，你們願意人怎樣待你們，你們也要怎樣待人，因為這就是律法和先知的道理",
    "answer_chapter": 7,
    "ref": "7:12",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 2,
-   "explanation": "常被稱為「金律」。",
+   "explanation": "",
+   "explanation_ext": "常被稱為「金律」。",
    "confusable": []
   },
   {
    "qid": "LOC-V07",
    "game": "locate",
    "source": "V07",
-   "prompt": "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。",
+   "prompt": "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息",
    "answer_chapter": 11,
    "ref": "11:28",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V08",
    "game": "locate",
    "source": "V08",
-   "prompt": "於是耶穌對門徒說：「若有人要跟從我，就當捨己，背起他的十字架來跟從我。",
+   "prompt": "若有人要跟從我，就當捨己，背起他的十字架來跟從我",
    "answer_chapter": 16,
    "ref": "16:24",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V09",
    "game": "locate",
    "source": "V09",
-   "prompt": "因為無論在哪裡，有兩三個人奉我的名聚會，那裡就有我在他們中間。」",
+   "prompt": "因為無論在哪裡，有兩三個人奉我的名聚會，那裡就有我在他們中間",
    "answer_chapter": 18,
    "ref": "18:20",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
    "explanation": "",
-   "confusable": []
-  },
-  {
-   "qid": "LOC-V10",
-   "game": "locate",
-   "source": "V10",
-   "prompt": "其次也相倣，就是要愛人如己。",
-   "answer_chapter": 22,
-   "ref": "22:39",
-   "section": 6,
-   "section_name": "往耶路撒冷",
-   "difficulty": 2,
-   "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V11",
    "game": "locate",
    "source": "V11",
-   "prompt": "凡我所吩咐你們的，都教訓他們遵守，我就常與你們同在，直到世界的末了。」",
+   "prompt": "我就常與你們同在，直到世界的末了",
    "answer_chapter": 28,
    "ref": "28:20",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V12",
    "game": "locate",
    "source": "V12",
-   "prompt": "耶穌卻回答說：「經上記著說：人活著，不是單靠食物，乃是靠神口裡所出的一切話。」",
+   "prompt": "經上記著說：人活著，不是單靠食物，乃是靠神口裡所出的一切話",
    "answer_chapter": 4,
    "ref": "4:4",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   },
   {
    "qid": "LOC-V13",
    "game": "locate",
    "source": "V13",
-   "prompt": "說：必有童女懷孕生子；人要稱他的名為以馬內利。（以馬內利翻出來就是「神與我們同在」。）",
+   "prompt": "必有童女懷孕生子；人要稱他的名為以馬內利",
    "answer_chapter": 1,
    "ref": "1:23",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
    "explanation": "",
+   "explanation_ext": "",
    "confusable": []
   }
  ],
@@ -923,7 +973,7 @@
    "items": [
     {
      "source": "E04",
-     "title": "約瑟帶著嬰孩和母親逃往埃及",
+     "title": "約瑟帶著小孩子和他母親逃往埃及",
      "ref": "2:13-15"
     },
     {
@@ -956,7 +1006,7 @@
    "items": [
     {
      "source": "E05",
-     "title": "希律殺伯利恆兩歲以內的男孩",
+     "title": "希律殺伯利恆兩歲以裡的男孩",
      "ref": "2:16-18"
     },
     {
@@ -990,7 +1040,7 @@
     {
      "source": "E09",
      "title": "呼召彼得和安得烈：得人如得魚",
-     "ref": "4:18-22"
+     "ref": "4:18-20"
     },
     {
      "source": "E11",
@@ -1004,12 +1054,12 @@
     },
     {
      "source": "E37",
-     "title": "耶穌責備文士和法利賽人有禍了",
+     "title": "耶穌宣告文士和法利賽人有禍了",
      "ref": "23:13-36"
     },
     {
      "source": "E48",
-     "title": "耶穌被釘在十字架上",
+     "title": "耶穌在各各他被釘十字架，兵丁拈鬮分他的衣服",
      "ref": "27:32-44"
     }
    ],
@@ -1076,7 +1126,7 @@
     {
      "source": "E50",
      "title": "天使宣告：他已經復活了",
-     "ref": "28:1-10"
+     "ref": "28:1-8"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1121,7 +1171,7 @@
    "items": [
     {
      "source": "E02",
-     "title": "天使在夢中向約瑟顯現",
+     "title": "天使在夢中叫約瑟娶馬利亞，給孩子起名叫耶穌",
      "ref": "1:18-25"
     },
     {
@@ -1141,7 +1191,7 @@
     },
     {
      "source": "E42",
-     "title": "猶大以三十塊錢出賣耶穌",
+     "title": "猶大去見祭司長，講定三十塊錢出賣耶穌",
      "ref": "26:14-16"
     }
    ],
@@ -1192,7 +1242,7 @@
     },
     {
      "source": "E28",
-     "title": "彼得認耶穌是基督",
+     "title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
      "ref": "16:13-20"
     },
     {
@@ -1220,7 +1270,7 @@
     },
     {
      "source": "E32",
-     "title": "葡萄園工人的比喻",
+     "title": "葡萄園工人的比喻：先來後來的都得一錢銀子",
      "ref": "20:1-16"
     },
     {
@@ -1235,7 +1285,7 @@
     },
     {
      "source": "E37",
-     "title": "耶穌責備文士和法利賽人有禍了",
+     "title": "耶穌宣告文士和法利賽人有禍了",
      "ref": "23:13-36"
     }
    ],
