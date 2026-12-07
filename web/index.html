@@ -169,6 +169,11 @@ function record(q, pts){
   if (pts < 100) rec.wrong.push(q.id);
   store.set(rec);
 }
+/* 重新開一局時，該遊戲的錯題本歸零（熟練度保留）；在錯題本裡練習不歸零 */
+function resetWrong(game){
+  if (game==="locate") rec.wrong = []; else rec.wrongOrder = [];
+  store.set(rec);
+}
 
 /* ---------- 章節條 ---------- */
 function strip({onPick, mastery=false, range=[1,N]}={}){
@@ -232,7 +237,7 @@ const wrongOrder = () => DATA.order.filter(o => rec.wrongOrder.includes(o.id));
 const GAMES = {
   locate: { name:"這是第幾章？", desc:"讀一段經文，點出它在第幾章。猜中 100 分，差一章 60 分，差兩章 30 分。", count:() => `${DATA.locate.length} 題` },
   order:  { name:"事件排序", desc:"把幾段經文排成在書中出現的先後順序。", count:() => `${DATA.order.length} 組` },
-  wrong:  { name:"錯題本", desc:"重練之前沒有答對的題目。答對後會從錯題本移除。", count:() => `${wrongLocate().length + wrongOrder().length} 題` },
+  wrong:  { name:"錯題本", desc:"重練上一局沒有答對的題目。答對後會從錯題本移除；重新開一局時會歸零。", count:() => `${wrongLocate().length + wrongOrder().length} 題` },
 };
 
 function soloHome(){
@@ -267,6 +272,7 @@ function scopePick(game){
   $("#bk").onclick = soloHome;
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
     const sc = SCOPES.find(s => s.key===b.dataset.sc);
+    resetWrong(game);
     game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,10), sc.name, sc.range)
                     : playOrder(shuffle(orderIn(sc)), sc.name);
   });
@@ -284,7 +290,7 @@ function wrongHome(){
         <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span></button>
     </div>
     <ul class="list" style="margin-top:20px">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span><span>${q.ch}:${q.v}</span></li>`).join("")}</ul>`
-    : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡。</p>
+    : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡；每次重新開一局都會歸零。</p>
        <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
   $("#bk").onclick = soloHome;
   const go = $("#go"); if (go) go.onclick = () => scopePick("locate");
@@ -339,7 +345,7 @@ function playLocate(qs, title, range, back=soloHome){
         <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
       <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
     $("#bk").onclick = back;
-    $("#again").onclick = () => back===soloHome ? playLocate(shuffle(qs), title, range) : wrongHome();
+    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate"); playLocate(shuffle(qs), title, range); } else wrongHome(); };
   };
   next();
 }
