@@ -1,6 +1,6 @@
 {
- "total": 82,
- "passed": 82,
+ "total": 81,
+ "passed": 81,
  "failed": 0,
  "results": [
   {
@@ -590,16 +590,6 @@
    "ref": "27:32",
    "anchor_ref": "27:32",
    "anchor_text": "他們出來的時候，遇見一個古利奈人，名叫西門，就勉強他同去，好背著耶穌的十字架。",
-   "passed": true,
-   "issues": []
-  },
-  {
-   "id": "P09",
-   "type": "person",
-   "title": "抹大拉的馬利亞",
-   "ref": "28:1",
-   "anchor_ref": "28:1",
-   "anchor_text": "安息日將盡，七日的頭一日，天快亮的時候，抹大拉的馬利亞和那個馬利亞來看墳墓。",
    "passed": true,
    "issues": []
   },

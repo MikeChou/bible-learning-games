@@ -16,7 +16,7 @@ from scripture import render  # noqa: E402
 
 text = json.load(open(ROOT / "data/matthew_cuv.json", encoding="utf-8"))["chapters"]
 q = json.load(open(ROOT / "data/questions_matthew.json", encoding="utf-8"))
-SHOW_EXT = False  # 「經外／詮釋」待使用者決定（Q20）；決定前不給玩家看
+SHOW_EXT = True  # Q20：使用者決定顯示「經外／詮釋」（B3）
 
 errors = []
 

@@ -203,7 +203,7 @@ function revealHTML(q){
     return `<p><sup>${x.v}</sup>${esc(x.t.slice(0,a))}<mark>${esc(x.t.slice(a,b))}</mark>${esc(x.t.slice(b))}</p>`;
   }).join("");
   const note = q.note ? `<div class="note"><b>說明</b>${esc(q.note)}</div>` : "";
-  const ext = q.ext ? `<div class="note"><b>說明（經外）</b>${esc(q.ext)}</div>` : "";
+  const ext = q.ext ? `<div class="note"><b>說明（經外／詮釋）</b>${esc(q.ext)}</div>` : "";
   return `<div class="ctx">${ctx}</div>${note}${ext}`;
 }
 
