@@ -3,8 +3,6 @@
  "kb_version": "1.0",
  "locate_scoring": {
   "0": 100,
-  "1": 60,
-  "2": 30,
   "else": 0
  },
  "sections": [
