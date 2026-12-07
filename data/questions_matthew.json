@@ -1,6 +1,6 @@
 {
  "book": "馬太福音",
- "kb_version": "0.4",
+ "kb_version": "0.5",
  "locate_scoring": {
   "0": 100,
   "1": 60,
@@ -63,7 +63,7 @@
    "qid": "LOC-E02",
    "game": "locate",
    "source": "E02",
-   "prompt": "天使在夢中叫約瑟娶馬利亞，給孩子起名叫耶穌",
+   "prompt": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
    "answer_chapter": 1,
    "ref": "1:18-25",
    "section": 1,
@@ -153,7 +153,7 @@
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
-   "explanation": "耶穌三次都以「經上記著說」回答（4:4、4:7、4:10）。",
+   "explanation": "耶穌三次都引用經上所記的話回答（4:4、4:7、4:10）。",
    "explanation_ext": "所引經文出自申命記（申8:3、6:16、6:13）。",
    "confusable": []
   },
@@ -217,13 +217,13 @@
    "qid": "LOC-E13",
    "game": "locate",
    "source": "E13",
-   "prompt": "耶穌潔淨長大痲瘋的人",
+   "prompt": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
    "answer_chapter": 8,
    "ref": "8:1-4",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "注意：10:8、11:5 也提到長大痲瘋的得潔淨，但那是差遣的吩咐與對約翰的回答；這件事本身在第8章。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -273,13 +273,13 @@
    "qid": "LOC-E17",
    "game": "locate",
    "source": "E17",
-   "prompt": "患血漏的婦人摸耶穌的衣裳繸子",
+   "prompt": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
    "answer_chapter": 9,
    "ref": "9:20-22",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "注意：14:36 也有許多病人摸耶穌的衣裳繸子，但這位婦人的事在第9章。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -343,13 +343,13 @@
    "qid": "LOC-E22",
    "game": "locate",
    "source": "E22",
-   "prompt": "芥菜種的比喻",
+   "prompt": "芥菜種的天國比喻",
    "answer_chapter": 13,
    "ref": "13:31-32",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "注意：17:20 耶穌也以芥菜種比喻信心，但天國比喻在第13章。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -387,7 +387,7 @@
    "qid": "LOC-E25",
    "game": "locate",
    "source": "E25",
-   "prompt": "耶穌在海上行走，彼得也下船走向他",
+   "prompt": "耶穌夜裡步行海上，彼得也下船走向他",
    "answer_chapter": 14,
    "ref": "14:22-33",
    "section": 5,
@@ -557,13 +557,13 @@
    "qid": "LOC-E37",
    "game": "locate",
    "source": "E37",
-   "prompt": "耶穌嚴厲責備假冒為善的宗教領袖",
+   "prompt": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
    "answer_chapter": 23,
    "ref": "23:13-36",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
-   "explanation": "23:14 在和合本中是有古卷加的異文。",
+   "explanation": "23:14 在和合本中是有古卷加的異文，所以錨點取 23:15。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -599,7 +599,7 @@
    "qid": "LOC-E40",
    "game": "locate",
    "source": "E40",
-   "prompt": "綿羊和山羊：做在最小的弟兄身上",
+   "prompt": "綿羊和山羊的比喻：王按人怎樣對待最小的弟兄來審判",
    "answer_chapter": 25,
    "ref": "25:31-46",
    "section": 6,
@@ -627,7 +627,7 @@
    "qid": "LOC-E42",
    "game": "locate",
    "source": "E42",
-   "prompt": "猶大向祭司長出賣耶穌，得了三十塊錢",
+   "prompt": "猶大向祭司長出賣耶穌，收了銀錢",
    "answer_chapter": 26,
    "ref": "26:14-16",
    "section": 7,
@@ -739,7 +739,7 @@
    "qid": "LOC-E50",
    "game": "locate",
    "source": "E50",
-   "prompt": "天使宣告：他已經復活了",
+   "prompt": "天使在墳墓前向婦女宣告耶穌復活",
    "answer_chapter": 28,
    "ref": "28:1-8",
    "section": 7,
@@ -871,7 +871,7 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "注意：10:38 也提到背十字架跟從主，但講到捨己的這句在第16章。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -955,7 +955,7 @@
     },
     {
      "source": "E25",
-     "title": "耶穌在海上行走，彼得也下船走向他",
+     "title": "耶穌夜裡步行海上，彼得也下船走向他",
      "ref": "14:22-33"
     },
     {
@@ -1054,7 +1054,7 @@
     },
     {
      "source": "E37",
-     "title": "耶穌嚴厲責備假冒為善的宗教領袖",
+     "title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
      "ref": "23:13-36"
     },
     {
@@ -1082,12 +1082,12 @@
     },
     {
      "source": "E17",
-     "title": "患血漏的婦人摸耶穌的衣裳繸子",
+     "title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
      "ref": "9:20-22"
     },
     {
      "source": "E22",
-     "title": "芥菜種的比喻",
+     "title": "芥菜種的天國比喻",
      "ref": "13:31-32"
     },
     {
@@ -1110,7 +1110,7 @@
     },
     {
      "source": "E13",
-     "title": "耶穌潔淨長大痲瘋的人",
+     "title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
      "ref": "8:1-4"
     },
     {
@@ -1125,7 +1125,7 @@
     },
     {
      "source": "E50",
-     "title": "天使宣告：他已經復活了",
+     "title": "天使在墳墓前向婦女宣告耶穌復活",
      "ref": "28:1-8"
     }
    ],
@@ -1171,7 +1171,7 @@
    "items": [
     {
      "source": "E02",
-     "title": "天使在夢中叫約瑟娶馬利亞，給孩子起名叫耶穌",
+     "title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
      "ref": "1:18-25"
     },
     {
@@ -1191,7 +1191,7 @@
     },
     {
      "source": "E42",
-     "title": "猶大向祭司長出賣耶穌，得了三十塊錢",
+     "title": "猶大向祭司長出賣耶穌，收了銀錢",
      "ref": "26:14-16"
     }
    ],
@@ -1285,7 +1285,7 @@
     },
     {
      "source": "E37",
-     "title": "耶穌嚴厲責備假冒為善的宗教領袖",
+     "title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
      "ref": "23:13-36"
     }
    ],

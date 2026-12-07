@@ -9,14 +9,56 @@
 用法：python3 tools/verify.py data/matthew_cuv.json data/knowledge_matthew.json
 輸出：data/verify_report.json
 """
+import difflib
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from scripture import Q_RE, find_runs, render  # noqa: E402
 
 EDITOR_FIELDS = ("title", "note", "note_ext", "prompt")
+PUNCT = re.compile(r"[\s，。、；：？！「」『』（）─－•．,.;:?!()]")
+FUZZY_MIN, FUZZY_RATIO = 6, 0.75
+
+
+def normalized_hits(segment_text, chapters_text):
+    """去掉標點與引號後，找與經文逐字相同 >= 6 字的片段（抓夾著標點的照抄）。"""
+    s = PUNCT.sub("", segment_text)
+    hits, i = [], 0
+    while i + 6 <= len(s):
+        if s[i:i + 6] in chapters_text:
+            j = i + 6
+            while j < len(s) and s[i:j + 1] in chapters_text:
+                j += 1
+            hits.append(s[i:j])
+            i = j
+        else:
+            i += 1
+    return hits
+
+
+def fuzzy_hits(segment_text, verses):
+    """仿經文偵測：編者文字的子句與某節經文相似度 >= 0.75，卻不是原文。"""
+    out = []
+    for clause in re.split(r"[，。；：、！？]", segment_text):
+        c = PUNCT.sub("", clause)
+        if len(c) < FUZZY_MIN:
+            continue
+        for vt in verses:
+            v = PUNCT.sub("", vt)
+            if c in v:
+                continue
+            for k in range(0, max(1, len(v) - len(c) + 1)):
+                w = v[k:k + len(c) + 2]
+                if difflib.SequenceMatcher(None, c, w).ratio() >= FUZZY_RATIO:
+                    out.append((clause, w))
+                    break
+            else:
+                continue
+            break
+    return out
 
 
 def main(text_path, kb_path, out_path="data/verify_report.json"):
@@ -58,6 +100,12 @@ def main(text_path, kb_path, out_path="data/verify_report.json"):
             runs = find_runs(masked, text, [(ch, v) for v in range(vs, ve + 1)])
             for i, j, *_ in runs:
                 issues.append(f"{f} 含未經模板的經文字句：{masked[i:j]}")
+            plain = Q_RE.sub("", masked).replace("\0", "")
+            chap_text = PUNCT.sub("", "".join(text[str(ch)].values()))
+            for h in normalized_hits(plain, chap_text):
+                issues.append(f"{f} 含夾著標點的經文字句（需用模板）：{h}")
+            for clause, w in fuzzy_hits(plain, list(text[str(ch)].values())):
+                issues.append(f"{f} 疑似仿經文（與原文相似卻不同）：{clause} ≈ {w}")
         results.append({
             "id": r["id"], "type": r["type"],
             "title": render(r["title"], text), "ref": f"{ch}:{vs}" + ("" if vs == ve else f"-{ve}"),

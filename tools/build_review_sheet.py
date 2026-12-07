@@ -21,7 +21,7 @@ TYPE_ZH = {"event": "事件", "person": "人物", "verse": "金句", "place": "�
 def main():
     kb = json.load(open("data/knowledge_matthew.json", encoding="utf-8"))
     ver = {x["id"]: x for x in json.load(open("data/verify_report.json", encoding="utf-8"))["results"]}
-    rev = json.load(open("data/ai_review.json", encoding="utf-8"))
+    rev = json.load(open("data/ai_review_v04.json", encoding="utf-8"))
     rv = {}
     for it in rev["items"]:
         rv.setdefault(it["id"], []).append(it)
@@ -31,7 +31,7 @@ def main():
     wb = Workbook()
     ws = wb.active
     ws.title = "資料審核"
-    head = ["編號", "類型", "標題（v0.4）", "章節", "AI 審核", "Claude 處理", "你的決定", "你的意見",
+    head = ["編號", "類型", "標題（v0.5）", "章節", "AI 審核", "Claude 處理", "你的決定", "你的意見",
             "AI 指出的問題", "經外／詮釋說明（需你確認）", "解說（經文可驗證）", "線索（人物）", "錨點經文（程式取自原文）", "嚴重度", "程式驗證"]
     ws.append(head)
     order = {"high": 0, "medium": 1, "low": 2, None: 3}
@@ -47,7 +47,7 @@ def main():
         elif r.get("note_ext"):
             handled = "已把經外／詮釋內容拆到 J 欄，請確認是否保留"
         elif flags:
-            handled = "已依建議修正（v0.4）"
+            handled = "已依建議修正（v0.5）"
         else:
             handled = ""
         if r.get("locate") is False:
@@ -66,7 +66,7 @@ def main():
 
     # 題目層級的標記（經文定位、事件排序）
     ws2 = wb.create_sheet("題目標記")
-    ws2.append(["題號", "目前題目（v0.4）", "AI 指出的問題", "Claude 處理", "你的決定", "你的意見", "嚴重度"])
+    ws2.append(["題號", "目前題目（v0.5）", "AI 指出的問題", "Claude 處理", "你的決定", "你的意見", "嚴重度"])
     qmap = {x["qid"]: x for x in q["locate"]}
     qmap.update({x["qid"]: x for x in q["order"]})
     for qid, items in rv.items():
@@ -80,7 +80,7 @@ def main():
                 prompt, handled = "（已排除，不出這題）", "已排除於經文定位題"
             else:
                 prompt = qq.get("prompt") or " → ".join(it["title"] for it in qq.get("items", []))
-                handled = "已依建議修正（v0.4）"
+                handled = "已依建議修正（v0.5）"
             ws2.append([qid, prompt, i["issue"], handled, None, None,
                         {"high": "高", "medium": "中", "low": "低"}.get(i.get("severity"), "")])
     dv2 = DataValidation(type="list", formula1='"通過,修改,刪除"', allow_blank=True)
