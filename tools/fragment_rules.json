@@ -1,0 +1,10 @@
+{
+  "note": "方案 A 片段規則（D-014）。數字可調整，調整後重跑 verify.py。",
+  "max_chars_per_fragment": 25,
+  "max_fragments_per_clue": 2,
+  "max_chars_per_clue": 40,
+  "count_excludes_punctuation": true,
+  "clause_boundary_chars": "，。；：！？、「」『』─",
+  "locate_fragment_must_be_unique_in_book": true,
+  "forbid_in_fragment": ["（", "）"]
+}

@@ -16,10 +16,11 @@ book_noq = re.sub(r"[「」『』]", "", book)
 checked, bad = 0, []
 for x in q["locate"]:
     strings = [x["prompt"], x["explanation"], x.get("explanation_ext", "")]
-    if kb[x["source"]]["type"] == "verse":  # 金句題目整句都必須是原文
-        checked += 1
-        if x["prompt"] not in book_noq:
-            bad.append((x["qid"], "金句題目不是原文", x["prompt"]))
+    # 方案 A：每一題的題目都必須是原文片段，且位於所標的節
+    checked += 1
+    c, v = x["ref"].split(":")
+    if x["prompt"] not in text[c][v]:
+        bad.append((x["qid"], "題目不是該節原文", x["prompt"]))
     for s in strings:
         for frag in re.findall(r"「([^」]+)」", s):
             checked += 1
@@ -27,10 +28,17 @@ for x in q["locate"]:
                 bad.append((x["qid"], "引文不是原文", frag))
 for o in q["order"]:
     for it in o["items"]:
-        for frag in re.findall(r"「([^」]+)」", it["title"]):
+        checked += 1
+        c, v = it["ref"].split(":")
+        if it["card"] not in text[c][v]:
+            bad.append((o["qid"], "排序卡片不是該節原文", it["card"]))
+for w in q.get("who", []):
+    for clue in w["clues"]:
+        for f in clue:
             checked += 1
-            if frag not in book:
-                bad.append((o["qid"], "引文不是原文", frag))
+            c, v = f["ref"].split(":")
+            if f["text"] not in text[c][v]:
+                bad.append((w["qid"], "人物線索不是該節原文", f["text"]))
 print(f"稽核經文片段 {checked} 處，不符 {len(bad)} 處")
 for b in bad:
     print(*b)

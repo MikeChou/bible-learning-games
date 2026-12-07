@@ -50,10 +50,9 @@ def main():
         for f in ("title", "note", "note_ext"):
             if r.get(f):
                 r[f] = render(r[f], text)
-        if r.get("prompt"):
-            r["prompt"] = render(r["prompt"], text, brackets=False)
-        if r.get("clues"):
-            r["clues"] = [render(c, text) for c in r["clues"]]
+        if r.get("fragment"):
+            r["fragment_text"] = render(r["fragment"], text, brackets=False)
+            r["fragment_ref"] = "{}:{}".format(*r["fragment"][4:-2].split(":")[0:2])
 
     locate = []
     for r in recs:
@@ -61,15 +60,11 @@ def main():
             continue  # 人物、地點出現在多章，不適合單一章節定位
         ch = r["ref"][0]
         sec, sec_name = section_of(ch)
-        if r["type"] == "event":
-            prompt = r["title"]
-        else:
-            ch_, vs_, ve_ = r["ref"]
-            src = "".join(text[str(ch_)][str(v)] for v in range(vs_, ve_ + 1))
-            prompt = r.get("prompt") or clean_verse(src)
+        # 方案 A（D-014）：題目一律是程式取出的原文片段
+        prompt = render(r["fragment"], text, brackets=False)
         locate.append({
             "qid": "LOC-" + r["id"], "game": "locate", "source": r["id"],
-            "prompt": prompt, "answer_chapter": ch, "ref": ok[r["id"]]["ref"],
+            "prompt": prompt, "internal_title": r["title"], "answer_chapter": ch, "ref": r["fragment_ref"],
             "section": sec, "section_name": sec_name,
             "difficulty": r["difficulty"], "explanation": r.get("note", ""),
             "explanation_ext": r.get("note_ext", ""),
@@ -95,8 +90,8 @@ def main():
         pick.sort(key=lambda e: (e["ref"][0], e["ref"][1]))
         order.append({
             "qid": f"ORD-{n + 1:02d}", "game": "order", "scope": "全書",
-            "items": [{"source": e["id"], "title": e["title"],
-                       "ref": ok[e["id"]]["ref"]} for e in pick],
+            "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
+                       "ref": e["fragment_ref"]} for e in pick],
             "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
         })
     # 關卡組：同一關卡內至少 4 個不同章節事件時出題
@@ -108,17 +103,28 @@ def main():
             pick = list(uniq.values())[:5]
             order.append({
                 "qid": f"ORD-S{s}", "game": "order", "scope": SECTIONS[s - 1][2],
-                "items": [{"source": e["id"], "title": e["title"],
-                           "ref": ok[e["id"]]["ref"]} for e in pick],
+                "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
+                           "ref": e["fragment_ref"]} for e in pick],
                 "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
+            })
+
+    who = []
+    for r in recs:
+        if r["type"] == "person" and r.get("clue_fragments") and not r.get("pending"):
+            who.append({
+                "qid": "WHO-" + r["id"], "game": "who", "source": r["id"], "answer": r["title"],
+                "clues": [[{"text": render(t, text, brackets=False),
+                            "ref": "{}:{}".format(*t[4:-2].split(":")[0:2])} for t in clue]
+                          for clue in r["clue_fragments"]],
             })
 
     out = {"book": kb["book"], "kb_version": kb["version"],
            "locate_scoring": LOCATE_SCORING, "sections": SECTIONS,
-           "locate": locate, "order": order}
+           "locate": locate, "order": order, "who": who,
+           "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"}
     json.dump(out, open("data/questions_matthew.json", "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    print(f"經文定位 {len(locate)} 題；事件排序 {len(order)} 組")
+    print(f"經文定位 {len(locate)} 題；事件排序 {len(order)} 組；猜人物 {len(who)} 題（第二階段用）")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
  "book": "馬太福音",
- "kb_version": "0.5",
+ "kb_version": "0.6",
  "locate_scoring": {
   "0": 100,
   "1": 60,
@@ -49,9 +49,10 @@
    "qid": "LOC-E01",
    "game": "locate",
    "source": "E01",
-   "prompt": "全書開頭：耶穌的家譜，三組各十四代",
+   "prompt": "亞伯拉罕生以撒；以撒生雅各",
+   "internal_title": "全書開頭：耶穌的家譜，三組各十四代",
    "answer_chapter": 1,
-   "ref": "1:1-17",
+   "ref": "1:2",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -63,9 +64,10 @@
    "qid": "LOC-E02",
    "game": "locate",
    "source": "E02",
-   "prompt": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
+   "prompt": "只管娶過你的妻子馬利亞來",
+   "internal_title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
    "answer_chapter": 1,
-   "ref": "1:18-25",
+   "ref": "1:20",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
@@ -77,9 +79,10 @@
    "qid": "LOC-E03",
    "game": "locate",
    "source": "E03",
-   "prompt": "東方的博士來朝拜新生的王",
+   "prompt": "我們在東方看見他的星，特來拜他",
+   "internal_title": "東方的博士來朝拜新生的王",
    "answer_chapter": 2,
-   "ref": "2:1-12",
+   "ref": "2:2",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -91,9 +94,10 @@
    "qid": "LOC-E04",
    "game": "locate",
    "source": "E04",
-   "prompt": "約瑟連夜帶全家逃到埃及",
+   "prompt": "夜間帶著小孩子和他母親往埃及去",
+   "internal_title": "約瑟連夜帶全家逃到埃及",
    "answer_chapter": 2,
-   "ref": "2:13-15",
+   "ref": "2:14",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
@@ -105,9 +109,10 @@
    "qid": "LOC-E05",
    "game": "locate",
    "source": "E05",
-   "prompt": "希律殺伯利恆兩歲以裡的男孩",
+   "prompt": "凡兩歲以裡的，都殺盡了",
+   "internal_title": "希律殺伯利恆兩歲以裡的男孩",
    "answer_chapter": 2,
-   "ref": "2:16-18",
+   "ref": "2:16",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 2,
@@ -119,9 +124,10 @@
    "qid": "LOC-E06",
    "game": "locate",
    "source": "E06",
-   "prompt": "施洗約翰在曠野傳悔改的道",
+   "prompt": "預備主的道，修直他的路！",
+   "internal_title": "施洗約翰在曠野傳悔改的道",
    "answer_chapter": 3,
-   "ref": "3:1-12",
+   "ref": "3:3",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -133,9 +139,10 @@
    "qid": "LOC-E07",
    "game": "locate",
    "source": "E07",
-   "prompt": "耶穌受洗，天上有聲音稱他為愛子",
+   "prompt": "他就看見神的靈彷彿鴿子降下",
+   "internal_title": "耶穌受洗，天上有聲音稱他為愛子",
    "answer_chapter": 3,
-   "ref": "3:13-17",
+   "ref": "3:16",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -147,9 +154,10 @@
    "qid": "LOC-E08",
    "game": "locate",
    "source": "E08",
-   "prompt": "耶穌在曠野受魔鬼試探",
+   "prompt": "他禁食四十晝夜，後來就餓了",
+   "internal_title": "耶穌在曠野受魔鬼試探",
    "answer_chapter": 4,
-   "ref": "4:1-11",
+   "ref": "4:2",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -161,9 +169,10 @@
    "qid": "LOC-E09",
    "game": "locate",
    "source": "E09",
-   "prompt": "呼召彼得和安得烈：得人如得魚",
+   "prompt": "我要叫你們得人如得魚一樣",
+   "internal_title": "呼召彼得和安得烈：得人如得魚",
    "answer_chapter": 4,
-   "ref": "4:18-20",
+   "ref": "4:19",
    "section": 1,
    "section_name": "降生與預備",
    "difficulty": 1,
@@ -175,9 +184,10 @@
    "qid": "LOC-E10",
    "game": "locate",
    "source": "E10",
-   "prompt": "登山寶訓開始：八福",
+   "prompt": "哀慟的人有福了！因為他們必得安慰",
+   "internal_title": "登山寶訓開始：八福",
    "answer_chapter": 5,
-   "ref": "5:1-12",
+   "ref": "5:4",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
@@ -189,9 +199,10 @@
    "qid": "LOC-E11",
    "game": "locate",
    "source": "E11",
-   "prompt": "耶穌教導門徒主禱文",
+   "prompt": "願你的國降臨；願你的旨意行在地上，如同行在天上",
+   "internal_title": "耶穌教導門徒主禱文",
    "answer_chapter": 6,
-   "ref": "6:9-13",
+   "ref": "6:10",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 1,
@@ -203,9 +214,10 @@
    "qid": "LOC-E12",
    "game": "locate",
    "source": "E12",
-   "prompt": "聰明人與愚拙人蓋房子的比喻",
+   "prompt": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
+   "internal_title": "聰明人與愚拙人蓋房子的比喻",
    "answer_chapter": 7,
-   "ref": "7:24-27",
+   "ref": "7:25",
    "section": 2,
    "section_name": "登山寶訓",
    "difficulty": 2,
@@ -217,9 +229,10 @@
    "qid": "LOC-E13",
    "game": "locate",
    "source": "E13",
-   "prompt": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
+   "prompt": "主若肯，必能叫我潔淨了",
+   "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
    "answer_chapter": 8,
-   "ref": "8:1-4",
+   "ref": "8:2",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
@@ -231,9 +244,10 @@
    "qid": "LOC-E14",
    "game": "locate",
    "source": "E14",
-   "prompt": "百夫長的僕人得醫治",
+   "prompt": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
+   "internal_title": "百夫長的僕人得醫治",
    "answer_chapter": 8,
-   "ref": "8:5-13",
+   "ref": "8:6",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
@@ -245,9 +259,10 @@
    "qid": "LOC-E15",
    "game": "locate",
    "source": "E15",
-   "prompt": "耶穌平靜風和海",
+   "prompt": "這是怎樣的人？連風和海也聽從他了！",
+   "internal_title": "耶穌平靜風和海",
    "answer_chapter": 8,
-   "ref": "8:23-27",
+   "ref": "8:27",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
@@ -259,7 +274,8 @@
    "qid": "LOC-E16",
    "game": "locate",
    "source": "E16",
-   "prompt": "耶穌呼召稅吏馬太",
+   "prompt": "看見一個人名叫馬太，坐在稅關上",
+   "internal_title": "耶穌呼召稅吏馬太",
    "answer_chapter": 9,
    "ref": "9:9",
    "section": 3,
@@ -273,9 +289,10 @@
    "qid": "LOC-E17",
    "game": "locate",
    "source": "E17",
-   "prompt": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
+   "prompt": "我只摸他的衣裳，就必痊癒",
+   "internal_title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
    "answer_chapter": 9,
-   "ref": "9:20-22",
+   "ref": "9:21",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
@@ -287,9 +304,10 @@
    "qid": "LOC-E18",
    "game": "locate",
    "source": "E18",
-   "prompt": "耶穌差遣十二使徒",
+   "prompt": "給他們權柄，能趕逐污鬼，並醫治各樣的病症",
+   "internal_title": "耶穌差遣十二使徒",
    "answer_chapter": 10,
-   "ref": "10:1-15",
+   "ref": "10:1",
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
@@ -301,9 +319,10 @@
    "qid": "LOC-E19",
    "game": "locate",
    "source": "E19",
-   "prompt": "施洗約翰在監裡差門徒問耶穌",
+   "prompt": "那將要來的是你嗎？還是我們等候別人呢",
+   "internal_title": "施洗約翰在監裡差門徒問耶穌",
    "answer_chapter": 11,
-   "ref": "11:2-6",
+   "ref": "11:3",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 3,
@@ -315,9 +334,10 @@
    "qid": "LOC-E20",
    "game": "locate",
    "source": "E20",
-   "prompt": "門徒在安息日掐麥穗",
+   "prompt": "他的門徒餓了，就掐起麥穗來吃",
+   "internal_title": "門徒在安息日掐麥穗",
    "answer_chapter": 12,
-   "ref": "12:1-8",
+   "ref": "12:1",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 3,
@@ -329,9 +349,10 @@
    "qid": "LOC-E21",
    "game": "locate",
    "source": "E21",
-   "prompt": "撒種的比喻",
+   "prompt": "有一個撒種的出去撒種",
+   "internal_title": "撒種的比喻",
    "answer_chapter": 13,
-   "ref": "13:1-9",
+   "ref": "13:3",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 1,
@@ -343,9 +364,10 @@
    "qid": "LOC-E22",
    "game": "locate",
    "source": "E22",
-   "prompt": "芥菜種的天國比喻",
+   "prompt": "這原是百種裡最小的",
+   "internal_title": "芥菜種的天國比喻",
    "answer_chapter": 13,
-   "ref": "13:31-32",
+   "ref": "13:32",
    "section": 4,
    "section_name": "反對與天國比喻",
    "difficulty": 2,
@@ -357,9 +379,10 @@
    "qid": "LOC-E23",
    "game": "locate",
    "source": "E23",
-   "prompt": "施洗約翰被希律斬首",
+   "prompt": "把頭放在盤子裡，拿來給了女子",
+   "internal_title": "施洗約翰被希律斬首",
    "answer_chapter": 14,
-   "ref": "14:1-12",
+   "ref": "14:11",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
@@ -371,9 +394,10 @@
    "qid": "LOC-E24",
    "game": "locate",
    "source": "E24",
-   "prompt": "五餅二魚，餵飽五千人",
+   "prompt": "吃的人，除了婦女孩子，約有五千",
+   "internal_title": "五餅二魚，餵飽五千人",
    "answer_chapter": 14,
-   "ref": "14:13-21",
+   "ref": "14:21",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 1,
@@ -387,9 +411,10 @@
    "qid": "LOC-E25",
    "game": "locate",
    "source": "E25",
-   "prompt": "耶穌夜裡步行海上，彼得也下船走向他",
+   "prompt": "門徒看見他在海面上走，就驚慌了",
+   "internal_title": "耶穌夜裡步行海上，彼得也下船走向他",
    "answer_chapter": 14,
-   "ref": "14:22-33",
+   "ref": "14:26",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
@@ -401,9 +426,10 @@
    "qid": "LOC-E26",
    "game": "locate",
    "source": "E26",
-   "prompt": "迦南婦人的信心",
+   "prompt": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
+   "internal_title": "迦南婦人的信心",
    "answer_chapter": 15,
-   "ref": "15:21-28",
+   "ref": "15:22",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 3,
@@ -415,9 +441,10 @@
    "qid": "LOC-E27",
    "game": "locate",
    "source": "E27",
-   "prompt": "七個餅，餵飽四千人",
+   "prompt": "吃的人，除了婦女孩子，共有四千",
+   "internal_title": "七個餅，餵飽四千人",
    "answer_chapter": 15,
-   "ref": "15:32-39",
+   "ref": "15:38",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 3,
@@ -431,9 +458,10 @@
    "qid": "LOC-E28",
    "game": "locate",
    "source": "E28",
-   "prompt": "在凱撒利亞•腓立比，彼得認耶穌是基督",
+   "prompt": "你是基督，是永生神的兒子",
+   "internal_title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
    "answer_chapter": 16,
-   "ref": "16:13-20",
+   "ref": "16:16",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
@@ -445,9 +473,10 @@
    "qid": "LOC-E29",
    "game": "locate",
    "source": "E29",
-   "prompt": "耶穌在高山上變像",
+   "prompt": "臉面明亮如日頭，衣裳潔白如光",
+   "internal_title": "耶穌在高山上變像",
    "answer_chapter": 17,
-   "ref": "17:1-8",
+   "ref": "17:2",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
@@ -459,9 +488,10 @@
    "qid": "LOC-E30",
    "game": "locate",
    "source": "E30",
-   "prompt": "彼得問要饒恕幾次，耶穌說「七十個七次」",
+   "prompt": "不是到七次，乃是到七十個七次",
+   "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
    "answer_chapter": 18,
-   "ref": "18:21-22",
+   "ref": "18:22",
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
@@ -473,9 +503,10 @@
    "qid": "LOC-E31",
    "game": "locate",
    "source": "E31",
-   "prompt": "少年財主聽了耶穌的話，憂愁地離開",
+   "prompt": "那少年人聽見這話，就憂憂愁愁地走了",
+   "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
    "answer_chapter": 19,
-   "ref": "19:16-22",
+   "ref": "19:22",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -487,9 +518,10 @@
    "qid": "LOC-E32",
    "game": "locate",
    "source": "E32",
-   "prompt": "葡萄園工人的比喻：先來後來的都得一錢銀子",
+   "prompt": "和工人講定一天一錢銀子",
+   "internal_title": "葡萄園工人的比喻：先來後來的都得一錢銀子",
    "answer_chapter": 20,
-   "ref": "20:1-16",
+   "ref": "20:2",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 3,
@@ -501,9 +533,10 @@
    "qid": "LOC-E33",
    "game": "locate",
    "source": "E33",
-   "prompt": "耶穌騎驢進耶路撒冷",
+   "prompt": "眾人多半把衣服鋪在路上",
+   "internal_title": "耶穌騎驢進耶路撒冷",
    "answer_chapter": 21,
-   "ref": "21:1-11",
+   "ref": "21:8",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 1,
@@ -515,9 +548,10 @@
    "qid": "LOC-E34",
    "game": "locate",
    "source": "E34",
-   "prompt": "耶穌潔淨聖殿",
+   "prompt": "我的殿必稱為禱告的殿，你們倒使它成為賊窩了",
+   "internal_title": "耶穌潔淨聖殿",
    "answer_chapter": 21,
-   "ref": "21:12-13",
+   "ref": "21:13",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -529,9 +563,10 @@
    "qid": "LOC-E35",
    "game": "locate",
    "source": "E35",
-   "prompt": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
+   "prompt": "凱撒的物當歸給凱撒；神的物當歸給神",
+   "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
    "answer_chapter": 22,
-   "ref": "22:15-22",
+   "ref": "22:21",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -543,9 +578,10 @@
    "qid": "LOC-E36",
    "game": "locate",
    "source": "E36",
-   "prompt": "律法上最大的誡命是哪一條",
+   "prompt": "你要盡心、盡性、盡意愛主─你的神",
+   "internal_title": "律法上最大的誡命是哪一條",
    "answer_chapter": 22,
-   "ref": "22:34-40",
+   "ref": "22:37",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -557,9 +593,10 @@
    "qid": "LOC-E37",
    "game": "locate",
    "source": "E37",
-   "prompt": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
+   "prompt": "因為你們走遍洋海陸地，勾引一個人入教",
+   "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
    "answer_chapter": 23,
-   "ref": "23:13-36",
+   "ref": "23:15",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -571,9 +608,10 @@
    "qid": "LOC-E38",
    "game": "locate",
    "source": "E38",
-   "prompt": "十個童女的比喻",
+   "prompt": "天國好比十個童女拿著燈出去迎接新郎",
+   "internal_title": "十個童女的比喻",
    "answer_chapter": 25,
-   "ref": "25:1-13",
+   "ref": "25:1",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -585,9 +623,10 @@
    "qid": "LOC-E39",
    "game": "locate",
    "source": "E39",
-   "prompt": "按才幹受託銀子的比喻",
+   "prompt": "你交給我五千銀子",
+   "internal_title": "按才幹受託銀子的比喻",
    "answer_chapter": 25,
-   "ref": "25:14-30",
+   "ref": "25:20",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -599,9 +638,10 @@
    "qid": "LOC-E40",
    "game": "locate",
    "source": "E40",
-   "prompt": "綿羊和山羊的比喻：王按人怎樣對待最小的弟兄來審判",
+   "prompt": "這些事你們既做在我這弟兄中一個最小的身上",
+   "internal_title": "綿羊和山羊的比喻：王按人怎樣對待最小的弟兄來審判",
    "answer_chapter": 25,
-   "ref": "25:31-46",
+   "ref": "25:40",
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
@@ -613,9 +653,10 @@
    "qid": "LOC-E41",
    "game": "locate",
    "source": "E41",
-   "prompt": "一個女人用極貴的香膏澆在耶穌頭上",
+   "prompt": "有一個女人拿著一玉瓶極貴的香膏來",
+   "internal_title": "一個女人用極貴的香膏澆在耶穌頭上",
    "answer_chapter": 26,
-   "ref": "26:6-13",
+   "ref": "26:7",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 3,
@@ -627,9 +668,10 @@
    "qid": "LOC-E42",
    "game": "locate",
    "source": "E42",
-   "prompt": "猶大向祭司長出賣耶穌，收了銀錢",
+   "prompt": "他們就給了他三十塊錢",
+   "internal_title": "猶大向祭司長出賣耶穌，收了銀錢",
    "answer_chapter": 26,
-   "ref": "26:14-16",
+   "ref": "26:15",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -641,9 +683,10 @@
    "qid": "LOC-E43",
    "game": "locate",
    "source": "E43",
-   "prompt": "最後的晚餐：耶穌擘餅說「這是我的身體」",
+   "prompt": "你們拿著吃，這是我的身體",
+   "internal_title": "最後的晚餐：耶穌擘餅說「這是我的身體」",
    "answer_chapter": 26,
-   "ref": "26:26-29",
+   "ref": "26:26",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -655,9 +698,10 @@
    "qid": "LOC-E44",
    "game": "locate",
    "source": "E44",
-   "prompt": "耶穌在客西馬尼禱告",
+   "prompt": "你們坐在這裡，等我到那邊去禱告",
+   "internal_title": "耶穌在客西馬尼禱告",
    "answer_chapter": 26,
-   "ref": "26:36-46",
+   "ref": "26:36",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -669,9 +713,10 @@
    "qid": "LOC-E45",
    "game": "locate",
    "source": "E45",
-   "prompt": "彼得三次不認主，雞就叫了",
+   "prompt": "立時，雞就叫了",
+   "internal_title": "彼得三次不認主，雞就叫了",
    "answer_chapter": 26,
-   "ref": "26:69-75",
+   "ref": "26:74",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -683,9 +728,10 @@
    "qid": "LOC-E46",
    "game": "locate",
    "source": "E46",
-   "prompt": "猶大後悔，把錢丟在殿裡後自盡",
+   "prompt": "猶大就把那銀錢丟在殿裡，出去吊死了",
+   "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
    "answer_chapter": 27,
-   "ref": "27:3-5",
+   "ref": "27:5",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 2,
@@ -697,7 +743,8 @@
    "qid": "LOC-E47",
    "game": "locate",
    "source": "E47",
-   "prompt": "彼拉多當眾洗手",
+   "prompt": "流這義人的血，罪不在我，你們承當吧",
+   "internal_title": "彼拉多當眾洗手",
    "answer_chapter": 27,
    "ref": "27:24",
    "section": 7,
@@ -711,9 +758,10 @@
    "qid": "LOC-E48",
    "game": "locate",
    "source": "E48",
-   "prompt": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
+   "prompt": "他們既將他釘在十字架上，就拈鬮分他的衣服",
+   "internal_title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
    "answer_chapter": 27,
-   "ref": "27:32-44",
+   "ref": "27:35",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -725,9 +773,10 @@
    "qid": "LOC-E49",
    "game": "locate",
    "source": "E49",
-   "prompt": "耶穌斷氣時，聖殿的幔子裂為兩半",
+   "prompt": "忽然，殿裡的幔子從上到下裂為兩半",
+   "internal_title": "耶穌斷氣時，聖殿的幔子裂為兩半",
    "answer_chapter": 27,
-   "ref": "27:50-51",
+   "ref": "27:51",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 2,
@@ -739,9 +788,10 @@
    "qid": "LOC-E50",
    "game": "locate",
    "source": "E50",
-   "prompt": "天使在墳墓前向婦女宣告耶穌復活",
+   "prompt": "他不在這裡，照他所說的，已經復活了",
+   "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
    "answer_chapter": 28,
-   "ref": "28:1-8",
+   "ref": "28:6",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -753,9 +803,10 @@
    "qid": "LOC-E51",
    "game": "locate",
    "source": "E51",
-   "prompt": "大使命：「使萬民作我的門徒」",
+   "prompt": "所以，你們要去，使萬民作我的門徒",
+   "internal_title": "大使命：「使萬民作我的門徒」",
    "answer_chapter": 28,
-   "ref": "28:16-20",
+   "ref": "28:19",
    "section": 7,
    "section_name": "受難與復活",
    "difficulty": 1,
@@ -768,6 +819,7 @@
    "game": "locate",
    "source": "V01",
    "prompt": "虛心的人有福了！因為天國是他們的",
+   "internal_title": "「虛心的人有福了」",
    "answer_chapter": 5,
    "ref": "5:3",
    "section": 2,
@@ -781,7 +833,8 @@
    "qid": "LOC-V02",
    "game": "locate",
    "source": "V02",
-   "prompt": "你們是世上的光。城造在山上是不能隱藏的",
+   "prompt": "你們是世上的光",
+   "internal_title": "「你們是世上的光」",
    "answer_chapter": 5,
    "ref": "5:14",
    "section": 2,
@@ -795,7 +848,8 @@
    "qid": "LOC-V03",
    "game": "locate",
    "source": "V03",
-   "prompt": "只是我告訴你們，要愛你們的仇敵，為那逼迫你們的禱告",
+   "prompt": "要愛你們的仇敵，為那逼迫你們的禱告",
+   "internal_title": "「要愛你們的仇敵」",
    "answer_chapter": 5,
    "ref": "5:44",
    "section": 2,
@@ -810,6 +864,7 @@
    "game": "locate",
    "source": "V04",
    "prompt": "你們要先求他的國和他的義，這些東西都要加給你們了",
+   "internal_title": "「先求他的國和他的義」",
    "answer_chapter": 6,
    "ref": "6:33",
    "section": 2,
@@ -824,6 +879,7 @@
    "game": "locate",
    "source": "V05",
    "prompt": "你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門",
+   "internal_title": "「你們祈求，就給你們」",
    "answer_chapter": 7,
    "ref": "7:7",
    "section": 2,
@@ -837,7 +893,8 @@
    "qid": "LOC-V06",
    "game": "locate",
    "source": "V06",
-   "prompt": "所以，無論何事，你們願意人怎樣待你們，你們也要怎樣待人，因為這就是律法和先知的道理",
+   "prompt": "無論何事，你們願意人怎樣待你們，你們也要怎樣待人",
+   "internal_title": "「你們願意人怎樣待你們，你們也要怎樣待人」",
    "answer_chapter": 7,
    "ref": "7:12",
    "section": 2,
@@ -852,6 +909,7 @@
    "game": "locate",
    "source": "V07",
    "prompt": "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息",
+   "internal_title": "「凡勞苦擔重擔的人可以到我這裡來」",
    "answer_chapter": 11,
    "ref": "11:28",
    "section": 4,
@@ -866,6 +924,7 @@
    "game": "locate",
    "source": "V08",
    "prompt": "若有人要跟從我，就當捨己，背起他的十字架來跟從我",
+   "internal_title": "「就當捨己，背起他的十字架來跟從我」",
    "answer_chapter": 16,
    "ref": "16:24",
    "section": 5,
@@ -879,7 +938,8 @@
    "qid": "LOC-V09",
    "game": "locate",
    "source": "V09",
-   "prompt": "因為無論在哪裡，有兩三個人奉我的名聚會，那裡就有我在他們中間",
+   "prompt": "有兩三個人奉我的名聚會，那裡就有我在他們中間",
+   "internal_title": "「兩三個人奉我的名聚會」",
    "answer_chapter": 18,
    "ref": "18:20",
    "section": 5,
@@ -894,6 +954,7 @@
    "game": "locate",
    "source": "V11",
    "prompt": "我就常與你們同在，直到世界的末了",
+   "internal_title": "「我就常與你們同在」",
    "answer_chapter": 28,
    "ref": "28:20",
    "section": 7,
@@ -907,7 +968,8 @@
    "qid": "LOC-V12",
    "game": "locate",
    "source": "V12",
-   "prompt": "經上記著說：人活著，不是單靠食物，乃是靠神口裡所出的一切話",
+   "prompt": "人活著，不是單靠食物，乃是靠神口裡所出的一切話",
+   "internal_title": "「人活著，不是單靠食物」",
    "answer_chapter": 4,
    "ref": "4:4",
    "section": 1,
@@ -922,6 +984,7 @@
    "game": "locate",
    "source": "V13",
    "prompt": "必有童女懷孕生子；人要稱他的名為以馬內利",
+   "internal_title": "以馬內利：「神與我們同在」",
    "answer_chapter": 1,
    "ref": "1:23",
    "section": 1,
@@ -940,28 +1003,33 @@
    "items": [
     {
      "source": "E01",
-     "title": "全書開頭：耶穌的家譜，三組各十四代",
-     "ref": "1:1-17"
+     "card": "亞伯拉罕生以撒；以撒生雅各",
+     "internal_title": "全書開頭：耶穌的家譜，三組各十四代",
+     "ref": "1:2"
     },
     {
      "source": "E11",
-     "title": "耶穌教導門徒主禱文",
-     "ref": "6:9-13"
+     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
+     "internal_title": "耶穌教導門徒主禱文",
+     "ref": "6:10"
     },
     {
      "source": "E14",
-     "title": "百夫長的僕人得醫治",
-     "ref": "8:5-13"
+     "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
+     "internal_title": "百夫長的僕人得醫治",
+     "ref": "8:6"
     },
     {
      "source": "E25",
-     "title": "耶穌夜裡步行海上，彼得也下船走向他",
-     "ref": "14:22-33"
+     "card": "門徒看見他在海面上走，就驚慌了",
+     "internal_title": "耶穌夜裡步行海上，彼得也下船走向他",
+     "ref": "14:26"
     },
     {
      "source": "E31",
-     "title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:16-22"
+     "card": "那少年人聽見這話，就憂憂愁愁地走了",
+     "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
+     "ref": "19:22"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -973,28 +1041,33 @@
    "items": [
     {
      "source": "E04",
-     "title": "約瑟連夜帶全家逃到埃及",
-     "ref": "2:13-15"
+     "card": "夜間帶著小孩子和他母親往埃及去",
+     "internal_title": "約瑟連夜帶全家逃到埃及",
+     "ref": "2:14"
     },
     {
      "source": "E21",
-     "title": "撒種的比喻",
-     "ref": "13:1-9"
+     "card": "有一個撒種的出去撒種",
+     "internal_title": "撒種的比喻",
+     "ref": "13:3"
     },
     {
      "source": "E30",
-     "title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
-     "ref": "18:21-22"
+     "card": "不是到七次，乃是到七十個七次",
+     "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
+     "ref": "18:22"
     },
     {
      "source": "E35",
-     "title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
-     "ref": "22:15-22"
+     "card": "凱撒的物當歸給凱撒；神的物當歸給神",
+     "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
+     "ref": "22:21"
     },
     {
      "source": "E43",
-     "title": "最後的晚餐：耶穌擘餅說「這是我的身體」",
-     "ref": "26:26-29"
+     "card": "你們拿著吃，這是我的身體",
+     "internal_title": "最後的晚餐：耶穌擘餅說「這是我的身體」",
+     "ref": "26:26"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1006,28 +1079,33 @@
    "items": [
     {
      "source": "E05",
-     "title": "希律殺伯利恆兩歲以裡的男孩",
-     "ref": "2:16-18"
+     "card": "凡兩歲以裡的，都殺盡了",
+     "internal_title": "希律殺伯利恆兩歲以裡的男孩",
+     "ref": "2:16"
     },
     {
      "source": "E16",
-     "title": "耶穌呼召稅吏馬太",
+     "card": "看見一個人名叫馬太，坐在稅關上",
+     "internal_title": "耶穌呼召稅吏馬太",
      "ref": "9:9"
     },
     {
      "source": "E19",
-     "title": "施洗約翰在監裡差門徒問耶穌",
-     "ref": "11:2-6"
+     "card": "那將要來的是你嗎？還是我們等候別人呢",
+     "internal_title": "施洗約翰在監裡差門徒問耶穌",
+     "ref": "11:3"
     },
     {
      "source": "E23",
-     "title": "施洗約翰被希律斬首",
-     "ref": "14:1-12"
+     "card": "把頭放在盤子裡，拿來給了女子",
+     "internal_title": "施洗約翰被希律斬首",
+     "ref": "14:11"
     },
     {
      "source": "E46",
-     "title": "猶大後悔，把錢丟在殿裡後自盡",
-     "ref": "27:3-5"
+     "card": "猶大就把那銀錢丟在殿裡，出去吊死了",
+     "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
+     "ref": "27:5"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1039,28 +1117,33 @@
    "items": [
     {
      "source": "E09",
-     "title": "呼召彼得和安得烈：得人如得魚",
-     "ref": "4:18-20"
+     "card": "我要叫你們得人如得魚一樣",
+     "internal_title": "呼召彼得和安得烈：得人如得魚",
+     "ref": "4:19"
     },
     {
      "source": "E11",
-     "title": "耶穌教導門徒主禱文",
-     "ref": "6:9-13"
+     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
+     "internal_title": "耶穌教導門徒主禱文",
+     "ref": "6:10"
     },
     {
      "source": "E27",
-     "title": "七個餅，餵飽四千人",
-     "ref": "15:32-39"
+     "card": "吃的人，除了婦女孩子，共有四千",
+     "internal_title": "七個餅，餵飽四千人",
+     "ref": "15:38"
     },
     {
      "source": "E37",
-     "title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
-     "ref": "23:13-36"
+     "card": "因為你們走遍洋海陸地，勾引一個人入教",
+     "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
+     "ref": "23:15"
     },
     {
      "source": "E48",
-     "title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
-     "ref": "27:32-44"
+     "card": "他們既將他釘在十字架上，就拈鬮分他的衣服",
+     "internal_title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
+     "ref": "27:35"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1072,28 +1155,33 @@
    "items": [
     {
      "source": "E07",
-     "title": "耶穌受洗，天上有聲音稱他為愛子",
-     "ref": "3:13-17"
+     "card": "他就看見神的靈彷彿鴿子降下",
+     "internal_title": "耶穌受洗，天上有聲音稱他為愛子",
+     "ref": "3:16"
     },
     {
      "source": "E12",
-     "title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:24-27"
+     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
+     "internal_title": "聰明人與愚拙人蓋房子的比喻",
+     "ref": "7:25"
     },
     {
      "source": "E17",
-     "title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
-     "ref": "9:20-22"
+     "card": "我只摸他的衣裳，就必痊癒",
+     "internal_title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
+     "ref": "9:21"
     },
     {
      "source": "E22",
-     "title": "芥菜種的天國比喻",
-     "ref": "13:31-32"
+     "card": "這原是百種裡最小的",
+     "internal_title": "芥菜種的天國比喻",
+     "ref": "13:32"
     },
     {
      "source": "E49",
-     "title": "耶穌斷氣時，聖殿的幔子裂為兩半",
-     "ref": "27:50-51"
+     "card": "忽然，殿裡的幔子從上到下裂為兩半",
+     "internal_title": "耶穌斷氣時，聖殿的幔子裂為兩半",
+     "ref": "27:51"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1105,28 +1193,33 @@
    "items": [
     {
      "source": "E08",
-     "title": "耶穌在曠野受魔鬼試探",
-     "ref": "4:1-11"
+     "card": "他禁食四十晝夜，後來就餓了",
+     "internal_title": "耶穌在曠野受魔鬼試探",
+     "ref": "4:2"
     },
     {
      "source": "E13",
-     "title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
-     "ref": "8:1-4"
+     "card": "主若肯，必能叫我潔淨了",
+     "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
+     "ref": "8:2"
     },
     {
      "source": "E21",
-     "title": "撒種的比喻",
-     "ref": "13:1-9"
+     "card": "有一個撒種的出去撒種",
+     "internal_title": "撒種的比喻",
+     "ref": "13:3"
     },
     {
      "source": "E24",
-     "title": "五餅二魚，餵飽五千人",
-     "ref": "14:13-21"
+     "card": "吃的人，除了婦女孩子，約有五千",
+     "internal_title": "五餅二魚，餵飽五千人",
+     "ref": "14:21"
     },
     {
      "source": "E50",
-     "title": "天使在墳墓前向婦女宣告耶穌復活",
-     "ref": "28:1-8"
+     "card": "他不在這裡，照他所說的，已經復活了",
+     "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
+     "ref": "28:6"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1138,27 +1231,32 @@
    "items": [
     {
      "source": "E06",
-     "title": "施洗約翰在曠野傳悔改的道",
-     "ref": "3:1-12"
+     "card": "預備主的道，修直他的路！",
+     "internal_title": "施洗約翰在曠野傳悔改的道",
+     "ref": "3:3"
     },
     {
      "source": "E11",
-     "title": "耶穌教導門徒主禱文",
-     "ref": "6:9-13"
+     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
+     "internal_title": "耶穌教導門徒主禱文",
+     "ref": "6:10"
     },
     {
      "source": "E14",
-     "title": "百夫長的僕人得醫治",
-     "ref": "8:5-13"
+     "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
+     "internal_title": "百夫長的僕人得醫治",
+     "ref": "8:6"
     },
     {
      "source": "E26",
-     "title": "迦南婦人的信心",
-     "ref": "15:21-28"
+     "card": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
+     "internal_title": "迦南婦人的信心",
+     "ref": "15:22"
     },
     {
      "source": "E47",
-     "title": "彼拉多當眾洗手",
+     "card": "流這義人的血，罪不在我，你們承當吧",
+     "internal_title": "彼拉多當眾洗手",
      "ref": "27:24"
     }
    ],
@@ -1171,28 +1269,33 @@
    "items": [
     {
      "source": "E02",
-     "title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
-     "ref": "1:18-25"
+     "card": "只管娶過你的妻子馬利亞來",
+     "internal_title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
+     "ref": "1:20"
     },
     {
      "source": "E12",
-     "title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:24-27"
+     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
+     "internal_title": "聰明人與愚拙人蓋房子的比喻",
+     "ref": "7:25"
     },
     {
      "source": "E18",
-     "title": "耶穌差遣十二使徒",
-     "ref": "10:1-15"
+     "card": "給他們權柄，能趕逐污鬼，並醫治各樣的病症",
+     "internal_title": "耶穌差遣十二使徒",
+     "ref": "10:1"
     },
     {
      "source": "E20",
-     "title": "門徒在安息日掐麥穗",
-     "ref": "12:1-8"
+     "card": "他的門徒餓了，就掐起麥穗來吃",
+     "internal_title": "門徒在安息日掐麥穗",
+     "ref": "12:1"
     },
     {
      "source": "E42",
-     "title": "猶大向祭司長出賣耶穌，收了銀錢",
-     "ref": "26:14-16"
+     "card": "他們就給了他三十塊錢",
+     "internal_title": "猶大向祭司長出賣耶穌，收了銀錢",
+     "ref": "26:15"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1204,23 +1307,27 @@
    "items": [
     {
      "source": "E01",
-     "title": "全書開頭：耶穌的家譜，三組各十四代",
-     "ref": "1:1-17"
+     "card": "亞伯拉罕生以撒；以撒生雅各",
+     "internal_title": "全書開頭：耶穌的家譜，三組各十四代",
+     "ref": "1:2"
     },
     {
      "source": "E03",
-     "title": "東方的博士來朝拜新生的王",
-     "ref": "2:1-12"
+     "card": "我們在東方看見他的星，特來拜他",
+     "internal_title": "東方的博士來朝拜新生的王",
+     "ref": "2:2"
     },
     {
      "source": "E06",
-     "title": "施洗約翰在曠野傳悔改的道",
-     "ref": "3:1-12"
+     "card": "預備主的道，修直他的路！",
+     "internal_title": "施洗約翰在曠野傳悔改的道",
+     "ref": "3:3"
     },
     {
      "source": "E08",
-     "title": "耶穌在曠野受魔鬼試探",
-     "ref": "4:1-11"
+     "card": "他禁食四十晝夜，後來就餓了",
+     "internal_title": "耶穌在曠野受魔鬼試探",
+     "ref": "4:2"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1232,28 +1339,33 @@
    "items": [
     {
      "source": "E23",
-     "title": "施洗約翰被希律斬首",
-     "ref": "14:1-12"
+     "card": "把頭放在盤子裡，拿來給了女子",
+     "internal_title": "施洗約翰被希律斬首",
+     "ref": "14:11"
     },
     {
      "source": "E26",
-     "title": "迦南婦人的信心",
-     "ref": "15:21-28"
+     "card": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
+     "internal_title": "迦南婦人的信心",
+     "ref": "15:22"
     },
     {
      "source": "E28",
-     "title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
-     "ref": "16:13-20"
+     "card": "你是基督，是永生神的兒子",
+     "internal_title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
+     "ref": "16:16"
     },
     {
      "source": "E29",
-     "title": "耶穌在高山上變像",
-     "ref": "17:1-8"
+     "card": "臉面明亮如日頭，衣裳潔白如光",
+     "internal_title": "耶穌在高山上變像",
+     "ref": "17:2"
     },
     {
      "source": "E30",
-     "title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
-     "ref": "18:21-22"
+     "card": "不是到七次，乃是到七十個七次",
+     "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
+     "ref": "18:22"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1265,31 +1377,275 @@
    "items": [
     {
      "source": "E31",
-     "title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:16-22"
+     "card": "那少年人聽見這話，就憂憂愁愁地走了",
+     "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
+     "ref": "19:22"
     },
     {
      "source": "E32",
-     "title": "葡萄園工人的比喻：先來後來的都得一錢銀子",
-     "ref": "20:1-16"
+     "card": "和工人講定一天一錢銀子",
+     "internal_title": "葡萄園工人的比喻：先來後來的都得一錢銀子",
+     "ref": "20:2"
     },
     {
      "source": "E33",
-     "title": "耶穌騎驢進耶路撒冷",
-     "ref": "21:1-11"
+     "card": "眾人多半把衣服鋪在路上",
+     "internal_title": "耶穌騎驢進耶路撒冷",
+     "ref": "21:8"
     },
     {
      "source": "E35",
-     "title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
-     "ref": "22:15-22"
+     "card": "凱撒的物當歸給凱撒；神的物當歸給神",
+     "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
+     "ref": "22:21"
     },
     {
      "source": "E37",
-     "title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
-     "ref": "23:13-36"
+     "card": "因為你們走遍洋海陸地，勾引一個人入教",
+     "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
+     "ref": "23:15"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
   }
- ]
+ ],
+ "who": [
+  {
+   "qid": "WHO-P01",
+   "game": "who",
+   "source": "P01",
+   "answer": "馬太",
+   "clues": [
+    [
+     {
+      "text": "有好些稅吏和罪人來，與耶穌和他的門徒一同坐席",
+      "ref": "9:10"
+     }
+    ],
+    [
+     {
+      "text": "坐在稅關上",
+      "ref": "9:9"
+     }
+    ],
+    [
+     {
+      "text": "你跟從我來",
+      "ref": "9:9"
+     },
+     {
+      "text": "他就起來跟從了耶穌",
+      "ref": "9:9"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P02",
+   "game": "who",
+   "source": "P02",
+   "answer": "施洗約翰",
+   "clues": [
+    [
+     {
+      "text": "在猶太的曠野傳道",
+      "ref": "3:1"
+     }
+    ],
+    [
+     {
+      "text": "腰束皮帶，吃的是蝗蟲、野蜜",
+      "ref": "3:4"
+     }
+    ],
+    [
+     {
+      "text": "我當受你的洗，你反倒上我這裡來嗎",
+      "ref": "3:14"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P03",
+   "game": "who",
+   "source": "P03",
+   "answer": "彼得",
+   "clues": [
+    [
+     {
+      "text": "他們本是打魚的",
+      "ref": "4:18"
+     }
+    ],
+    [
+     {
+      "text": "就害怕，將要沉下去",
+      "ref": "14:30"
+     }
+    ],
+    [
+     {
+      "text": "你是基督，是永生神的兒子",
+      "ref": "16:16"
+     },
+     {
+      "text": "雞叫以先，你要三次不認我",
+      "ref": "26:75"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P04",
+   "game": "who",
+   "source": "P04",
+   "answer": "希律王",
+   "clues": [
+    [
+     {
+      "text": "就心裡不安",
+      "ref": "2:3"
+     }
+    ],
+    [
+     {
+      "text": "你們去仔細尋訪那小孩子，尋到了就來報信，我也好去拜他",
+      "ref": "2:8"
+     }
+    ],
+    [
+     {
+      "text": "凡兩歲以裡的，都殺盡了",
+      "ref": "2:16"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P05",
+   "game": "who",
+   "source": "P05",
+   "answer": "加略人猶大",
+   "clues": [
+    [
+     {
+      "text": "我把他交給你們，你們願意給我多少錢",
+      "ref": "26:15"
+     }
+    ],
+    [
+     {
+      "text": "我與誰親嘴，誰就是他",
+      "ref": "26:48"
+     }
+    ],
+    [
+     {
+      "text": "就後悔，把那三十塊錢拿回來給祭司長和長老",
+      "ref": "27:3"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P06",
+   "game": "who",
+   "source": "P06",
+   "answer": "彼拉多",
+   "clues": [
+    [
+     {
+      "text": "你是猶太人的王嗎",
+      "ref": "27:11"
+     }
+    ],
+    [
+     {
+      "text": "你們要我釋放哪一個給你們？是巴拉巴呢",
+      "ref": "27:17"
+     }
+    ],
+    [
+     {
+      "text": "流這義人的血，罪不在我，你們承當吧",
+      "ref": "27:24"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P07",
+   "game": "who",
+   "source": "P07",
+   "answer": "約瑟（馬利亞的丈夫）",
+   "clues": [
+    [
+     {
+      "text": "不願意明明地羞辱她，想要暗暗地把她休了",
+      "ref": "1:19"
+     }
+    ],
+    [
+     {
+      "text": "就遵著主使者的吩咐把妻子娶過來",
+      "ref": "1:24"
+     }
+    ],
+    [
+     {
+      "text": "夜間帶著小孩子和他母親往埃及去",
+      "ref": "2:14"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P08",
+   "game": "who",
+   "source": "P08",
+   "answer": "古利奈人西門",
+   "clues": [
+    [
+     {
+      "text": "就勉強他同去",
+      "ref": "27:32"
+     }
+    ],
+    [
+     {
+      "text": "好背著耶穌的十字架",
+      "ref": "27:32"
+     }
+    ]
+   ]
+  },
+  {
+   "qid": "WHO-P10",
+   "game": "who",
+   "source": "P10",
+   "answer": "亞利馬太的約瑟",
+   "clues": [
+    [
+     {
+      "text": "有一個財主",
+      "ref": "27:57"
+     }
+    ],
+    [
+     {
+      "text": "這人去見彼拉多，求耶穌的身體",
+      "ref": "27:58"
+     }
+    ],
+    [
+     {
+      "text": "安放在自己的新墳墓裡，就是他鑿在磐石裡的",
+      "ref": "27:60"
+     }
+    ]
+   ]
+  }
+ ],
+ "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"
 }

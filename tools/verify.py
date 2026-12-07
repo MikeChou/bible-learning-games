@@ -61,6 +61,72 @@ def fuzzy_hits(segment_text, verses):
     return out
 
 
+RULES = json.load(open(os.path.join(os.path.dirname(__file__), "fragment_rules.json"), encoding="utf-8"))
+
+
+def frag_len(s):
+    return len(PUNCT.sub("", s)) if RULES["count_excludes_punctuation"] else len(s)
+
+
+def check_one_fragment(tmpl, text, label, ref=None):
+    """方案 A 片段檢查：模板、長度、斷句、禁用字元、範圍。回傳 (片段文字, 問題清單)。"""
+    out = []
+    m = Q_RE.fullmatch(tmpl)
+    if not m:
+        return "", [f"{label} 不是單一引文模板"]
+    ch, v, a, b = map(int, m.groups())
+    t = text.get(str(ch), {}).get(str(v))
+    if t is None or not (0 <= a < b <= len(t)):
+        return "", [f"{label} 模板指向無效位置"]
+    frag = t[a:b]
+    bc = RULES["clause_boundary_chars"]
+    if a > 0 and t[a - 1] not in bc:
+        out.append(f"{label} 起點不在句子開頭：…{t[max(0, a - 3):a]}｜{frag[:6]}")
+    if b < len(t) and t[b] not in bc and frag[-1] not in bc:
+        out.append(f"{label} 終點斷在半句：{frag[-6:]}｜{t[b:b + 3]}…")
+    if frag_len(frag) > RULES["max_chars_per_fragment"]:
+        out.append(f"{label} 超過 {RULES['max_chars_per_fragment']} 字（{frag_len(frag)} 字）")
+    for c in RULES["forbid_in_fragment"]:
+        if c in frag:
+            out.append(f"{label} 含禁用字元「{c}」（括號注釋）")
+    if ref is not None:
+        rc, rs, re_ = ref
+        if ch != rc or not (rs <= v <= re_):
+            out.append(f"{label} 的經文 {ch}:{v} 不在資料範圍 {rc}:{rs}-{re_} 內")
+    return frag, out
+
+
+def check_fragments(r, text):
+    issues = []
+    book = "".join(vv for c in text.values() for vv in c.values())
+    if r["type"] in ("event", "verse"):
+        if not r.get("fragment"):
+            issues.append("缺少題目片段（方案 A）")
+        else:
+            frag, iss = check_one_fragment(r["fragment"], text, "題目片段", r["ref"])
+            issues += iss
+            if frag and RULES["locate_fragment_must_be_unique_in_book"] and book.count(frag) > 1:
+                issues.append(f"題目片段在馬太福音出現 {book.count(frag)} 次，經文定位答案會有爭議")
+    if r["type"] == "person" and not r.get("pending"):
+        clues = r.get("clue_fragments", [])
+        if not clues:
+            issues.append("缺少人物線索")
+        for k, clue in enumerate(clues, 1):
+            if len(clue) > RULES["max_fragments_per_clue"]:
+                issues.append(f"線索{k} 超過 {RULES['max_fragments_per_clue']} 段")
+            total = 0
+            for j, tm in enumerate(clue, 1):
+                frag, iss = check_one_fragment(tm, text, f"線索{k}-{j}")
+                issues += iss
+                total += frag_len(frag)
+                for n in r.get("name_terms", []):
+                    if n in frag:
+                        issues.append(f"線索{k}-{j} 洩漏答案名字「{n}」")
+            if total > RULES["max_chars_per_clue"]:
+                issues.append(f"線索{k} 合計超過 {RULES['max_chars_per_clue']} 字（{total} 字）")
+    return issues
+
+
 def main(text_path, kb_path, out_path="data/verify_report.json"):
     text = json.load(open(text_path, encoding="utf-8"))["chapters"]
     kb = json.load(open(kb_path, encoding="utf-8"))
@@ -106,6 +172,7 @@ def main(text_path, kb_path, out_path="data/verify_report.json"):
                 issues.append(f"{f} 含夾著標點的經文字句（需用模板）：{h}")
             for clause, w in fuzzy_hits(plain, list(text[str(ch)].values())):
                 issues.append(f"{f} 疑似仿經文（與原文相似卻不同）：{clause} ≈ {w}")
+        issues += check_fragments(r, text)
         results.append({
             "id": r["id"], "type": r["type"],
             "title": render(r["title"], text), "ref": f"{ch}:{vs}" + ("" if vs == ve else f"-{ve}"),
