@@ -5,7 +5,12 @@
 輸出：data/questions_matthew.json
 """
 import json
+import os
 import random
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from scripture import load_text, render  # noqa: E402
 
 SECTIONS = [  # 規格 3.3 關卡結構
     (1, 4, "降生與預備"), (5, 7, "登山寶訓"), (8, 10, "神蹟與差遣"),
@@ -39,6 +44,16 @@ def main():
     rep = json.load(open("data/verify_report.json", encoding="utf-8"))
     ok = {x["id"]: x for x in rep["results"] if x["passed"]}
     recs = [r for r in kb["records"] if r["id"] in ok]
+    text = load_text()
+    # 所有經文字句由程式從原文取出：模板一律在此展開
+    for r in recs:
+        for f in ("title", "note", "note_ext"):
+            if r.get(f):
+                r[f] = render(r[f], text)
+        if r.get("prompt"):
+            r["prompt"] = render(r["prompt"], text, brackets=False)
+        if r.get("clues"):
+            r["clues"] = [render(c, text) for c in r["clues"]]
 
     locate = []
     for r in recs:
@@ -49,7 +64,9 @@ def main():
         if r["type"] == "event":
             prompt = r["title"]
         else:
-            prompt = r.get("prompt") or clean_verse(ok[r["id"]]["verse_text"])
+            ch_, vs_, ve_ = r["ref"]
+            src = "".join(text[str(ch_)][str(v)] for v in range(vs_, ve_ + 1))
+            prompt = r.get("prompt") or clean_verse(src)
         locate.append({
             "qid": "LOC-" + r["id"], "game": "locate", "source": r["id"],
             "prompt": prompt, "answer_chapter": ch, "ref": ok[r["id"]]["ref"],

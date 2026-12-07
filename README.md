@@ -10,10 +10,18 @@
 - `data/ai_review.json`：獨立 AI 審核結果
 - `tools/verify.py`、`tools/generate.py`：驗證與出題程式
 
+## 經文規則（D-011）
+經文一律由程式從 `data/matthew_cuv.json` 取出，不由人或 AI 輸入。
+- 錨點只存章節（anchor_ref），文字由程式取出。
+- 編者文字（標題、線索、解說）中的引文一律寫成模板 `{{q:章:節:起:迄}}`，顯示時由 `tools/scripture.py` 從原文取出。
+- `tools/verify.py` 會擋下手打的「」與任何未經模板、與經文逐字相同 6 字以上的片段；`tools/audit_scripture.py` 再稽核玩家會看到的所有經文片段。
+
 ## 流程
 ```
 python3 tools/verify.py data/matthew_cuv.json data/knowledge_matthew.json
 python3 tools/generate.py
+python3 tools/audit_scripture.py
+python3 tools/build_review_sheet.py
 ```
 
 專案紀錄（WORK_LOG、DECISION_LOG、SESSION_LOG、正式規格）目前存於 claude.ai Project「程式設計」文件「聖經學習遊戲/」。

@@ -5,6 +5,10 @@
 """
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from scripture import render  # noqa: E402
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -27,8 +31,8 @@ def main():
     wb = Workbook()
     ws = wb.active
     ws.title = "資料審核"
-    head = ["編號", "類型", "標題（v0.3）", "章節", "AI 審核", "Claude 處理", "你的決定", "你的意見",
-            "AI 指出的問題", "經外／詮釋說明（需你確認）", "解說（經文可驗證）", "線索（人物）", "錨點所在經文", "嚴重度", "程式驗證"]
+    head = ["編號", "類型", "標題（v0.4）", "章節", "AI 審核", "Claude 處理", "你的決定", "你的意見",
+            "AI 指出的問題", "經外／詮釋說明（需你確認）", "解說（經文可驗證）", "線索（人物）", "錨點經文（程式取自原文）", "嚴重度", "程式驗證"]
     ws.append(head)
     order = {"high": 0, "medium": 1, "low": 2, None: 3}
     for r in kb["records"]:
@@ -37,23 +41,21 @@ def main():
         verdict = "需注意" if flags else ("通過" if items else "未審")
         sev = min((i.get("severity") for i in flags), key=lambda s: order.get(s, 3), default=None)
         v = ver[r["id"]]
-        av = v["anchor_verses"] or [r["ref"][1]]
-        ch = r["ref"][0]
-        anchor_text = "；".join(f"{ch}:{n} {text[str(ch)][str(n)]}" for n in av[:2])
+        anchor_text = f'{v["anchor_ref"]} {v["anchor_text"]}' 
         if r["id"] in PENDING:
             handled = "待你判斷：" + PENDING[r["id"]]
         elif r.get("note_ext"):
             handled = "已把經外／詮釋內容拆到 J 欄，請確認是否保留"
         elif flags:
-            handled = "已依建議修正（v0.3）"
+            handled = "已依建議修正（v0.4）"
         else:
             handled = ""
         if r.get("locate") is False:
             handled = (handled + "；" if handled else "") + "已排除於經文定位題：" + r.get("locate_excluded_reason", "")
         ws.append([
-            r["id"], TYPE_ZH[r["type"]], r["title"], v["ref"], verdict, handled, None, None,
-            "\n".join(i["issue"] for i in flags), r.get("note_ext", ""), r.get("note", ""),
-            "\n".join(r.get("clues", [])), anchor_text,
+            r["id"], TYPE_ZH[r["type"]], render(r["title"], text), v["ref"], verdict, handled, None, None,
+            "\n".join(i["issue"] for i in flags), render(r.get("note_ext", ""), text), render(r.get("note", ""), text),
+            "\n".join(render(c, text) for c in r.get("clues", [])), anchor_text,
             {"high": "高", "medium": "中", "low": "低"}.get(sev, ""),
             "通過" if v["passed"] else "未通過",
         ])
@@ -64,7 +66,7 @@ def main():
 
     # 題目層級的標記（經文定位、事件排序）
     ws2 = wb.create_sheet("題目標記")
-    ws2.append(["題號", "目前題目（v0.3）", "AI 指出的問題", "Claude 處理", "你的決定", "你的意見", "嚴重度"])
+    ws2.append(["題號", "目前題目（v0.4）", "AI 指出的問題", "Claude 處理", "你的決定", "你的意見", "嚴重度"])
     qmap = {x["qid"]: x for x in q["locate"]}
     qmap.update({x["qid"]: x for x in q["order"]})
     for qid, items in rv.items():
@@ -78,7 +80,7 @@ def main():
                 prompt, handled = "（已排除，不出這題）", "已排除於經文定位題"
             else:
                 prompt = qq.get("prompt") or " → ".join(it["title"] for it in qq.get("items", []))
-                handled = "已依建議修正（v0.3）"
+                handled = "已依建議修正（v0.4）"
             ws2.append([qid, prompt, i["issue"], handled, None, None,
                         {"high": "高", "medium": "中", "low": "低"}.get(i.get("severity"), "")])
     dv2 = DataValidation(type="list", formula1='"通過,修改,刪除"', allow_blank=True)
