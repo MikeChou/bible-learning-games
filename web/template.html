@@ -342,7 +342,8 @@ function wrongHome(){
         <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span>
         ${wo.length?`<span class="r scope">範圍：${esc(scopeLabel(so))}</span>`:""}</button>
     </div>
-    <ul class="list" style="margin-top:20px">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span><span>${q.ch}:${q.v}</span></li>`).join("")}</ul>`
+    <p class="legend" style="margin-top:20px">答案（出處）要作答後才會顯示。</p>
+    <ul class="list">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span></li>`).join("")}</ul>`
     : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡；每次重新開一局都會歸零。</p>
        <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
   $("#bk").onclick = soloHome;
