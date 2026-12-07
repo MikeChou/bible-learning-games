@@ -113,6 +113,7 @@ def main():
         if r["type"] == "person" and r.get("clue_fragments") and not r.get("pending"):
             who.append({
                 "qid": "WHO-" + r["id"], "game": "who", "source": r["id"], "answer": r["title"],
+                "explanation": r.get("note", ""), "explanation_ext": r.get("note_ext", ""),
                 "clues": [[{"text": render(t, text, brackets=False),
                             "ref": "{}:{}".format(*t[4:-2].split(":")[0:2])} for t in clue]
                           for clue in r["clue_fragments"]],
