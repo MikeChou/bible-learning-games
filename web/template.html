@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><!-- 試玩期不讓搜尋引擎收錄（Q25）；正式公開時移除 -->
 <title>馬太福音・這是第幾章？</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/500.css">
 <style>
@@ -132,6 +133,10 @@ body.leader header.top{max-width:1280px}
 .list{list-style:none;padding:0;margin:0}
 .list li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:baseline}
 .list .f{font-family:var(--serif);flex:1}
+.sfx{display:inline-flex;align-items:center;gap:8px;margin:4px 0 18px;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.sfx[aria-pressed="false"]{color:var(--muted)}
+.sfx .dot{width:10px;height:10px;border-radius:50%;background:var(--hit)}
+.sfx[aria-pressed="false"] .dot{background:var(--line)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -175,6 +180,30 @@ function record(q, pts){
   if (pts < 100) rec.wrong.push(q.id);
   store.set(rec);
 }
+/* ---------- 音效：用 Web Audio 即時合成，不需音檔 ---------- */
+const sfx = {
+  on: (() => { try{ return localStorage.getItem("mt-ch-sfx") !== "off"; }catch(e){ return true; } })(),
+  ctx: null,
+  set(v){ this.on = v; try{ localStorage.setItem("mt-ch-sfx", v ? "on" : "off"); }catch(e){} },
+  tone(freq, start, dur, type="sine", vol=.18){
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + .02);
+  },
+  play(kind){
+    if (!this.on) return;
+    try{
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      if (kind==="hit"){ this.tone(659,0,.16); this.tone(880,.11,.16); this.tone(1319,.22,.32); }   // 答對：上揚三音
+      else if (kind==="near"){ this.tone(523,0,.18,"triangle"); this.tone(587,.13,.24,"triangle"); } // 接近：兩聲輕音
+      else { this.tone(196,0,.2,"square",.07); this.tone(147,.16,.32,"square",.07); }              // 答錯：低沉下降
+    }catch(e){}
+  },
+};
+
 /* 重新開一局時，該遊戲的錯題本歸零（熟練度保留）；在錯題本裡練習不歸零 */
 function resetWrong(game){
   load();
@@ -255,6 +284,7 @@ function soloHome(){
       <h1>讀一句，猜一章。</h1>
       <p>馬太福音的原文小遊戲。選一種遊戲開始。</p>
     </section>
+    <button class="sfx" id="sfx" aria-pressed="${sfx.on}"><span class="dot"></span><span id="sfxt">音效：${sfx.on?"開":"關"}</span></button>
     <div class="games">${Object.entries(GAMES).map(([k,g]) => `
       <button class="game" data-g="${k}"><span class="gn">${g.name}</span><span class="gd">${g.desc}</span><span class="gc">${g.count()}</span></button>`).join("")}
     </div>
@@ -262,6 +292,11 @@ function soloHome(){
     <div id="mastery"></div>
     <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>`;
   $("#mastery").append(strip({mastery:true}));
+  $("#sfx").onclick = () => {
+    sfx.set(!sfx.on);
+    $("#sfx").setAttribute("aria-pressed", sfx.on); $("#sfxt").textContent = `音效：${sfx.on?"開":"關"}`;
+    if (sfx.on) sfx.play("hit");   // 打開時試聽一次
+  };
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
 }
 
@@ -341,6 +376,7 @@ function playLocate(qs, title, range, back=soloHome){
     const s = strip({range, onPick: ch => {
       const d = Math.abs(ch - q.ch), p = points(d);
       total += p; log.push({q, ch, p}); record(q, p); markStrip(s, q.ch, ch);
+      sfx.play(p===100 ? "hit" : p>0 ? "near" : "miss");
       const cls = p===100?"hit":p>0?"near":"miss";
       const msg = d===0 ? "答對了" : `你選第 ${ch} 章，差 ${d} 章`;
       $("#r").innerHTML = `<div class="reveal">
@@ -420,6 +456,7 @@ function playOrder(groups, title, back=soloHome){
       });
       const p = ok===lis.length ? 100 : ok*20;
       total += p; log.push({o, p});
+      sfx.play(p===100 ? "hit" : p>0 ? "near" : "miss");
       load();
       rec.wrongOrder = rec.wrongOrder.filter(id => id !== o.id);
       if (p < 100) rec.wrongOrder.push(o.id);
