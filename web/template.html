@@ -158,11 +158,17 @@ const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
 
 /* ---------- 本機紀錄（只存在這個瀏覽器） ---------- */
 const store = {
-  get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return {}; } },
+  get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return null; } },
   set(v){ try{ localStorage.setItem("mt-ch-game", JSON.stringify(v)); }catch(e){} },
 };
-let rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[] }, store.get());
+let rec = { seen:{}, wrong:[], wrongOrder:[] };
+/* 每次讀寫前先從瀏覽器重新載入，避免同時開著兩個頁面時互相蓋掉（例如答對移除後又被另一頁寫回） */
+function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[] }, v); }
+load();
+window.addEventListener("storage", e => { if (e.key==="mt-ch-game") load(); });
+const wrongCount = () => { load(); return rec.wrong.length + rec.wrongOrder.length; };
 function record(q, pts){
+  load();
   const s = rec.seen[q.ch] || {n:0, sum:0};
   s.n++; s.sum += pts; rec.seen[q.ch] = s;
   rec.wrong = rec.wrong.filter(id => id !== q.id);
@@ -171,6 +177,7 @@ function record(q, pts){
 }
 /* 重新開一局時，該遊戲的錯題本歸零（熟練度保留）；在錯題本裡練習不歸零 */
 function resetWrong(game){
+  load();
   if (game==="locate") rec.wrong = []; else rec.wrongOrder = [];
   store.set(rec);
 }
@@ -241,6 +248,7 @@ const GAMES = {
 };
 
 function soloHome(){
+  load();
   setMode("solo");
   app.innerHTML = `
     <section class="hero">
@@ -279,6 +287,7 @@ function scopePick(game){
 }
 
 function wrongHome(){
+  load();
   const wl = wrongLocate(), wo = wrongOrder();
   app.innerHTML = `
     <div class="progress"><span>錯題本</span><button class="link" id="bk">回首頁</button></div>
@@ -297,6 +306,12 @@ function wrongHome(){
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => b.dataset.w==="locate"
     ? playLocate(shuffle(wl).slice(0,10), "錯題本", undefined, wrongHome)
     : playOrder(shuffle(wo), "錯題本", wrongHome));
+}
+
+/* 錯題本練習結束時，明確顯示移除了幾題、還剩幾題 */
+function wbNote(cleared, unit){
+  const left = wrongCount();
+  return `<p class="legend" style="margin:0 0 12px">${cleared ? `答對的 ${cleared} ${unit}已從錯題本移除。` : "這一局沒有全對的題目，錯題本沒有變。"}錯題本還剩 ${left} 題。</p>`;
 }
 
 /* ---------- 放棄：先確認，避免誤按 ---------- */
@@ -341,6 +356,7 @@ function playLocate(qs, title, range, back=soloHome){
     if (!log.length) return back();
     app.innerHTML = `<div class="progress"><span>這是第幾章？・${esc(title)}・${quit?`已放棄（答了 ${log.length} / ${qs.length} 題）`:"結果"}</span></div>
       <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
+      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, "題")}
       <ul class="list">${log.map(x => `<li><span class="f">${esc(x.q.frag)}</span>
         <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
       <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
@@ -404,6 +420,7 @@ function playOrder(groups, title, back=soloHome){
       });
       const p = ok===lis.length ? 100 : ok*20;
       total += p; log.push({o, p});
+      load();
       rec.wrongOrder = rec.wrongOrder.filter(id => id !== o.id);
       if (p < 100) rec.wrongOrder.push(o.id);
       store.set(rec);
@@ -419,6 +436,7 @@ function playOrder(groups, title, back=soloHome){
     if (!log.length) return back();
     app.innerHTML = `<div class="progress"><span>事件排序・${esc(title)}・${quit?`已放棄（完成 ${log.length} / ${groups.length} 組）`:"結果"}</span></div>
       <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
+      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, "組")}
       <ul class="list">${log.map(x => `<li><span class="f">${esc(x.o.cards[0].frag)} ……</span>
         <span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓ 全對":x.p+" 分"}</span></li>`).join("")}</ul>
       <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button></div>`;
