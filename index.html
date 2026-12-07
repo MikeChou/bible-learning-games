@@ -133,10 +133,12 @@ body.leader header.top{max-width:1280px}
 .list{list-style:none;padding:0;margin:0}
 .list li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:baseline}
 .list .f{font-family:var(--serif);flex:1}
-.sfx{display:inline-flex;align-items:center;gap:8px;margin:4px 0 18px;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;cursor:pointer}
+.sfx{display:inline-flex;align-items:center;gap:6px;flex:none;padding:0 12px;height:40px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
 .sfx[aria-pressed="false"]{color:var(--muted)}
-.sfx .dot{width:10px;height:10px;border-radius:50%;background:var(--hit)}
-.sfx[aria-pressed="false"] .dot{background:var(--line)}
+.sfx .off{display:none}.sfx[aria-pressed="false"] .on{display:none}.sfx[aria-pressed="false"] .off{display:inline}
+.hint{color:var(--muted);font-size:.85rem;margin:14px 0 -6px}
+.level .scope{color:var(--ink);font-weight:500}
+@media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -147,6 +149,12 @@ body.leader header.top{max-width:1280px}
     <button data-mode="solo" aria-pressed="true">個人</button>
     <button data-mode="leader" aria-pressed="false">帶領者</button>
   </div>
+  <button class="sfx" id="sfx" aria-pressed="true" aria-label="音效：開" title="音效開關">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+      <g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g>
+      <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
+    <span class="sfxt">音效</span>
+  </button>
 </header>
 <main class="wrap" id="app"></main>
 
@@ -166,9 +174,9 @@ const store = {
   get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return null; } },
   set(v){ try{ localStorage.setItem("mt-ch-game", JSON.stringify(v)); }catch(e){} },
 };
-let rec = { seen:{}, wrong:[], wrongOrder:[] };
+let rec = { seen:{}, wrong:[], wrongOrder:[], wrongScope:{} };
 /* 每次讀寫前先從瀏覽器重新載入，避免同時開著兩個頁面時互相蓋掉（例如答對移除後又被另一頁寫回） */
-function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[] }, v); }
+function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[], wrongScope:{} }, v); }
 load();
 window.addEventListener("storage", e => { if (e.key==="mt-ch-game") load(); });
 const wrongCount = () => { load(); return rec.wrong.length + rec.wrongOrder.length; };
@@ -205,9 +213,10 @@ const sfx = {
 };
 
 /* 重新開一局時，該遊戲的錯題本歸零（熟練度保留）；在錯題本裡練習不歸零 */
-function resetWrong(game){
+function resetWrong(game, scKey){
   load();
   if (game==="locate") rec.wrong = []; else rec.wrongOrder = [];
+  rec.wrongScope = Object.assign({}, rec.wrongScope, { [game]: scKey });   // 記下這一局的範圍，錯題本重作時提示
   store.set(rec);
 }
 
@@ -264,6 +273,9 @@ function revealHTML(q){
 /* 範圍：全書或某一段。以後加「主題」時，在 SCOPES 加上帶 filter 的項目即可。 */
 const SCOPES = [{ key:"all", name:"全書", range:[1,N], color:"var(--ink)" }]
   .concat(DATA.sections.map(([a,b,name],i) => ({ key:"s"+(i+1), name, range:[a,b], color:secColor(i+1) })));
+/* 錯題本：取出該遊戲上一局的範圍；舊紀錄沒有範圍時視為全書 */
+const wrongScopeOf = game => SCOPES.find(x => x.key===(rec.wrongScope||{})[game]) || SCOPES[0];
+const scopeLabel = sc => sc.key==="all" ? "全書（馬太福音第 1–28 章）" : `${sc.name}（馬太福音第 ${sc.range[0]}–${sc.range[1]} 章）`;
 const inScope = (sc, ch) => ch>=sc.range[0] && ch<=sc.range[1];
 const locateIn = sc => DATA.locate.filter(q => inScope(sc, q.ch));
 const orderIn = sc => DATA.order.filter(o => o.cards.every(c => inScope(sc, c.ch)));
@@ -284,7 +296,6 @@ function soloHome(){
       <h1>讀一句，猜一章。</h1>
       <p>馬太福音的原文小遊戲。選一種遊戲開始。</p>
     </section>
-    <button class="sfx" id="sfx" aria-pressed="${sfx.on}"><span class="dot"></span><span id="sfxt">音效：${sfx.on?"開":"關"}</span></button>
     <div class="games">${Object.entries(GAMES).map(([k,g]) => `
       <button class="game" data-g="${k}"><span class="gn">${g.name}</span><span class="gd">${g.desc}</span><span class="gc">${g.count()}</span></button>`).join("")}
     </div>
@@ -292,11 +303,6 @@ function soloHome(){
     <div id="mastery"></div>
     <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>`;
   $("#mastery").append(strip({mastery:true}));
-  $("#sfx").onclick = () => {
-    sfx.set(!sfx.on);
-    $("#sfx").setAttribute("aria-pressed", sfx.on); $("#sfxt").textContent = `音效：${sfx.on?"開":"關"}`;
-    if (sfx.on) sfx.play("hit");   // 打開時試聽一次
-  };
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
 }
 
@@ -315,7 +321,7 @@ function scopePick(game){
   $("#bk").onclick = soloHome;
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
     const sc = SCOPES.find(s => s.key===b.dataset.sc);
-    resetWrong(game);
+    resetWrong(game, sc.key);
     game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,10), sc.name, sc.range)
                     : playOrder(shuffle(orderIn(sc)), sc.name);
   });
@@ -324,23 +330,27 @@ function scopePick(game){
 function wrongHome(){
   load();
   const wl = wrongLocate(), wo = wrongOrder();
+  const sl = wrongScopeOf("locate"), so = wrongScopeOf("order");
   app.innerHTML = `
     <div class="progress"><span>錯題本</span><button class="link" id="bk">回首頁</button></div>
     ${wl.length+wo.length ? `
     <div class="levels" style="margin-top:16px">
       <button class="level" style="--c:var(--miss)" data-w="locate" ${wl.length?"":"disabled"}>
-        <span class="n">這是第幾章？</span><span class="r">${wl.length} 題沒有答對${wl.length>10?"，每局抽 10 題":""}</span></button>
+        <span class="n">這是第幾章？</span><span class="r">${wl.length} 題沒有答對${wl.length>10?"，每局抽 10 題":""}</span>
+        ${wl.length?`<span class="r scope">範圍：${esc(scopeLabel(sl))}</span>`:""}</button>
       <button class="level" style="--c:var(--miss)" data-w="order" ${wo.length?"":"disabled"}>
-        <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span></button>
+        <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span>
+        ${wo.length?`<span class="r scope">範圍：${esc(scopeLabel(so))}</span>`:""}</button>
     </div>
-    <ul class="list" style="margin-top:20px">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span><span>${q.ch}:${q.v}</span></li>`).join("")}</ul>`
+    <p class="legend" style="margin-top:20px">答案（出處）要作答後才會顯示。</p>
+    <ul class="list">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span></li>`).join("")}</ul>`
     : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡；每次重新開一局都會歸零。</p>
        <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
   $("#bk").onclick = soloHome;
   const go = $("#go"); if (go) go.onclick = () => scopePick("locate");
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => b.dataset.w==="locate"
-    ? playLocate(shuffle(wl).slice(0,10), "錯題本", undefined, wrongHome)
-    : playOrder(shuffle(wo), "錯題本", wrongHome));
+    ? playLocate(shuffle(wl).slice(0,10), `錯題本・${sl.name}`, sl.range, wrongHome, scopeLabel(sl))
+    : playOrder(shuffle(wo), `錯題本・${so.name}`, wrongHome, scopeLabel(so)));
 }
 
 /* 錯題本練習結束時，明確顯示移除了幾題、還剩幾題 */
@@ -362,13 +372,14 @@ function quitButton(onQuit, label="放棄"){
   idle(); return wrap;
 }
 
-function playLocate(qs, title, range, back=soloHome){
+function playLocate(qs, title, range, back=soloHome, scopeHint=""){
   let i = 0, total = 0, log = [];
   const next = () => {
     if (i >= qs.length) return summary(false);
     const q = qs[i];
     app.innerHTML = `
       <div class="progress"><span>這是第幾章？・${esc(title)}・第 ${i+1} / ${qs.length} 題・${total} 分</span><span id="q"></span></div>
+      ${scopeHint?`<p class="hint">錯題本重作・範圍：${esc(scopeHint)}</p>`:""}
       <p class="frag">${esc(q.frag)}</p>
       <p class="ask">這是第幾章？</p>
       <div id="s"></div><div id="r"></div>`;
@@ -397,7 +408,7 @@ function playLocate(qs, title, range, back=soloHome){
         <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
       <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
     $("#bk").onclick = back;
-    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate"); playLocate(shuffle(qs), title, range); } else wrongHome(); };
+    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate", (SCOPES.find(x => x.name===title) || SCOPES[0]).key); playLocate(shuffle(qs), title, range); } else wrongHome(); };
   };
   next();
 }
@@ -430,13 +441,14 @@ function shuffledCards(o){
   do { idx = shuffle(o.cards.map((_,k)=>k)); } while (idx.every((v,k)=>v===k));
   return idx;
 }
-function playOrder(groups, title, back=soloHome){
+function playOrder(groups, title, back=soloHome, scopeHint=""){
   let gi = 0, total = 0, log = [];
   const next = () => {
     if (gi >= groups.length) return summary(false);
     const o = groups[gi], idx = shuffledCards(o);
     app.innerHTML = `
       <div class="progress"><span>事件排序・${esc(title)}・第 ${gi+1} / ${groups.length} 組・${total} 分</span><span id="q"></span></div>
+      ${scopeHint?`<p class="hint">錯題本重作・範圍：${esc(scopeHint)}</p>`:""}
       <p class="ask" style="margin-top:24px">把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。</p>
       <ol class="cards" id="L">${idx.map(k => `<li class="ocard" data-k="${k}">
         <button class="handle" aria-label="拖曳">⠿</button><span class="t">${esc(o.cards[k].frag)}</span>
@@ -596,6 +608,11 @@ function setMode(m){
   document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode===m));
 }
 document.querySelectorAll(".modes button").forEach(b => b.onclick = () => b.dataset.mode==="leader" ? leaderSetup() : soloHome());
+/* 右上角音效開關（所有畫面都看得到） */
+const sfxBtn = $("#sfx");
+const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", `音效：${sfx.on?"開":"關"}`); };
+sfxShow();
+sfxBtn.onclick = () => { sfx.set(!sfx.on); sfxShow(); if (sfx.on) sfx.play("hit"); };   // 打開時試聽一次
 $("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
 soloHome();
 </script>
