@@ -191,8 +191,7 @@ body.leader header.top{max-width:1280px}
 </header>
 <div class="insthelp" id="insthelp" hidden role="dialog" aria-label="安裝說明">
   <p><b>加到主畫面，像 App 一樣使用</b></p>
-  <p>iPhone／iPad：用 Safari 開啟，點下方的「分享」按鈕，再選「加入主畫面」。</p>
-  <p>Android：在 Chrome 選單（⋮）選「安裝應用程式」或「加到主畫面」。</p>
+  <div id="insthow"></div>
   <button class="btn ghost" id="insthelpx">知道了</button>
 </div>
 <main class="wrap" id="app"></main>
@@ -771,8 +770,17 @@ soloHome();
   let deferred = null;
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; btn.hidden = false; });
   window.addEventListener("appinstalled", () => { btn.hidden = true; help.hidden = true; deferred = null; });
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  if (ios) btn.hidden = false;                               // iOS 沒有安裝事件：按鈕改為顯示說明
+  /* 依瀏覽器給安裝說明；按鈕一律顯示（Chrome 的安裝事件不一定觸發，例如從 LINE 開啟、或瀏覽器尚未判定可安裝） */
+  const ua = navigator.userAgent;
+  const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+  const how = inApp ? "<p>你現在是在 LINE、Facebook 等 App 裡開啟網頁，這裡無法安裝。請點右上角選單，選「用預設瀏覽器開啟」（或「在 Chrome／Safari 中開啟」），再按一次「安裝」。</p>"
+    : ios ? "<p>用 <b>Safari</b> 開啟，點下方（iPad 在上方）的「分享」按鈕，再選「<b>加入主畫面</b>」。</p>"
+    : /SamsungBrowser/i.test(ua) ? "<p>點下方選單（≡），選「<b>新增頁面至</b>」→「<b>主畫面</b>」。</p>"
+    : /Android/i.test(ua) ? "<p>點 Chrome 右上角選單（⋮），選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。</p>"
+    : "<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝馬太福音」。</p>";
+  $("#insthow").innerHTML = how;
+  btn.hidden = false;
   btn.onclick = async () => {
     if (deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; btn.hidden = true; }
     else help.hidden = false;

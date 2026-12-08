@@ -17,3 +17,4 @@
 | t_pwa_ios.py `<web 資料夾>` | iPhone 瀏覽器：「安裝」按鈕顯示加入主畫面說明 |
 
 PWA 相關檔案：web/manifest.webmanifest、web/icons/（tools/make_icons.py 產生）、web/sw.js（tools/build_web.py 由 web/sw.template.js 產生，版本＝網頁與圖示雜湊）。
+| t_pwa_ua.py `<web 資料夾>` | 各瀏覽器（Android Chrome、LINE 內建瀏覽器、Samsung、iPhone Safari、電腦）都顯示「安裝」按鈕與對應說明 |

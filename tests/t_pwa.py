@@ -26,7 +26,7 @@ with sync_playwright() as p:
     pg.click('[data-g="locate"]'); pg.click('[data-sc="all"]'); pg.wait_for_timeout(200)
     print("offline play: frag shown:", pg.locator(".frag").count()==1, "| cells:", pg.locator(".cell").count())
     ctx.set_offline(False)
-    print("install button hidden (no prompt event in headless):", pg.locator("#inst").is_hidden())
+    print("install button visible:", pg.locator("#inst").is_visible())
     print("errors:", errs)
     # 框架內（模擬 claude.ai 試玩頁）不註冊、不加 manifest
     pg2 = ctx.new_page(); pg2.set_content(f'<iframe src="{URL}" width="400" height="600"></iframe>'); pg2.wait_for_timeout(1500)
