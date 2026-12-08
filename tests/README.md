@@ -13,3 +13,7 @@
 | t_look.py | 主要畫面截圖（首頁、範圍、答對／答錯、帶領者）＋計分：答對 100、答錯 0（D-038） |
 
 例：`mkdir -p tests/out && python3 tests/t_turn.py "$PWD/web/index.html"`
+| t_pwa.py `<web 資料夾>` | PWA（D-042）：manifest 無錯誤、可安裝、Service Worker 控制頁面、離線重新載入仍可玩、框架內（claude.ai 試玩頁）不啟用 |
+| t_pwa_ios.py `<web 資料夾>` | iPhone 瀏覽器：「安裝」按鈕顯示加入主畫面說明 |
+
+PWA 相關檔案：web/manifest.webmanifest、web/icons/（tools/make_icons.py 產生）、web/sw.js（tools/build_web.py 由 web/sw.template.js 產生，版本＝網頁與圖示雜湊）。

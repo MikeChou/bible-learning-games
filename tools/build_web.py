@@ -4,7 +4,7 @@ D-011：網頁中所有經文（題目片段、排序卡片、前後文）一律
 data/matthew_cuv.json 取出；本程式不含、也不接受任何手打經文。
 打包前逐筆核對片段是否逐字位於所標的節，任一不符即中止。
 
-用法：python3 tools/build_web.py   → 產生 web/index.html
+用法：python3 tools/build_web.py   → 產生 web/index.html 與 web/sw.js
 """
 import json
 import sys
@@ -82,6 +82,13 @@ tpl = (ROOT / "web/template.html").read_text(encoding="utf-8")
 blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 out = tpl.replace("/*__DATA__*/null", blob)
 (ROOT / "web/index.html").write_text(out, encoding="utf-8")
+# PWA：Service Worker 版本＝網頁、manifest、圖示的雜湊；內容改變時已安裝的 App 會更新（D-042）
+import hashlib
+hsh = hashlib.sha256(out.encode("utf-8"))
+for f in ["web/manifest.webmanifest", *sorted(str(x.relative_to(ROOT)) for x in (ROOT / "web/icons").glob("*.png"))]:
+    hsh.update((ROOT / f).read_bytes())
+sw = (ROOT / "web/sw.template.js").read_text(encoding="utf-8").replace("__VERSION__", hsh.hexdigest()[:12])
+(ROOT / "web/sw.js").write_text(sw, encoding="utf-8")
 n_frag = len(locate) + sum(len(o["cards"]) for o in order)
 print(f"web/index.html：經文定位 {len(locate)} 題、事件排序 {len(order)} 組；"
       f"片段 {n_frag} 處全部取自原文並核對通過")
