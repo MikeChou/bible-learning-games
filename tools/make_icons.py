@@ -1,31 +1,38 @@
-"""產生 PWA 圖示（原創幾何圖案：七段彩色章節條，配色同網頁 D-039）
+"""產生 PWA 圖示（原創）：書與十字，磚紅底、米白線條、金色書脊（Q48：C 款造型＋A 款配色）
 用法：python3 tools/make_icons.py   → web/icons/*.png"""
 from pathlib import Path
 from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web/icons"; OUT.mkdir(parents=True, exist_ok=True)
-BG, ACCENT = (255, 249, 242), (191, 94, 53)
-SECS = [(224,145,106),(111,163,204),(160,138,203),(211,169,78),(94,170,158),(211,134,159),(127,146,201)]
-HEIGHTS = [0.55, 0.85, 0.65, 1.0, 0.75, 0.9, 0.6]
+TERRA, CREAM, GOLD = (191, 94, 53), (255, 249, 242), (214, 172, 92)
 
-def draw(size, safe=0.72, rounded=True):
-    S = size * 4                                      # 先畫大圖再縮小，邊緣較平滑
-    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    if rounded: d.rounded_rectangle([0, 0, S-1, S-1], radius=int(S*0.22), fill=BG)
-    else: d.rectangle([0, 0, S, S], fill=BG)
-    box = S * safe; x0 = (S - box) / 2; y0 = (S - box) / 2
-    # 底線（磚紅）
-    base_h = box * 0.07
-    d.rounded_rectangle([x0, y0 + box - base_h, x0 + box, y0 + box], radius=base_h/2, fill=ACCENT)
-    # 七條段落色柱
-    gap = box * 0.035; w = (box - gap * 6) / 7; top_area = box - base_h - box * 0.06
-    for k, (c, h) in enumerate(zip(SECS, HEIGHTS)):
-        bx = x0 + k * (w + gap); bh = top_area * h; by = y0 + box - base_h - box * 0.06 - bh
-        d.rounded_rectangle([bx, by, bx + w, by + bh], radius=w * 0.35, fill=c)
+def bez(p0, p1, p2, n=80):
+    return [((1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0], (1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]) for t in [i/n for i in range(n+1)]]
+
+def draw(size, scale=1.0, rounded=True):
+    """scale：圖案相對大小（可裁切版與 iPhone 版縮小，讓圖案落在安全區內）"""
+    S = 2048; im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    if rounded: d.rounded_rectangle([0, 0, S-1, S-1], radius=int(S*0.22), fill=TERRA)
+    else: d.rectangle([0, 0, S, S], fill=TERRA)
+    c = S/2; u = lambda v: c + (v - 0.5) * S * scale          # 以中心為準縮放座標
+    lw = int(S*0.022*scale)
+    # 展開的書（線條）
+    cx, cy, w, h, sag = c, u(0.665), S*0.62*scale, S*0.16*scale, 0.40
+    for side in (-1, 1):
+        ox = cx + side*w/2
+        top = bez((cx, cy - h/2 + h*sag), (cx + side*w*0.25, cy - h/2 - h*0.02), (ox, cy - h/2))
+        bot = bez((ox, cy + h/2), (cx + side*w*0.25, cy + h/2 - h*0.02), (cx, cy + h/2 + h*sag))
+        poly = top + bot
+        d.line(poly + [poly[0]], fill=CREAM, width=lw, joint="curve")
+    d.line([(c, u(0.65)), (c, u(0.81))], fill=GOLD, width=int(S*0.02*scale))          # 金色書脊
+    # 十字
+    cw = S*0.055*scale
+    d.rounded_rectangle([c-cw/2, u(0.17), c+cw/2, u(0.58)], radius=cw*0.3, fill=CREAM)
+    d.rounded_rectangle([u(0.36), u(0.28)-cw/2, u(0.64), u(0.28)+cw/2], radius=cw*0.3, fill=CREAM)
     return im.resize((size, size), Image.LANCZOS)
 
 draw(192).save(OUT / "icon-192.png")
 draw(512).save(OUT / "icon-512.png")
-draw(512, safe=0.56, rounded=False).save(OUT / "maskable-512.png")       # 可裁切圖示：內容在安全區內
-draw(180, safe=0.66, rounded=False).convert("RGB").save(OUT / "apple-touch-icon.png")
+draw(512, scale=0.80, rounded=False).save(OUT / "maskable-512.png")
+draw(180, scale=0.90, rounded=False).convert("RGB").save(OUT / "apple-touch-icon.png")
 print("web/icons：icon-192、icon-512、maskable-512、apple-touch-icon")
