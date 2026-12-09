@@ -1,6 +1,6 @@
 {
  "book": "使徒行傳",
- "kb_version": "0.2",
+ "kb_version": "0.3",
  "locate_scoring": {
   "0": 100,
   "else": 0
@@ -329,7 +329,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "掃羅（保羅）在本書第一次出現，就在司提反殉道的現場（7:58；8:1）。",
+   "explanation": "掃羅（保羅）在本書第一次出現，就在司提反殉道的現場（7:58；7:60）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -382,14 +382,14 @@
    "qid": "LOC-E20",
    "game": "locate",
    "source": "E20",
-   "prompt": "將到大馬士革，忽然從天上發光，四面照著他",
-   "internal_title": "掃羅在往大馬士革的路上",
+   "prompt": "三日不能看見，也不吃也不喝。",
+   "internal_title": "掃羅在大馬士革失明三日",
    "answer_chapter": 9,
-   "ref": "9:3",
+   "ref": "9:9",
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "掃羅帶著大祭司的文書，要去大馬士革捉拿信徒（9:1-2）。這件事保羅後來兩次親口述說（22:6-11；26:12-18），答案以本題片段的出處為準。",
+   "explanation": "掃羅往大馬士革的路上遇見大光，之後三天看不見（9:3-9）。這件事保羅後來兩次親口述說（22:6-11；26:12-18），答案以本題片段的出處為準。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -569,7 +569,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "彼得出監後，到馬可母親的家；開門的使女高興得忘了開門（12:12-16）。",
+   "explanation": "彼得出監後，到馬可母親的家；使女羅大認出他的聲音，高興得沒有去開門（12:12-16）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -637,14 +637,14 @@
    "qid": "LOC-E37",
    "game": "locate",
    "source": "E37",
-   "prompt": "我們就轉向外邦人去。",
+   "prompt": "斷定自己不配得永生，我們就轉向外邦人去。",
    "internal_title": "保羅巴拿巴轉向外邦人",
    "answer_chapter": 13,
    "ref": "13:46",
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "在彼西底境內的安提阿，猶太人因嫉妒而反對，保羅和巴拿巴宣告要轉向外邦人（13:44-48）。",
+   "explanation": "在彼西底境內的安提阿，猶太人因嫉妒而反對，保羅和巴拿巴宣告要轉向外邦人（13:44-48）；18:6、28:28 也有類似的宣告。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -667,10 +667,10 @@
    "qid": "LOC-E39",
    "game": "locate",
    "source": "E39",
-   "prompt": "那人就跳起來，而且行走。",
+   "prompt": "保羅定睛看他，見他有信心，可得痊癒",
    "internal_title": "路司得醫好生來瘸腿的人",
    "answer_chapter": 14,
-   "ref": "14:10",
+   "ref": "14:9",
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
@@ -712,10 +712,10 @@
    "qid": "LOC-E42",
    "game": "locate",
    "source": "E42",
-   "prompt": "並神怎樣為外邦人開了信道的門。",
+   "prompt": "他們被眾人所託、蒙神之恩、要辦現在所做之工，就是在這地方。",
    "internal_title": "回到安提阿述說",
    "answer_chapter": 14,
-   "ref": "14:27",
+   "ref": "14:26",
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 3,
@@ -764,7 +764,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "雅各引先知的話，主張不要加重外邦信徒的擔子，只寫信要他們禁戒幾件事（15:13-21）；同樣的內容又寫在書信中（15:29）。",
+   "explanation": "雅各引先知的話，主張不要加重外邦信徒的擔子，只寫信要他們禁戒幾件事（15:13-21）；同樣的內容又寫在書信中（15:29），21:25 長老們也再次提到。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -794,7 +794,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "聖靈不許他們在亞細亞講道，也不許往庇推尼去，保羅在特羅亞夜間看見異象（16:6-10）；從 16:10 起敘事改用第一人稱複數。",
+   "explanation": "聖靈禁止他們在亞細亞講道，耶穌的靈也不許他們往庇推尼去（16:6-7），保羅在特羅亞夜間看見異象（16:9）；從 16:10 起敘事改用第一人稱複數。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -959,7 +959,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "士基瓦的七個兒子被惡鬼所傷之後（19:13-17），許多行邪術的人當眾焚書。",
+   "explanation": "士基瓦的兒子們冒用耶穌的名趕鬼，反被鬼附的那人制伏（19:13-16），此後許多行邪術的人當眾焚書。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1124,7 +1124,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "保羅在公會受審後的那一夜（23:11）；主說他還要到羅馬作見證，27:24 天使也這樣說。",
+   "explanation": "保羅在公會受審後的那一夜（23:11）；主說他還要到羅馬作見證，27:24 天使也向他保證必到凱撒面前。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1177,7 +1177,7 @@
    "qid": "LOC-E71",
    "game": "locate",
    "source": "E71",
-   "prompt": "就沒有人可以把我交給他們。我要上告於凱撒。",
+   "prompt": "我要上告於凱撒。",
    "internal_title": "保羅上告於凱撒",
    "answer_chapter": 25,
    "ref": "25:11",
@@ -1349,7 +1349,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 1,
-   "explanation": "全書結尾：保羅在羅馬仍自由地傳講，沒有人禁止（28:30-31）。",
+   "explanation": "全書結尾：保羅在看守之下（28:16），仍放膽傳講，沒有人禁止（28:30-31）。",
    "explanation_ext": "",
    "confusable": []
   }
@@ -1450,9 +1450,9 @@
     },
     {
      "source": "E39",
-     "card": "那人就跳起來，而且行走。",
+     "card": "保羅定睛看他，見他有信心，可得痊癒",
      "internal_title": "路司得醫好生來瘸腿的人",
-     "ref": "14:10"
+     "ref": "14:9"
     },
     {
      "source": "E53",
@@ -1500,7 +1500,7 @@
     },
     {
      "source": "E71",
-     "card": "就沒有人可以把我交給他們。我要上告於凱撒。",
+     "card": "我要上告於凱撒。",
      "internal_title": "保羅上告於凱撒",
      "ref": "25:11"
     }
@@ -1564,7 +1564,7 @@
     },
     {
      "source": "E37",
-     "card": "我們就轉向外邦人去。",
+     "card": "斷定自己不配得永生，我們就轉向外邦人去。",
      "internal_title": "保羅巴拿巴轉向外邦人",
      "ref": "13:46"
     },
@@ -1596,9 +1596,9 @@
     },
     {
      "source": "E20",
-     "card": "將到大馬士革，忽然從天上發光，四面照著他",
-     "internal_title": "掃羅在往大馬士革的路上",
-     "ref": "9:3"
+     "card": "三日不能看見，也不吃也不喝。",
+     "internal_title": "掃羅在大馬士革失明三日",
+     "ref": "9:9"
     },
     {
      "source": "E43",
@@ -1640,9 +1640,9 @@
     },
     {
      "source": "E42",
-     "card": "並神怎樣為外邦人開了信道的門。",
+     "card": "他們被眾人所託、蒙神之恩、要辦現在所做之工，就是在這地方。",
      "internal_title": "回到安提阿述說",
-     "ref": "14:27"
+     "ref": "14:26"
     },
     {
      "source": "E57",
@@ -1824,9 +1824,9 @@
     },
     {
      "source": "E20",
-     "card": "將到大馬士革，忽然從天上發光，四面照著他",
-     "internal_title": "掃羅在往大馬士革的路上",
-     "ref": "9:3"
+     "card": "三日不能看見，也不吃也不喝。",
+     "internal_title": "掃羅在大馬士革失明三日",
+     "ref": "9:9"
     },
     {
      "source": "E24",
@@ -1900,9 +1900,9 @@
     },
     {
      "source": "E39",
-     "card": "那人就跳起來，而且行走。",
+     "card": "保羅定睛看他，見他有信心，可得痊癒",
      "internal_title": "路司得醫好生來瘸腿的人",
-     "ref": "14:10"
+     "ref": "14:9"
     },
     {
      "source": "E43",
@@ -2040,7 +2040,7 @@
     },
     {
      "source": "E71",
-     "card": "就沒有人可以把我交給他們。我要上告於凱撒。",
+     "card": "我要上告於凱撒。",
      "internal_title": "保羅上告於凱撒",
      "ref": "25:11"
     },

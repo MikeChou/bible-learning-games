@@ -1,0 +1,982 @@
+{
+  "reviewer": "independent-agent",
+  "model": "Claude Opus 5.5 (claude-opus-5-5)",
+  "kb_version": "0.2",
+  "reviewed": "2026-12-09",
+  "prompt_file": "books/acts/review/ai_review_v02_prompt.md",
+  "summary": "全部 88 題經文定位的片段均以程式核對：文字確實出自所標出處、全卷唯一，answer_chapter 皆與 ref 所在章一致，未發現答案錯誤。說明大多準確，但有兩處事實或出處不精確（LOC-E16 引 8:1、LOC-E57 七個兒子受傷），另有數題因同一事件或相近語句在他章重述而辨識度不足（LOC-E20、LOC-E39、LOC-E45）。20 組事件排序的卡片均依章序排列、在段落範圍內，順序無誤；ORD-03、ORD-08 各有一張卡片易與他章混淆而可能導致判錯。前後文會碰到異文括號的有 LOC-E19、LOC-E81；沒有題目的前後文碰到 1:25、4:30 佔位內容。explanation_ext 僅兩題有內容（LOC-V01、LOC-E34），均屬通行看法，仍建議人工確認。",
+  "items": [
+    {
+      "id": "LOC-E01",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "片段、答案、說明出處（1:3、1:10-11）皆與原文相符；全卷無相近敘述。",
+      "evidence": "1:9; 1:3; 1:10-11",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V01",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案與說明正確。explanation_ext 以本節為全書大綱屬常見、持平的看法，仍請人工確認措辭。",
+      "evidence": "1:8",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E02",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明所述搖籤選出馬提亞與 1:26 相符。",
+      "evidence": "1:23; 1:26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E03",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明各項與 2:1-11 相符。",
+      "evidence": "2:3; 2:1-11",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V02",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 2:37-38 相符。22:16 雖亦提及受洗除罪，用語明顯不同，不致混淆。",
+      "evidence": "2:38; 2:37; 22:16",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E04",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案與說明正確。",
+      "evidence": "2:41; 2:14-40",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E05",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "片段內容與 4:32-35 的凡物公用描述非常接近（不同章），熟悉本書者也可能誤選第 4 章；說明已提醒此點，片段中有 4:32 所無的用語，仍可作為線索，辨識度尚可。答案與說明正確。",
+      "evidence": "2:44; 4:32; 4:34-35",
+      "suggestion": "可考慮在 confusable 欄填入 4:32，或保留現況、由說明提醒即可。"
+    },
+    {
+      "id": "LOC-E06",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（3:2、3:6-8）。",
+      "evidence": "3:6; 3:2; 3:8",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E07",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明中所羅門廊下講道範圍與 3:11-26 相符。",
+      "evidence": "3:19; 3:11-26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V03",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 4:5-12 相符。",
+      "evidence": "4:12; 4:5-12",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E08",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 4:18-20 相符。5:29 意思相近但用語不同。",
+      "evidence": "4:20; 4:18-19; 5:29",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E09",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；巴拿巴之名義、9:27、11:22 出處均核對無誤。",
+      "evidence": "4:36; 9:27; 11:22",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E10",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 5:1-11 相符。",
+      "evidence": "5:3; 5:1-11",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E11",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；大祭司拿使徒（5:17-18）、天使開監門（5:19）、第一次被拿（4:3）皆核對無誤。",
+      "evidence": "5:19; 5:17-21; 4:3",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V04",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明已指出 4:19 意思相近，處理得宜。",
+      "evidence": "5:29; 4:19",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E12",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；迦瑪列身分（5:34）與所舉兩個起事者（5:36-37）核對無誤。",
+      "evidence": "5:39; 5:34; 5:36-37",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E13",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 6:1-6 相符，司提反、腓利均在七人名單中。",
+      "evidence": "6:3; 6:1-6",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E14",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；假見證控告（6:11-14）核對無誤。本節為第 6 章末節，後一節需跨章顯示（7:1），請確認遊戲前後文顯示邏輯。",
+      "evidence": "6:15; 6:11-14; 7:1",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E15",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；講論範圍 7:2-53、臨死為人求主 7:60 核對無誤。",
+      "evidence": "7:59; 7:2-53; 7:60",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E16",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": true,
+      "issue": "說明以 8:1 作為掃羅在場的出處，但本來源檔的 8:1 只記教會受迫害、信徒四散，並未提到掃羅；記掃羅贊同此事的那一句在本來源檔中位於 7:60 末句。出處標示不精確。答案正確。",
+      "evidence": "7:58; 7:60; 8:1",
+      "suggestion": "將出處改為（7:58；7:60），或改寫為不依賴 8:1 的敘述。"
+    },
+    {
+      "id": "LOC-E17",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 8:1-4 相符。22:4、26:10 保羅自述迫害，但用語不同，不致混淆。",
+      "evidence": "8:3; 8:1-4; 22:4; 26:10",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E18",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 8:18-19 相符。",
+      "evidence": "8:20; 8:18-19",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E19",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（8:26-39）。但前後文顯示的前一節 8:37 是古卷異文，本身以右括號結尾、左括號在 8:36，單獨顯示時括號不成對，玩家可能困惑。",
+      "evidence": "8:38; 8:36-37; 8:26-39",
+      "suggestion": "前後文顯示時對 8:37 加註為異文，或改顯示 8:36。"
+    },
+    {
+      "id": "LOC-E20",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": false,
+      "issue": "答案正確，說明已提醒同一事件在 22 章、26 章由保羅重述。但片段與 22:6 幾乎相同（差在第三人稱與第一人稱、光的形容），26:13 亦相近；計分為答對 100、答錯 0，熟悉本書者也可能選 22 章。",
+      "evidence": "9:3; 22:6; 26:13",
+      "suggestion": "可改用第 9 章獨有的細節作片段（如同行之人的反應或掃羅失明數日等，請自行從 cuv.json 選句），或在 confusable 填入 22:6、26:13 並考慮部分給分。"
+    },
+    {
+      "id": "LOC-E21",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 9:10-17、22:12-13 相符。片段（鱗掉下）僅見於第 9 章。",
+      "evidence": "9:18; 9:10-17; 22:12-13",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E22",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 9:23-25 相符。",
+      "evidence": "9:25; 9:23-25",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E23",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 9:36-41 相符。",
+      "evidence": "9:40; 9:36-41",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E24",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；哥尼流身分（10:1）與異象內容（10:3-6）相符。10:22、10:30 有對其為人的轉述，同在第 10 章，不影響答案。",
+      "evidence": "10:2; 10:1; 10:3-6; 10:22",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E25",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；大布異象範圍 10:9-16 核對無誤。",
+      "evidence": "10:34; 10:9-16",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E26",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 10:44-48、11:15 相符；11:15 用語不同，不致混淆。",
+      "evidence": "10:44; 10:44-48; 11:15",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E27",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 11:1-18 相符。",
+      "evidence": "11:18; 11:1-18",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E28",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 11:19-26 相符。",
+      "evidence": "11:26; 11:19-26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E29",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（11:29-30、21:10）。片段從本節第二個分句起切，略去句首的引介語，開頭稍顯突兀，但意思完整可辨。",
+      "evidence": "11:28; 11:29-30; 21:10",
+      "suggestion": "可考慮從本節句首起切（若字數允許），否則維持。"
+    },
+    {
+      "id": "LOC-E30",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確。說明指 12:17、15:13 的雅各為另一位，因西庇太之子雅各已於 12:2 被殺，推論合理、屬通行看法。",
+      "evidence": "12:2; 12:17; 15:13",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E31",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；『過了節期再處置』與 12:4 相符，救出經過與 12:3-11 相符。",
+      "evidence": "12:7; 12:3-11",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E32",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案正確，出處無誤。但說明稱『開門的使女』，而依 12:13-14，使女出來探聽後因歡喜而沒有開門，稱她為『開門的使女』與敘述略有矛盾。",
+      "evidence": "12:14; 12:12-16",
+      "suggestion": "改為『出來應門的使女』或『使女羅大』。"
+    },
+    {
+      "id": "LOC-E33",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；希律下到凱撒利亞（12:19）及被擊殺經過（12:20-23）核對無誤。",
+      "evidence": "12:23; 12:19-23",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E34",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案與說明正確。explanation_ext 稱 13–14 章為第一次宣教旅程，屬通行說法，仍請人工確認。",
+      "evidence": "13:2; 13:1-3",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E35",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；帕弗、術士敵擋、方伯信主與 13:6-12 相符；13:9 起改稱保羅亦屬實。",
+      "evidence": "13:9; 13:6-12",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E36",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；13:13 與 15:37-39 核對無誤，因果敘述有 15:38 直接支持。",
+      "evidence": "13:13; 15:37-39",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E37",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（13:44-48）。片段很短，意思與 18:6、28:28 相近（不同章）；片段中的第一人稱複數可暗示保羅與巴拿巴二人，辨識度尚可但偏低。",
+      "evidence": "13:46; 18:6; 28:28",
+      "suggestion": "可延長片段納入本節前段的獨有用語，或維持並於說明補一句提醒 18:6、28:28。"
+    },
+    {
+      "id": "LOC-E38",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明區分 13:14 所記的安提阿與 13:1 的安提阿，核對無誤（13:14、13:50-51）。",
+      "evidence": "13:51; 13:14; 13:50; 13:1",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E39",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": false,
+      "issue": "答案正確，說明已提醒與第 3 章神蹟相似。但片段很短，只有跳起來、行走兩個動作，與 3:8 的描述極易混淆；計分無部分分，熟悉本書者也難單憑此片段判斷是第 14 章。",
+      "evidence": "14:10; 3:8; 14:8",
+      "suggestion": "改用含保羅命令內容或路司得獨有細節的片段（請自行從 14:8-10 選句），或在 confusable 填入 3:8。"
+    },
+    {
+      "id": "LOC-E40",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 14:11-18 相符。",
+      "evidence": "14:12; 14:11-18",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E41",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 14:19-20 相符。",
+      "evidence": "14:19; 14:20",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E42",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（14:26-28）。片段以連接詞『並』開頭，缺少前面的述說動作，單看略顯殘缺；且『神為外邦人所行之事』的回報在 15:4、15:12、21:19 也出現，辨識度偏低（難度 3 已反映）。",
+      "evidence": "14:27; 14:26; 15:4; 15:12; 21:19",
+      "suggestion": "可從本節句首起切，納入聚集會眾的情境線索。"
+    },
+    {
+      "id": "LOC-E43",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 15:2-6 相符。15:5 同章亦有類似主張，不影響答案。本節為章首，前一節需跨章顯示。",
+      "evidence": "15:1; 15:2-6; 15:5",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E44",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；15:7 指第 10 章哥尼流家一事，為合理且通行的連結。",
+      "evidence": "15:11; 15:7",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E45",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": true,
+      "issue": "答案正確，說明提到 15:29。但同樣的禁戒條款在 21:25 由耶路撒冷長老再次提到（不同章），說明未提及；熟悉本書者可能把片段聯想到第 21 章。",
+      "evidence": "15:20; 15:29; 21:25",
+      "suggestion": "在說明補上 21:25 也重提此事，或 confusable 填入 21:25。"
+    },
+    {
+      "id": "LOC-E46",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 15:36-40 相符。",
+      "evidence": "15:39; 15:36-40",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E47",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案正確，特羅亞異象與 16:10 起改用『我們』皆屬實。但說明把 16:6 與 16:7 兩項禁止都歸於聖靈，依 16:7，禁止往庇推尼的稱呼與 16:6 不同，說明合併為聖靈，措辭不夠精確。",
+      "evidence": "16:9; 16:6-7; 16:10",
+      "suggestion": "改為分別敘述 16:6 與 16:7，或依 16:7 的稱呼。"
+    },
+    {
+      "id": "LOC-E48",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；推雅推喇人、腓立比城外河邊（16:12-13）、全家受洗（16:15）核對無誤。",
+      "evidence": "16:14; 16:12-15",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E49",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 16:16-26 相符。",
+      "evidence": "16:25; 16:16-24; 16:26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V05",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 16:30-31 相符。",
+      "evidence": "16:31; 16:30",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E50",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 17:5-9 相符。",
+      "evidence": "17:6; 17:5-9",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E51",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 17:10-11 相符。",
+      "evidence": "17:11; 17:10",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E52",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 17:16-31 相符。",
+      "evidence": "17:23; 17:16-31",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E53",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；哥林多（18:1）、從意大利來（18:2）、為亞波羅講解（18:26）核對無誤。",
+      "evidence": "18:3; 18:1-2; 18:26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E54",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；停留約一年半與 18:11 相符。",
+      "evidence": "18:9; 18:9-11",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E55",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 18:24-25 相符。",
+      "evidence": "18:24; 18:25",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E56",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 19:1-7 相符。",
+      "evidence": "19:2; 19:1-7",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E57",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": true,
+      "issue": "答案正確。但說明稱士基瓦眾子七人都被所傷，依 19:16，被附者制伏的是其中二人，使他們受傷逃走，說明把受傷者擴大為七人，與經文不符。",
+      "evidence": "19:19; 19:13-17",
+      "suggestion": "改為『士基瓦的兒子們冒用耶穌的名趕鬼反被制伏之後（19:13-17）』之類的敘述。"
+    },
+    {
+      "id": "LOC-E58",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；擔心生意、湧進戲園、約兩小時均與 19:23-41 相符。",
+      "evidence": "19:24; 19:23-41; 19:34",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E59",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 20:7-12 相符（20:9 記已經死了、20:12 活活地領來）。20:10 的說法偶有不同詮釋，但『使他活過來』為通行讀法。",
+      "evidence": "20:9; 20:7-12",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V06",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 20:17-35 相符。",
+      "evidence": "20:35; 20:17-35",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E60",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 20:36-38 相符。",
+      "evidence": "20:37; 20:36-38",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E61",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；凱撒利亞（21:8）、21:10-11、11:28 核對無誤。",
+      "evidence": "21:11; 21:8; 21:10; 11:28",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E62",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 21:12-14 相符。",
+      "evidence": "21:13; 21:12-14",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E63",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 21:27-32 相符（『幾個』為原文未明說的數量詞，影響輕微）。",
+      "evidence": "21:30; 21:27-32",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E64",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；營樓臺階、希伯來話（21:40；22:2）及喧嚷起因（22:21-22）核對無誤。21:36 也有類似喊叫但用語簡短不同。",
+      "evidence": "22:22; 21:40; 22:1-22; 21:36",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E65",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；22:25 及入籍敘述與 22:25-29 相符。",
+      "evidence": "22:28; 22:25-29",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E66",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 23:2-3 相符，並正確區分 5:1、9:10 的同名人物。",
+      "evidence": "23:3; 23:2; 5:1; 9:10",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E67",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案正確。說明稱『27:24 天使也這樣說』，但 27:24 的內容是保羅將受凱撒審問、同船之人蒙保全，與 23:11 的說法不同；意思相關但『也這樣說』略有誇大。",
+      "evidence": "23:11; 27:24",
+      "suggestion": "改為『27:24 天使也向他保證必到凱撒面前受審』。"
+    },
+    {
+      "id": "LOC-E68",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；四十多人起誓（23:12-13）、護送到凱撒利亞（23:23-24）核對無誤。",
+      "evidence": "23:16; 23:12-13; 23:23-24",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E69",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 24:24-25 相符。",
+      "evidence": "24:25; 24:24",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E70",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 24:27 相符。本節為章末，後一節需跨章顯示。",
+      "evidence": "24:27",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E71",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案與說明正確（25:9-12）。片段以『就』開頭，缺少前面的條件子句，單看略殘缺；另外 25:21、26:32、28:19 也提到上告凱撒，但本片段的第一人稱宣告形式仍可辨識。",
+      "evidence": "25:11; 25:9-12; 26:32; 28:19",
+      "suggestion": "可考慮改從本節較完整的句子起切，或保留現況。"
+    },
+    {
+      "id": "LOC-E72",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；範圍 25:23–26:32 核對無誤。",
+      "evidence": "25:23; 25:23-26:32",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-V07",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 26:12-18 相符，片段內容僅見於第 26 章的重述。",
+      "evidence": "26:18; 26:12-18",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E73",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 26:23-24 相符。",
+      "evidence": "26:24; 26:23",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E74",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 26:28-29 相符。",
+      "evidence": "26:29; 26:28",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E75",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；佳澳（27:8）、狂風與不見日頭星辰（27:13-20）、保羅勸阻（27:9-11）核對無誤。",
+      "evidence": "27:14; 27:8; 27:9-11; 27:13-20",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E76",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 27:21-26 相符。",
+      "evidence": "27:24; 27:21-26",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E77",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 27:33-36 相符。",
+      "evidence": "27:37; 27:33-36",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E78",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 27:39-44、28:1 相符。",
+      "evidence": "27:41; 27:39-44; 28:1",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E79",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 28:3-6 相符。",
+      "evidence": "28:3; 28:3-6",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E80",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": true,
+      "issue": "答案正確；說明與 28:13-15 相符。片段極短，但全卷唯一，且只有本章記抵達羅馬。",
+      "evidence": "28:14; 28:13-15",
+      "suggestion": ""
+    },
+    {
+      "id": "LOC-E81",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": true,
+      "issue": "答案正確。前後文的前一節 28:29 是古卷異文，單獨顯示時以右括號結尾、括號不成對。另說明稱保羅『仍自由地傳講』，但 28:16 記保羅與看守的兵同住，宜依 28:31 的意思改寫，避免讀者誤以為已獲釋。",
+      "evidence": "28:30; 28:28-29; 28:16; 28:30-31",
+      "suggestion": "前後文顯示時對 28:29 加註為異文；說明改為『在看守下仍放膽傳講，不受攔阻』。"
+    },
+    {
+      "id": "ORD-01",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張卡片依章序 2→10→14→16→28，均為當下敘事，順序無爭議；各卡皆可辨識。",
+      "evidence": "2:41; 10:34; 14:12; 16:14; 28:14",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-02",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "順序 5→8→13→18→23 正確，各卡辨識度足夠。",
+      "evidence": "5:19; 8:20; 13:51; 18:9; 23:3",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-03",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": null,
+      "issue": "順序 2→10→14→18→26 正確，但 14:10 的卡片只有跳起來、行走，與 3:8 美門口的神蹟極易混淆；玩家若以為是第 3 章事件，會把它排在 10:44 之前而判錯。",
+      "evidence": "2:3; 10:44; 14:10; 3:8; 18:3; 26:24",
+      "suggestion": "換一張辨識度較高的卡片（例如 14:12 或含路司得獨有細節的片段）。"
+    },
+    {
+      "id": "ORD-04",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "順序 7→9→13→21→25 正確。25:11 卡以『就』開頭略殘缺，但上告凱撒的內容可辨識。",
+      "evidence": "7:58; 9:25; 13:2; 21:11; 25:11",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-05",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": null,
+      "issue": "順序 1→12→15→16→22 正確。15:20 卡的禁戒內容在 21:25 被重提，若玩家聯想到第 21 章，可能排在 16:25 之後；但多數人會聯想耶路撒冷會議，風險較低。",
+      "evidence": "1:23; 12:14; 15:20; 21:25; 16:25; 22:22",
+      "suggestion": "可接受；若要更穩妥可換用 15 章其他卡片。"
+    },
+    {
+      "id": "ORD-06",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "順序 1→11→13→21→28 正確。13:46 卡與 18:6、28:28 意思相近，但三處都落在 11:28 與 21:30 之間或之後，13:46 本身位置不受影響；28:28 若被聯想則會排錯，但卡片的第一人稱複數指向二人同工，風險低。",
+      "evidence": "1:9; 11:28; 13:46; 21:30; 28:30",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-07",
+      "verdict": "flag",
+      "severity": "low",
+      "clue_sufficient": null,
+      "issue": "順序 4→9→15→17→27 正確。9:3 卡與 22:6、26:13 保羅的重述幾乎相同；但事件本身（歸主）確實發生在第 9 章，以事件先後排序不會有爭議，只是玩家可能誤認為後面的講論。",
+      "evidence": "4:20; 9:3; 22:6; 26:13; 15:1; 17:11; 27:41",
+      "suggestion": "可接受；若要避免誤認，可改用第 9 章獨有細節的卡片。"
+    },
+    {
+      "id": "ORD-08",
+      "verdict": "flag",
+      "severity": "medium",
+      "clue_sufficient": null,
+      "issue": "順序 6→11→14→19→24 正確，但 14:27 卡以『並』開頭、內容是向教會回報神在外邦人中的作為，與 15:4、15:12、21:19 的回報相似，單看難以辨識是哪一次；若被認作 21:19 會排在 19:19 之後而判錯。",
+      "evidence": "6:15; 11:18; 14:27; 15:12; 21:19; 19:19; 24:27",
+      "suggestion": "換成第 13–14 章辨識度較高的卡片。"
+    },
+    {
+      "id": "ORD-09",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "順序 2→12→13→20→23 正確。2:44 與 4:32 相近，但兩者都在 12:2 之前，不影響排序。",
+      "evidence": "2:44; 4:32; 12:2; 13:9; 20:9; 23:16",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-10",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "順序 4→8→14→20→23 正確；8:3 與 22:4、26:10 的自述用語不同，各卡可辨識。",
+      "evidence": "4:36; 8:3; 14:19; 20:37; 23:11",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S1-1",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 1–7 章，順序 1→2→3→4→5 正確，辨識度足夠。",
+      "evidence": "1:9; 2:3; 3:6; 4:20; 5:3",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S1-2",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 1–7 章，順序 1→4→5→6→7 正確。",
+      "evidence": "1:23; 4:36; 5:19; 6:3; 7:59",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S2-1",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 8–12 章，順序正確；9:3 的重述在 22、26 章，不在本段範圍，不致干擾。",
+      "evidence": "8:3; 9:3; 10:2; 11:18; 12:2",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S2-2",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 8–12 章，順序 8→9→10→11→12 正確。",
+      "evidence": "8:20; 9:18; 10:34; 11:26; 12:7",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S3-1",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "三張皆在 13–15 章，順序正確。14:10 卡與 3:8 相似，但第 3 章不在本段範圍，影響有限。",
+      "evidence": "13:2; 14:10; 15:1; 3:8",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S3-2",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "三張皆在 13–15 章，順序 13→14→15 正確。",
+      "evidence": "13:9; 14:12; 15:11",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S4-1",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 16–21 章，順序 16→17→18→19→20 正確。",
+      "evidence": "16:9; 17:6; 18:3; 19:2; 20:9",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S4-2",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 16–21 章，順序 16→17→19→20→21 正確。",
+      "evidence": "16:14; 17:11; 19:19; 20:37; 21:11",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S5-1",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 22–28 章，順序 22→23→24→25→26 正確；22:22 與 21:36 相似，但 21 章不在本段範圍。",
+      "evidence": "22:22; 23:3; 24:25; 25:11; 26:24",
+      "suggestion": ""
+    },
+    {
+      "id": "ORD-S5-2",
+      "verdict": "pass",
+      "severity": null,
+      "clue_sufficient": null,
+      "issue": "五張皆在 22–28 章，順序 22→25→26→27→28 正確。",
+      "evidence": "22:28; 25:23; 26:29; 27:14; 28:3",
+      "suggestion": ""
+    }
+  ]
+}
