@@ -364,6 +364,9 @@ function soloHome(){
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
 }
 
+/* 經文定位每局題數上限：不超過該範圍題數的一半（無條件捨去，至少 1 題）；個人模式另以 10 題為上限（M 對話，Q70） */
+const halfCap = n => Math.max(1, Math.floor(n/2));
+const soloCount = n => Math.min(10, halfCap(n));
 function scopePick(game){
   const g = GAMES[game];
   const n = sc => game==="locate" ? locateIn(sc).length : orderIn(sc).length;
@@ -374,13 +377,13 @@ function scopePick(game){
     <div class="levels">${SCOPES.map(sc => `
       <button class="level" style="--c:${sc.color}" data-sc="${sc.key}" ${n(sc)?"":"disabled"}>
         <span class="n">${esc(sc.name)}</span>
-        <span class="r">${sc.key==="all"?"第 1–28 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>10?"，每局抽 10 題":""}</span>
+        <span class="r">${sc.key==="all"?"第 1–28 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>soloCount(n(sc))?`，每局抽 ${soloCount(n(sc))} 題`:""}</span>
       </button>`).join("")}</div>`;
   $("#bk").onclick = soloHome;
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
     const sc = SCOPES.find(s => s.key===b.dataset.sc);
     resetWrong(game, sc.key);
-    game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,10), sc.name, sc.range)
+    game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,soloCount(locateIn(sc).length)), sc.name, sc.range)
                     : playOrder(shuffle(orderIn(sc)), sc.name);
   });
 }
@@ -581,6 +584,8 @@ function leaderSetup(){
       teams:Math.min(6,Math.max(1,+$("#m").value||3)), timer:$("#tm").checked, secs:Math.max(5,+$("#sc").value||30) });
     return pool();
   };
+  /* 這一輪實際題數：經文定位不超過範圍題數的一半；事件排序不限 */
+  const leaderN = n => Math.min(leaderCfg.count, leaderCfg.game==="locate" ? halfCap(n) : n);
   const pool = () => leaderCfg.game==="locate"
     ? DATA.locate.filter(q => q.ch>=leaderCfg.from && q.ch<=leaderCfg.to)
     : DATA.order.filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
@@ -593,9 +598,11 @@ function leaderSetup(){
   };
   fillScopes();
   const upd = () => { fillScopes(); const p = read(); const u = leaderCfg.game==="locate"?"題":"組";
-    $("#avail").textContent = `這個範圍有 ${p.length} ${u}可用。` + (p.length && p.length < leaderCfg.count ? `題數設定 ${leaderCfg.count}，這一輪只會出 ${p.length} ${u}。` : ""); $("#go").disabled = !p.length; };
+    const k = leaderN(p.length);
+    $("#avail").textContent = `這個範圍有 ${p.length} ${u}可用。` + (p.length && k < leaderCfg.count
+      ? (leaderCfg.game==="locate" && k < p.length ? `每局最多出這個範圍的一半（${k} 題），題數設定 ${leaderCfg.count}，這一輪會出 ${k} 題。` : `題數設定 ${leaderCfg.count}，這一輪只會出 ${p.length} ${u}。`) : ""); $("#go").disabled = !p.length; };
   app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
-  $("#go").onclick = () => { const p = read(); sfx.unlock(); leaderPlay(shuffle(p).slice(0, leaderCfg.count)); };
+  $("#go").onclick = () => { const p = read(); sfx.unlock(); leaderPlay(shuffle(p).slice(0, leaderN(p.length))); };
 }
 
 function leaderPlay(items){

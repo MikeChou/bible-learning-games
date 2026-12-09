@@ -20,3 +20,5 @@ PWA 相關檔案：原始檔在 books/<key>/pwa/（manifest.webmanifest、icons/
 | t_pwa_ua.py `<web 資料夾>` | 各瀏覽器（Android Chrome、LINE 內建瀏覽器、Samsung、iPhone Safari、電腦）都顯示「安裝」按鈕與對應說明 |
 | t_multibook.py | 多卷引擎（規格 v2.0）：建立臨時「測試卷」（馬太福音 1–9 章、3 段、前綴 zz），檢查網頁不寫死馬太福音、章節條格數與段數、馬太福音輸出不受影響，以及兩卷 Service Worker 範圍、本機紀錄、離線快取互不干擾；結束後自動刪除測試卷 |
 | t_order_groups.py | 每段組新規則（D-053、D-054；不需瀏覽器、無參數）：使徒行傳分段＋合成事件，每段 2 組、3 章段落 3 張、各章不同、兩組事件不重複、事件不足不出題、輸出固定 |
+| t_acts.py | 使徒行傳網頁與兩卷並存（無參數）：馬太福音 manifest／圖示與 v0.7.1 相同、存檔與快取名稱不變；使徒行傳標題、ac- 前綴、manifest 解析為 /acts/；前後文括號成對（8:37、28:29）；兩卷 Service Worker、紀錄、快取互不干擾 |
+| t_round.py | 每局題數上限（Q70～Q72）：經文定位每局＝min(10, 範圍題數的一半)；帶領者經文定位不超過範圍的一半並提示；事件排序不受限 |

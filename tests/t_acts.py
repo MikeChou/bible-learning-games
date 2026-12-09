@@ -2,7 +2,7 @@
 
 先執行：python3 tools/build_web.py --book matthew 與 --book acts
 檢查：
-1. 馬太福音 web/ 的 index.html、sw.js、manifest、icons 與 main 分支 v0.7.1（7602679）逐位元組相同。
+1. 馬太福音 manifest、icons 與 v0.7.1（7602679）逐位元組相同；存檔與快取名稱不變。
 2. web/acts/：標題、書名、存檔與快取前綴 ac；模板部分不含「馬太福音」、沒有 mt- 名稱；
    manifest 名稱、短名，id／start_url／scope 解析後都是 /acts/。
 3. 資料：經文定位 88 題、事件排序 20 組；每題前後文的全形括號成對（古卷異文 8:37、28:29）、不含佔位節。
@@ -38,11 +38,14 @@ def at_commit(path):
     return subprocess.run(["git", "-C", str(ROOT), "show", f"{V071}:{path}"], capture_output=True).stdout
 
 
-# 1. 馬太福音不變
-files = ["web/index.html", "web/sw.js", "web/manifest.webmanifest"] + \
+# 1. 馬太福音：manifest、圖示與 v0.7.1 相同；存檔與快取名稱不變（Q70 起網頁與 sw.js 會隨模板更新）
+files = ["web/manifest.webmanifest"] + \
         [f"web/icons/{n}" for n in ("icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png")]
 same = [f for f in files if (ROOT / f).read_bytes() == at_commit(f)]
-check(len(same) == len(files), f"馬太福音 web/ 7 個檔案與 v0.7.1（{V071}）逐位元組相同（{len(same)}/{len(files)}）")
+check(len(same) == len(files), f"馬太福音 manifest 與 4 張圖示與 v0.7.1（{V071}）逐位元組相同（{len(same)}/{len(files)}）")
+mh, ms = (W / "index.html").read_text(encoding="utf-8"), (W / "sw.js").read_text(encoding="utf-8")
+check('"mt-ch-game"' in mh and '"mt-ch-sfx"' in mh and '"mt-shell-"' in ms and '"mt-runtime"' in ms and "ac-" not in ms,
+      "馬太福音存檔與快取名稱仍為 mt-ch-game、mt-ch-sfx、mt-shell-*、mt-runtime")
 
 # 2. 使徒行傳網頁與 manifest
 html = (A / "index.html").read_text(encoding="utf-8")

@@ -14,7 +14,7 @@ with sync_playwright() as p:
             hit = pg.evaluate("""([s,x,y])=>{const e=document.elementFromPoint(x,y);return e? (e.id||e.tagName)+'|'+(document.querySelector(s)===e||document.querySelector(s).contains(e)):'none'}""", [sel, box["x"]+box["width"]/2, box["y"]+box["height"]/2]) if box else None
             print(name, sel, "disabled=",el.is_disabled(), "box=",box and (round(box["x"]),round(box["y"]),round(box["width"]),round(box["height"])), "hit=",hit)
         try:
-            pg.select_option("#g","order", timeout=2000); pg.select_option("#sc0", index=2, timeout=2000)
+            pg.select_option("#g","order", timeout=2000); pg.select_option("#sc0", pg.locator("#sc0 option:not([disabled])").nth(1).get_attribute("value"), timeout=2000)  # 第一個可用的段落（停用的段落不能選，D-033）
             pg.fill("#n","5",timeout=2000); pg.click("#tm",timeout=2000)
             print(name,"interact OK", pg.locator("#avail").inner_text())
         except Exception as e: print(name,"INTERACT FAIL", str(e)[:300])
