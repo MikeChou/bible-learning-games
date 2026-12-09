@@ -1,6 +1,6 @@
 {
  "book": "使徒行傳",
- "kb_version": "0.3",
+ "kb_version": "1.0",
  "locate_scoring": {
   "0": 100,
   "else": 0
