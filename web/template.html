@@ -161,7 +161,11 @@ body.leader header.top{max-width:1280px}
 .hint{color:var(--muted);font-size:.85rem;margin:14px 0 -6px}
 .level .scope{color:var(--ink);font-weight:500}
 @media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}}
+.brand,.modes button{white-space:nowrap}
+@media (max-width:420px){header.top{gap:6px;padding-inline:12px}.brand{font-size:1.15rem;letter-spacing:0}.modes button{padding:6px 10px;font-size:.9rem}.sfx{width:36px;height:36px}} /* 窄螢幕：音效、音樂、安裝三顆按鈕＋書名＋模式切換排一列 */
+@media (max-width:350px){header.top{gap:4px;padding-inline:8px}.brand{font-size:1rem}.modes{padding:2px}.modes button{padding:5px 8px;font-size:.85rem}.sfx{width:32px;height:32px}}
 .sfx[hidden],.insthelp[hidden]{display:none}
+body.leader #bgm{display:none} /* 背景音樂只在個人模式（Q77） */
 .insthelp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;box-shadow:0 12px 32px rgba(80,40,10,.18);padding:14px 18px;z-index:60;font-size:.95rem}
 .insthelp p{margin:0 0 8px}
 @media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
@@ -183,6 +187,11 @@ body.leader header.top{max-width:1280px}
       <g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g>
       <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
     <span class="sfxt">音效</span>
+  </button>
+  <button class="sfx" id="bgm" aria-pressed="false" aria-label="背景音樂：關" title="背景音樂（奇異恩典）">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/>
+      <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/></g></svg>
+    <span class="sfxt">音樂</span>
   </button>
   <button class="sfx" id="inst" hidden title="安裝成 App">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>
@@ -254,6 +263,61 @@ const sfx = {
       else if (kind==="timeup"){ this.tone(220,0,.5,"sawtooth",.06); this.tone(233,0,.5,"sawtooth",.05); }   // 時間到：短促警示
       else { this.tone(196,0,.2,"square",.07); this.tone(147,.16,.32,"square",.07); }              // 答錯：低沉下降
     }catch(e){}
+  },
+};
+
+/* ---------- 背景音樂：公版聖詩「奇異恩典」（NEW BRITAIN，1835），Web Audio 合成，不需音檔（Q75～Q77） ----------
+   預設關；設定存在本機（%%PFX%%-ch-bgm）；只在個人模式播放；頁面切到背景時暫停。
+   旋律以 [音高, 拍數] 表示（G 大調 3/4 拍，0＝休止）；和弦每小節一個。 */
+const bgm = {
+  on: (() => { try{ return localStorage.getItem("%%PFX%%-ch-bgm") === "on"; }catch(e){ return false; } })(),
+  ctx: null, out: null, timer: null, playing: false, gesture: false,   // gesture：使用者點過畫面才可出聲
+  set(v){ this.on = v; try{ localStorage.setItem("%%PFX%%-ch-bgm", v ? "on" : "off"); }catch(e){} },
+  BEAT: 0.78,
+  MEL: [["D4",1],
+    ["G4",2],["B4",.5],["G4",.5], ["B4",2],["A4",1], ["G4",2],["E4",1], ["D4",2],["D4",1],
+    ["G4",2],["B4",.5],["G4",.5], ["B4",2],["A4",.5],["B4",.5], ["D5",3], ["D5",2],["B4",1],
+    ["D5",2],["B4",.5],["G4",.5], ["B4",2],["A4",1], ["G4",2],["E4",1], ["D4",2],["D4",1],
+    ["G4",2],["B4",.5],["G4",.5], ["B4",2],["A4",1], ["G4",3], [0,3]],
+  CHORDS: ["G","G","C","G","G","G","D","D","G","G","C","G","G","D","G","G"],
+  hz(n){ const m = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}; return 440 * Math.pow(2, (m[n[0]] + 12*(+n[1]+1) - 69) / 12); },
+  note(f, t, dur, vol, type){
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + Math.min(.12, dur*.3));
+    g.gain.setTargetAtTime(0.0001, t + dur*.75, dur*.22);
+    o.connect(g).connect(this.out); o.start(t); o.stop(t + dur*1.6);
+  },
+  loop(){
+    if (!this.playing) return;
+    const B = this.BEAT, t0 = this.ctx.currentTime + .15;
+    let t = t0;
+    for (const [n, b] of this.MEL){
+      if (n){ const f = this.hz(n); this.note(f, t, b*B, .5, "sine"); this.note(f*2, t, b*B, .06, "sine"); }
+      t += b*B;
+    }
+    const CH = { G:["G2","B3","D4"], C:["C3","E3","G3"], D:["D3","F#3","A3"] };
+    const sharp = n => n.includes("#") ? this.hz(n.replace("#","")) * Math.pow(2, 1/12) : this.hz(n);
+    this.CHORDS.forEach((ch, i) => CH[ch].forEach((n, k) => this.note(sharp(n), t0 + (1 + i*3)*B, 3*B, k ? .1 : .16, "triangle")));
+    this.timer = setTimeout(() => this.loop(), (t - this.ctx.currentTime + 1.5) * 1000);
+  },
+  start(){
+    if (!this.on || !this.gesture || this.playing || document.body.classList.contains("leader") || document.hidden) return;
+    try{
+      this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      this.out = this.ctx.createGain(); this.out.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+      this.out.gain.linearRampToValueAtTime(.09, this.ctx.currentTime + 1.5);   // 音量低於音效，緩慢淡入
+      this.out.connect(this.ctx.destination);
+      this.playing = true; this.loop();
+    }catch(e){ this.playing = false; }
+  },
+  stop(){
+    if (!this.playing) return;
+    this.playing = false; clearTimeout(this.timer);
+    const o = this.out, c = this.ctx;
+    try{ o.gain.cancelScheduledValues(c.currentTime); o.gain.setValueAtTime(o.gain.value, c.currentTime);
+         o.gain.linearRampToValueAtTime(0.0001, c.currentTime + .6); setTimeout(() => o.disconnect(), 800); }catch(e){}
   },
 };
 
@@ -751,6 +815,7 @@ function leaderPlay(items){
 function setMode(m){
   document.body.classList.toggle("leader", m==="leader");
   document.querySelectorAll(".modes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode===m));
+  m==="leader" ? bgm.stop() : bgm.start();
 }
 document.querySelectorAll(".modes button").forEach(b => b.onclick = () => b.dataset.mode==="leader" ? leaderSetup() : soloHome());
 /* 右上角音效開關（所有畫面都看得到） */
@@ -758,6 +823,13 @@ const sfxBtn = $("#sfx");
 const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", `音效：${sfx.on?"開":"關"}`); };
 sfxShow();
 sfxBtn.onclick = () => { sfx.set(!sfx.on); sfxShow(); if (sfx.on) sfx.play("hit"); };   // 打開時試聽一次
+/* 背景音樂開關（只在個人模式顯示）；上次開著時，第一次點畫面後開始播（瀏覽器規定要先有使用者操作） */
+const bgmBtn = $("#bgm");
+const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", `背景音樂：${bgm.on?"開":"關"}`); };
+bgmShow();
+bgmBtn.onclick = () => { bgm.set(!bgm.on); bgmShow(); bgm.on ? bgm.start() : bgm.stop(); };
+document.addEventListener("pointerdown", () => { bgm.gesture = true; bgm.start(); }, { once: true, capture: true });
+document.addEventListener("visibilitychange", () => document.hidden ? bgm.stop() : bgm.start());
 $("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
 soloHome();
 
