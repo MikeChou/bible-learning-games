@@ -19,3 +19,4 @@
 PWA 相關檔案：原始檔在 books/<key>/pwa/（manifest.webmanifest、icons/，圖示由 tools/make_icons.py 產生）；tools/build_web.py 複製到輸出位置，並由 web/sw.template.js 產生 sw.js（版本＝網頁與圖示雜湊）。
 | t_pwa_ua.py `<web 資料夾>` | 各瀏覽器（Android Chrome、LINE 內建瀏覽器、Samsung、iPhone Safari、電腦）都顯示「安裝」按鈕與對應說明 |
 | t_multibook.py | 多卷引擎（規格 v2.0）：建立臨時「測試卷」（馬太福音 1–9 章、3 段、前綴 zz），檢查網頁不寫死馬太福音、章節條格數與段數、馬太福音輸出不受影響，以及兩卷 Service Worker 範圍、本機紀錄、離線快取互不干擾；結束後自動刪除測試卷 |
+| t_order_groups.py | 每段組新規則（D-053、D-054；不需瀏覽器、無參數）：使徒行傳分段＋合成事件，每段 2 組、3 章段落 3 張、各章不同、兩組事件不重複、事件不足不出題、輸出固定 |

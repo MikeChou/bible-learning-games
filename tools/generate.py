@@ -37,6 +37,49 @@ def section_of(ch):
     raise ValueError(ch)
 
 
+def order_group(qid, scope, pick):
+    return {
+        "qid": qid, "game": "order", "scope": scope,
+        "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
+                   "ref": e["fragment_ref"]} for e in pick],
+        "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
+    }
+
+
+def section_groups_multi(by_sec, oc):
+    """每段組（book.json 有 section_groups 時使用；D-053、D-054）：
+    - 每段出 section_groups 組；每張卡片取自不同的章。
+    - 卡片數＝min(section_cards, 該段章數)；例：3 章的段落用 3 張。
+    - 各組依序錯開選章，同一章優先選本段先前組未用過的事件（同一段的各組事件盡量不重複）。
+    - 該段有事件的章數不足卡片數時，不出題並印出警告（須補知識資料庫）。
+    不用亂數，輸出固定。"""
+    groups = []
+    for s in range(1, len(SECTIONS) + 1):
+        a, b, name = SECTIONS[s - 1]
+        n_cards = min(oc["section_cards"], b - a + 1)
+        per_ch = {}
+        for e in sorted(by_sec.get(s, []), key=lambda e: (e["ref"][0], e["ref"][1])):
+            per_ch.setdefault(e["ref"][0], []).append(e)
+        chs = sorted(per_ch)
+        if len(chs) < n_cards:
+            print(f"警告：第 {s} 段「{name}」只有 {len(chs)} 章有事件，每段組需要 {n_cards} 章，未出題")
+            continue
+        used = set()
+        k = oc["section_groups"]
+        for g in range(k):
+            off = (g * len(chs)) // k
+            rot = chs[off:] + chs[:off]
+            pick_chs = sorted(rot[:n_cards])
+            pick = []
+            for c in pick_chs:
+                fresh = [e for e in per_ch[c] if e["id"] not in used]
+                e = (fresh or per_ch[c])[0]
+                used.add(e["id"])
+                pick.append(e)
+            groups.append(order_group(f"ORD-S{s}-{g + 1}", name, pick))
+    return groups
+
+
 def main():
     global BOOK, SECTIONS
     BOOK = get_book(description="由知識資料庫產生題目")
@@ -96,19 +139,17 @@ def main():
                        "ref": e["fragment_ref"]} for e in pick],
             "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
         })
-    # 關卡組：同一關卡內至少 4 個不同章節事件時出題
-    for s, evs in sorted(by_sec.items()):
-        uniq = {}
-        for e in sorted(evs, key=lambda e: (e["ref"][0], e["ref"][1])):
-            uniq.setdefault(e["ref"][0], e)
-        if len(uniq) >= oc["section_min_chapters"]:
-            pick = list(uniq.values())[:oc["section_cards"]]
-            order.append({
-                "qid": f"ORD-S{s}", "game": "order", "scope": SECTIONS[s - 1][2],
-                "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
-                           "ref": e["fragment_ref"]} for e in pick],
-                "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
-            })
+    if "section_groups" in oc:
+        order += section_groups_multi(by_sec, oc)
+    else:
+        # 舊規則（馬太福音沿用，輸出不變）：同一關卡內至少 section_min_chapters 個不同章節事件時出 1 組
+        for s, evs in sorted(by_sec.items()):
+            uniq = {}
+            for e in sorted(evs, key=lambda e: (e["ref"][0], e["ref"][1])):
+                uniq.setdefault(e["ref"][0], e)
+            if len(uniq) >= oc["section_min_chapters"]:
+                pick = list(uniq.values())[:oc["section_cards"]]
+                order.append(order_group(f"ORD-S{s}", SECTIONS[s - 1][2], pick))
 
     who = []
     for r in recs:

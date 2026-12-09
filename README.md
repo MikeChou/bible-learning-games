@@ -6,9 +6,9 @@
 - 使徒行傳：製作中（將放在 /acts/）
 
 ## 目錄
-- `books/<key>/`：每卷一個資料夾（目前 `matthew`）
-  - `book.json`：書名、章數、分段、存檔前綴（prefix）、輸出位置（out_dir）、事件排序參數
-  - `cuv.json`：和合本繁體原文（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白）
+- `books/<key>/`：每卷一個資料夾（目前 `matthew`、`acts`；使徒行傳目前只有 book.json 與 cuv.json）
+  - `book.json`：書名、章數、來源書名（source_book）、分段、存檔前綴（prefix）、輸出位置（out_dir）、事件排序參數
+  - `cuv.json`：和合本繁體原文（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白），由 `tools/extract_book.py` 產生
   - `knowledge.json`：知識資料庫（事件、人物、金句、地點；每筆附章節與錨點）
   - `verify_report.json`：驗證結果；`questions.json`：自動產生的題目
   - `fragment_selection.json`：片段選擇（由 apply_fragments.py 套用）
@@ -21,6 +21,11 @@
 
 ## 經文規則（D-011，所有書卷適用）
 經文一律由程式從 `books/<key>/cuv.json` 取出，不由人或 AI 輸入。
+- 原文檔由 `tools/extract_book.py` 從固定來源（scrollmapper/bible_databases commit 59b18c5 的 formats/json/ChiUn.json）取出；下載後先核對 Git blob SHA-1，只移除斷詞空白。下載的來源檔放在 `.cache/`（不入 repo）。
+  ```
+  python3 tools/extract_book.py --book acts --crosscheck   # 取出並與同 commit 的 CSV、TXT 交叉核對
+  python3 tools/extract_book.py --book matthew --check     # 重取並與現有 cuv.json 逐位元組比對
+  ```
 - 錨點只存章節（anchor_ref），文字由程式取出。
 - 編者文字（標題、線索、解說）中的引文一律寫成模板 `{{q:章:節:起:迄}}`，顯示時由 `tools/scripture.py` 從原文取出。
 - `tools/verify.py` 會擋下手打的「」與任何未經模板、與經文逐字相同 6 字以上的片段；`tools/audit_scripture.py` 再稽核玩家會看到的所有經文片段；`tools/build_web.py` 打包時再逐筆核對。
