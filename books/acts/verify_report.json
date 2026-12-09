@@ -1,0 +1,887 @@
+{
+ "total": 88,
+ "passed": 88,
+ "failed": 0,
+ "results": [
+  {
+   "id": "E01",
+   "type": "event",
+   "title": "耶穌升天",
+   "ref": "1:9-11",
+   "anchor_ref": "1:9",
+   "anchor_text": "說了這話，他們正看的時候，他就被取上升，有一朵雲彩把他接去，便看不見他了。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V01",
+   "type": "verse",
+   "title": "「並要在耶路撒冷、猶太全地，和撒馬利亞，直到地極，作我的見證。」",
+   "ref": "1:8",
+   "anchor_ref": "1:8",
+   "anchor_text": "但聖靈降臨在你們身上，你們就必得著能力，並要在耶路撒冷、猶太全地，和撒馬利亞，直到地極，作我的見證。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E02",
+   "type": "event",
+   "title": "選舉兩人補猶大的位分",
+   "ref": "1:23-26",
+   "anchor_ref": "1:23",
+   "anchor_text": "於是選舉兩個人，就是那叫做巴撒巴，又稱呼猶士都的約瑟，和馬提亞。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E03",
+   "type": "event",
+   "title": "五旬節聖靈降臨",
+   "ref": "2:1-4",
+   "anchor_ref": "2:3",
+   "anchor_text": "又有舌頭如火焰顯現出來，分開落在他們各人頭上。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V02",
+   "type": "verse",
+   "title": "「你們各人要悔改，奉耶穌基督的名受洗，叫你們的罪得赦」",
+   "ref": "2:38",
+   "anchor_ref": "2:38",
+   "anchor_text": "彼得說：「你們各人要悔改，奉耶穌基督的名受洗，叫你們的罪得赦，就必領受所賜的聖靈；",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E04",
+   "type": "event",
+   "title": "五旬節後的受洗人數",
+   "ref": "2:41",
+   "anchor_ref": "2:41",
+   "anchor_text": "於是領受他話的人就受了洗。那一天，門徒約添了三千人，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E05",
+   "type": "event",
+   "title": "信的人凡物公用",
+   "ref": "2:44-45",
+   "anchor_ref": "2:44",
+   "anchor_text": "信的人都在一處，凡物公用，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E06",
+   "type": "event",
+   "title": "美門口醫好瘸腿的人",
+   "ref": "3:1-10",
+   "anchor_ref": "3:6",
+   "anchor_text": "彼得說：「金銀我都沒有，只把我所有的給你：我奉拿撒勒人耶穌基督的名，叫你起來行走！」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E07",
+   "type": "event",
+   "title": "彼得在所羅門廊下勸人悔改",
+   "ref": "3:11-26",
+   "anchor_ref": "3:19",
+   "anchor_text": "所以，你們當悔改歸正，使你們的罪得以塗抹，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V03",
+   "type": "verse",
+   "title": "「因為在天下人間，沒有賜下別的名，我們可以靠著得救。」",
+   "ref": "4:12",
+   "anchor_ref": "4:12",
+   "anchor_text": "除他以外，別無拯救；因為在天下人間，沒有賜下別的名，我們可以靠著得救。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E08",
+   "type": "event",
+   "title": "彼得約翰在公會前回答",
+   "ref": "4:18-20",
+   "anchor_ref": "4:20",
+   "anchor_text": "我們所看見所聽見的，不能不說。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E09",
+   "type": "event",
+   "title": "巴拿巴賣田",
+   "ref": "4:36-37",
+   "anchor_ref": "4:36",
+   "anchor_text": "有一個利未人，生在塞浦路斯，名叫約瑟，使徒稱他為巴拿巴（巴拿巴翻出來就是勸慰子）。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E10",
+   "type": "event",
+   "title": "亞拿尼亞與撒非喇",
+   "ref": "5:1-11",
+   "anchor_ref": "5:3",
+   "anchor_text": "彼得說：「亞拿尼亞！為甚麼撒但充滿了你的心，叫你欺哄聖靈，把田地的價銀私自留下幾分呢？",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E11",
+   "type": "event",
+   "title": "使徒再次被捕後出監",
+   "ref": "5:17-21",
+   "anchor_ref": "5:19",
+   "anchor_text": "但主的使者夜間開了監門，領他們出來，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V04",
+   "type": "verse",
+   "title": "「順從神，不順從人，是應當的。」",
+   "ref": "5:29",
+   "anchor_ref": "5:29",
+   "anchor_text": "彼得和眾使徒回答說：「順從神，不順從人，是應當的。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E12",
+   "type": "event",
+   "title": "迦瑪列勸公會",
+   "ref": "5:34-39",
+   "anchor_ref": "5:39",
+   "anchor_text": "若是出於神，你們就不能敗壞他們，恐怕你們倒是攻擊神了。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E13",
+   "type": "event",
+   "title": "選立七人管理飯食",
+   "ref": "6:1-6",
+   "anchor_ref": "6:3",
+   "anchor_text": "所以弟兄們，當從你們中間選出七個有好名聲、被聖靈充滿、智慧充足的人，我們就派他們管理這事。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E14",
+   "type": "event",
+   "title": "司提反在公會受審",
+   "ref": "6:8-15",
+   "anchor_ref": "6:15",
+   "anchor_text": "在公會裡坐著的人都定睛看他，見他的面貌，好像天使的面貌。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E15",
+   "type": "event",
+   "title": "司提反被石頭打死",
+   "ref": "7:54-60",
+   "anchor_ref": "7:59",
+   "anchor_text": "他們正用石頭打的時候，司提反呼籲主說：「求主耶穌接收我的靈魂！」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E16",
+   "type": "event",
+   "title": "掃羅首次出現",
+   "ref": "7:58",
+   "anchor_ref": "7:58",
+   "anchor_text": "把他推到城外，用石頭打他。作見證的人把衣裳放在一個少年人名叫掃羅的腳前。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E17",
+   "type": "event",
+   "title": "掃羅迫害信徒",
+   "ref": "8:1-3",
+   "anchor_ref": "8:3",
+   "anchor_text": "掃羅卻殘害教會，進各人的家，拉著男女下在監裡。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E18",
+   "type": "event",
+   "title": "彼得斥責行邪術的西門",
+   "ref": "8:9-24",
+   "anchor_ref": "8:20",
+   "anchor_text": "彼得說：「你的銀子和你一同滅亡吧！因你想神的恩賜是可以用錢買的。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E19",
+   "type": "event",
+   "title": "腓利給太監施洗",
+   "ref": "8:26-40",
+   "anchor_ref": "8:38",
+   "anchor_text": "於是吩咐車站住，腓利和太監二人同下水裡去，腓利就給他施洗。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E20",
+   "type": "event",
+   "title": "掃羅在往大馬士革的路上",
+   "ref": "9:1-9",
+   "anchor_ref": "9:3",
+   "anchor_text": "掃羅行路，將到大馬士革，忽然從天上發光，四面照著他；",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E21",
+   "type": "event",
+   "title": "掃羅眼睛復明",
+   "ref": "9:10-19",
+   "anchor_ref": "9:18",
+   "anchor_text": "掃羅的眼睛上，好像有鱗立刻掉下來，他就能看見。於是起來受了洗；",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E22",
+   "type": "event",
+   "title": "門徒用筐子把掃羅縋下城牆",
+   "ref": "9:23-25",
+   "anchor_ref": "9:25",
+   "anchor_text": "他的門徒就在夜間用筐子把他從城牆上縋下去。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E23",
+   "type": "event",
+   "title": "大比大（多加）復活",
+   "ref": "9:36-42",
+   "anchor_ref": "9:40",
+   "anchor_text": "彼得叫她們都出去，就跪下禱告，轉身對著死人說：「大比大，起來！」她就睜開眼睛，見了彼得，便坐起來。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E24",
+   "type": "event",
+   "title": "哥尼流的為人",
+   "ref": "10:1-8",
+   "anchor_ref": "10:2",
+   "anchor_text": "他是個虔誠人，他和全家都敬畏神，多多賙濟百姓，常常禱告神。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E25",
+   "type": "event",
+   "title": "彼得在哥尼流家講道",
+   "ref": "10:34-43",
+   "anchor_ref": "10:34",
+   "anchor_text": "彼得就開口說：「我真看出神是不偏待人。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E26",
+   "type": "event",
+   "title": "外邦人領受聖靈",
+   "ref": "10:44-48",
+   "anchor_ref": "10:44",
+   "anchor_text": "彼得還說這話的時候，聖靈降在一切聽道的人身上。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E27",
+   "type": "event",
+   "title": "耶路撒冷信徒接受外邦人得救",
+   "ref": "11:1-18",
+   "anchor_ref": "11:18",
+   "anchor_text": "眾人聽見這話，就不言語了，只歸榮耀與神，說：「這樣看來，神也賜恩給外邦人，叫他們悔改得生命了。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E28",
+   "type": "event",
+   "title": "安提阿教會與新稱呼",
+   "ref": "11:19-26",
+   "anchor_ref": "11:26",
+   "anchor_text": "找著了，就帶他到安提阿去。他們足有一年的工夫和教會一同聚集，教訓了許多人。門徒稱為「基督徒」是從安提阿起首。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E29",
+   "type": "event",
+   "title": "亞迦布預言大饑荒",
+   "ref": "11:27-30",
+   "anchor_ref": "11:28",
+   "anchor_text": "內中有一位，名叫亞迦布，站起來，藉著聖靈指明天下將有大饑荒。（這事到克勞第年間果然有了。）",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E30",
+   "type": "event",
+   "title": "希律殺雅各",
+   "ref": "12:1-2",
+   "anchor_ref": "12:2",
+   "anchor_text": "用刀殺了約翰的哥哥雅各。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E31",
+   "type": "event",
+   "title": "天使救彼得出監",
+   "ref": "12:6-11",
+   "anchor_ref": "12:7",
+   "anchor_text": "忽然，有主的一個使者站在旁邊，屋裡有光照耀，天使拍彼得的肋旁，拍醒了他，說：「快快起來！」那鐵鍊就從他手上脫落下來。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E32",
+   "type": "event",
+   "title": "使女羅大聽見彼得的聲音",
+   "ref": "12:12-17",
+   "anchor_ref": "12:14",
+   "anchor_text": "聽得是彼得的聲音，就歡喜的顧不得開門，跑進去告訴眾人說：「彼得站在門外。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E33",
+   "type": "event",
+   "title": "希律被蟲所咬而死",
+   "ref": "12:20-23",
+   "anchor_ref": "12:23",
+   "anchor_text": "希律不歸榮耀給神，所以主的使者立刻罰他，他被蟲所咬，氣就絕了。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E34",
+   "type": "event",
+   "title": "安提阿差派宣教",
+   "ref": "13:1-3",
+   "anchor_ref": "13:2",
+   "anchor_text": "他們事奉主、禁食的時候，聖靈說：「要為我分派巴拿巴和掃羅，去做我召他們所做的工。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E35",
+   "type": "event",
+   "title": "帕弗的術士",
+   "ref": "13:6-12",
+   "anchor_ref": "13:9",
+   "anchor_text": "掃羅又名保羅，被聖靈充滿，定睛看他，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E36",
+   "type": "event",
+   "title": "約翰（馬可）離開",
+   "ref": "13:13",
+   "anchor_ref": "13:13",
+   "anchor_text": "保羅和他的同人從帕弗開船，來到旁非利亞的別加，約翰就離開他們，回耶路撒冷去。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E37",
+   "type": "event",
+   "title": "保羅巴拿巴轉向外邦人",
+   "ref": "13:44-49",
+   "anchor_ref": "13:46",
+   "anchor_text": "保羅和巴拿巴放膽說：「神的道先講給你們原是應當的；只因你們棄絕這道，斷定自己不配得永生，我們就轉向外邦人去。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E38",
+   "type": "event",
+   "title": "被趕出境後前往下一城",
+   "ref": "13:50-52",
+   "anchor_ref": "13:51",
+   "anchor_text": "二人對著眾人跺下腳上的塵土，就往以哥念去了。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E39",
+   "type": "event",
+   "title": "路司得醫好生來瘸腿的人",
+   "ref": "14:8-10",
+   "anchor_ref": "14:10",
+   "anchor_text": "就大聲說：「你起來，兩腳站直！」那人就跳起來，而且行走。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E40",
+   "type": "event",
+   "title": "路司得人要向使徒獻祭",
+   "ref": "14:11-18",
+   "anchor_ref": "14:12",
+   "anchor_text": "於是稱巴拿巴為宙斯，稱保羅為希耳米，因為他說話領首。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E41",
+   "type": "event",
+   "title": "保羅在路司得被石頭打",
+   "ref": "14:19-20",
+   "anchor_ref": "14:19",
+   "anchor_text": "但有些猶太人從安提阿和以哥念來，挑唆眾人，就用石頭打保羅，以為他是死了，便拖到城外。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E42",
+   "type": "event",
+   "title": "回到安提阿述說",
+   "ref": "14:26-28",
+   "anchor_ref": "14:27",
+   "anchor_text": "到了那裡，聚集了會眾，就述說神藉他們所行的一切事，並神怎樣為外邦人開了信道的門。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E43",
+   "type": "event",
+   "title": "有人主張受割禮才能得救",
+   "ref": "15:1-2",
+   "anchor_ref": "15:1",
+   "anchor_text": "有幾個人從猶太下來，教訓弟兄們說：「你們若不按摩西的規條受割禮，不能得救。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E44",
+   "type": "event",
+   "title": "耶路撒冷會議：彼得發言",
+   "ref": "15:7-11",
+   "anchor_ref": "15:11",
+   "anchor_text": "我們得救乃是因主耶穌的恩，和他們一樣，這是我們所信的。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E45",
+   "type": "event",
+   "title": "耶路撒冷會議：雅各的意見",
+   "ref": "15:13-21",
+   "anchor_ref": "15:20",
+   "anchor_text": "只要寫信，吩咐他們禁戒偶像的污穢和姦淫，並勒死的牲畜和血。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E46",
+   "type": "event",
+   "title": "保羅與巴拿巴分開",
+   "ref": "15:36-41",
+   "anchor_ref": "15:39",
+   "anchor_text": "於是二人起了爭論，甚至彼此分開。巴拿巴帶著馬可，坐船往塞浦路斯去；",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E47",
+   "type": "event",
+   "title": "馬其頓的異象",
+   "ref": "16:6-10",
+   "anchor_ref": "16:9",
+   "anchor_text": "在夜間有異象現與保羅。有一個馬其頓人站著求他說：「請你過到馬其頓來幫助我們。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E48",
+   "type": "event",
+   "title": "呂底亞信主",
+   "ref": "16:11-15",
+   "anchor_ref": "16:14",
+   "anchor_text": "有一個賣紫色布疋的婦人，名叫呂底亞，是推雅推喇城的人，素來敬拜神。她聽見了，主就開導她的心，叫她留心聽保羅所講的話。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E49",
+   "type": "event",
+   "title": "保羅西拉在監裡禱告唱詩",
+   "ref": "16:22-26",
+   "anchor_ref": "16:25",
+   "anchor_text": "約在半夜，保羅和西拉禱告，唱詩讚美神，眾囚犯也側耳而聽。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V05",
+   "type": "verse",
+   "title": "「當信主耶穌，你和你一家都必得救。」",
+   "ref": "16:31",
+   "anchor_ref": "16:31",
+   "anchor_text": "他們說：「當信主耶穌，你和你一家都必得救。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E50",
+   "type": "event",
+   "title": "耶孫家被闖",
+   "ref": "17:5-9",
+   "anchor_ref": "17:6",
+   "anchor_text": "找不著他們，就把耶孫和幾個弟兄拉到地方官那裡，喊叫說：「那攪亂天下的也到這裡來了，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E51",
+   "type": "event",
+   "title": "庇哩亞人考查聖經",
+   "ref": "17:10-12",
+   "anchor_ref": "17:11",
+   "anchor_text": "這地方的人賢於帖撒羅尼迦的人，甘心領受這道，天天考查聖經，要曉得這道是與不是。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E52",
+   "type": "event",
+   "title": "雅典的亞略・巴古",
+   "ref": "17:22-31",
+   "anchor_ref": "17:23",
+   "anchor_text": "我遊行的時候，觀看你們所敬拜的，遇見一座壇，上面寫著『未識之神』。你們所不認識而敬拜的，我現在告訴你們。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E53",
+   "type": "event",
+   "title": "保羅與亞居拉、百基拉同住做工",
+   "ref": "18:1-3",
+   "anchor_ref": "18:3",
+   "anchor_text": "他們本是製造帳棚為業。保羅因與他們同業，就和他們同住做工。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E54",
+   "type": "event",
+   "title": "哥林多的異象",
+   "ref": "18:9-11",
+   "anchor_ref": "18:9",
+   "anchor_text": "夜間，主在異象中對保羅說：「不要怕，只管講，不要閉口，",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E55",
+   "type": "event",
+   "title": "亞波羅出場",
+   "ref": "18:24-28",
+   "anchor_ref": "18:24",
+   "anchor_text": "有一個猶太人，名叫亞波羅，來到以弗所。他生在亞歷山大，是有學問（或譯：口才）的，最能講解聖經。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E56",
+   "type": "event",
+   "title": "以弗所的門徒受聖靈",
+   "ref": "19:1-7",
+   "anchor_ref": "19:2",
+   "anchor_text": "問他們說：「你們信的時候受了聖靈沒有？」他們回答說：「沒有，也未曾聽見有聖靈賜下來。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E57",
+   "type": "event",
+   "title": "焚燒邪術的書",
+   "ref": "19:18-20",
+   "anchor_ref": "19:19",
+   "anchor_text": "平素行邪術的，也有許多人把書拿來，堆積在眾人面前焚燒。他們算計書價，便知道共合五萬塊錢。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E58",
+   "type": "event",
+   "title": "銀匠底米丟引起擾亂",
+   "ref": "19:23-41",
+   "anchor_ref": "19:24",
+   "anchor_text": "有一個銀匠，名叫底米丟，是製造亞底米神銀龕的，他使這樣手藝人生意發達。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E59",
+   "type": "event",
+   "title": "猶推古從樓上掉下去",
+   "ref": "20:7-12",
+   "anchor_ref": "20:9",
+   "anchor_text": "有一個少年人，名叫猶推古，坐在窗臺上，困倦沉睡。保羅講了多時，少年人睡熟了，就從三層樓上掉下去；扶起他來，已經死了。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V06",
+   "type": "verse",
+   "title": "「施比受更為有福。」",
+   "ref": "20:35",
+   "anchor_ref": "20:35",
+   "anchor_text": "我凡事給你們作榜樣，叫你們知道應當這樣勞苦，扶助軟弱的人，又當記念主耶穌的話，說：『施比受更為有福。』」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E60",
+   "type": "event",
+   "title": "米利都告別以弗所長老",
+   "ref": "20:36-38",
+   "anchor_ref": "20:37",
+   "anchor_text": "眾人痛哭，抱著保羅的頸項，和他親嘴。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E61",
+   "type": "event",
+   "title": "亞迦布用腰帶預言",
+   "ref": "21:10-14",
+   "anchor_ref": "21:11",
+   "anchor_text": "到了我們這裡，就拿保羅的腰帶捆上自己的手腳，說：「聖靈說：猶太人在耶路撒冷，要如此捆綁這腰帶的主人，把他交在外邦人手裡。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E62",
+   "type": "event",
+   "title": "保羅不聽勸阻",
+   "ref": "21:13",
+   "anchor_ref": "21:13",
+   "anchor_text": "保羅說：「你們為甚麼這樣痛哭，使我心碎呢？我為主耶穌的名，不但被人捆綁，就是死在耶路撒冷也是願意的。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E63",
+   "type": "event",
+   "title": "保羅在殿裡被拿",
+   "ref": "21:27-30",
+   "anchor_ref": "21:30",
+   "anchor_text": "合城都震動，百姓一齊跑來，拿住保羅，拉他出殿，殿門立刻都關了。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E64",
+   "type": "event",
+   "title": "眾人聽保羅分訴後喧嚷",
+   "ref": "22:22-23",
+   "anchor_ref": "22:22",
+   "anchor_text": "眾人聽他說到這句話，就高聲說：「這樣的人，從世上除掉他吧！他是不當活著的。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E65",
+   "type": "event",
+   "title": "保羅是生來的羅馬人",
+   "ref": "22:25-29",
+   "anchor_ref": "22:28",
+   "anchor_text": "千夫長說：「我用許多銀子才入了羅馬的民籍。」保羅說：「我生來就是。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E66",
+   "type": "event",
+   "title": "保羅在公會前",
+   "ref": "23:1-5",
+   "anchor_ref": "23:3",
+   "anchor_text": "保羅對他說：「你這粉飾的牆，神要打你！你坐堂為的是按律法審問我，你竟違背律法，吩咐人打我嗎？」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E67",
+   "type": "event",
+   "title": "夜間主的鼓勵（耶路撒冷）",
+   "ref": "23:11",
+   "anchor_ref": "23:11",
+   "anchor_text": "當夜，主站在保羅旁邊，說：「放心吧！你怎樣在耶路撒冷為我作見證，也必怎樣在羅馬為我作見證。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E68",
+   "type": "event",
+   "title": "保羅的外甥報告埋伏",
+   "ref": "23:12-22",
+   "anchor_ref": "23:16",
+   "anchor_text": "保羅的外甥聽見他們設下埋伏，就來到營樓裡告訴保羅。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E69",
+   "type": "event",
+   "title": "保羅向腓力斯講道",
+   "ref": "24:24-26",
+   "anchor_ref": "24:25",
+   "anchor_text": "保羅講論公義、節制，和將來的審判。腓力斯甚覺恐懼，說：「你暫且去吧，等我得便再叫你來。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E70",
+   "type": "event",
+   "title": "腓力斯卸任",
+   "ref": "24:27",
+   "anchor_ref": "24:27",
+   "anchor_text": "過了兩年，波求•非斯都接了腓力斯的任；腓力斯要討猶太人的喜歡，就留保羅在監裡。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E71",
+   "type": "event",
+   "title": "保羅上告於凱撒",
+   "ref": "25:6-12",
+   "anchor_ref": "25:11",
+   "anchor_text": "我若行了不義的事，犯了甚麼該死的罪，就是死，我也不辭。他們所告我的事若都不實，就沒有人可以把我交給他們。我要上告於凱撒。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E72",
+   "type": "event",
+   "title": "亞基帕王聽審",
+   "ref": "25:23-27",
+   "anchor_ref": "25:23",
+   "anchor_text": "第二天，亞基帕和百妮基大張威勢而來，同著眾千夫長和城裡的尊貴人進了公廳。非斯都吩咐一聲，就有人將保羅帶進來。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "V07",
+   "type": "verse",
+   "title": "「要叫他們的眼睛得開，從黑暗中歸向光明，從撒但權下歸向神」",
+   "ref": "26:18",
+   "anchor_ref": "26:18",
+   "anchor_text": "我差你到他們那裡去，要叫他們的眼睛得開，從黑暗中歸向光明，從撒但權下歸向神；又因信我，得蒙赦罪，和一切成聖的人同得基業。』」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E73",
+   "type": "event",
+   "title": "保羅分訴被打斷",
+   "ref": "26:24-25",
+   "anchor_ref": "26:24",
+   "anchor_text": "保羅這樣分訴，非斯都大聲說：「保羅，你癲狂了吧。你的學問太大，反叫你癲狂了！」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E74",
+   "type": "event",
+   "title": "保羅對亞基帕的回答",
+   "ref": "26:28-29",
+   "anchor_ref": "26:29",
+   "anchor_text": "保羅說：「無論是少勸是多勸，我向神所求的，不但你一個人，就是今天一切聽我的，都要像我一樣，只是不要像我有這些鎖鍊。」",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E75",
+   "type": "event",
+   "title": "遇上狂風",
+   "ref": "27:13-20",
+   "anchor_ref": "27:14",
+   "anchor_text": "不多幾時，狂風從島上撲下來；那風名叫「友拉革羅」。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E76",
+   "type": "event",
+   "title": "天使向保羅保證",
+   "ref": "27:21-26",
+   "anchor_ref": "27:24",
+   "anchor_text": "『保羅，不要害怕，你必定站在凱撒面前，並且與你同船的人，神都賜給你了。』",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E77",
+   "type": "event",
+   "title": "船上的人數",
+   "ref": "27:33-38",
+   "anchor_ref": "27:37",
+   "anchor_text": "我們在船上的共有二百七十六個人。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E78",
+   "type": "event",
+   "title": "船擱淺",
+   "ref": "27:39-44",
+   "anchor_ref": "27:41",
+   "anchor_text": "但遇著兩水夾流的地方，就把船擱了淺；船頭膠住不動，船尾被浪的猛力衝壞。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E79",
+   "type": "event",
+   "title": "毒蛇咬住保羅的手",
+   "ref": "28:1-6",
+   "anchor_ref": "28:3",
+   "anchor_text": "那時，保羅拾起一捆柴，放在火上，有一條毒蛇，因為熱了出來，咬住他的手。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E80",
+   "type": "event",
+   "title": "來到羅馬",
+   "ref": "28:11-16",
+   "anchor_ref": "28:14",
+   "anchor_text": "在那裡遇見弟兄們，請我們與他們同住了七天。這樣，我們來到羅馬。",
+   "passed": true,
+   "issues": []
+  },
+  {
+   "id": "E81",
+   "type": "event",
+   "title": "保羅在羅馬租房住了兩年",
+   "ref": "28:30-31",
+   "anchor_ref": "28:30",
+   "anchor_text": "保羅在自己所租的房子裡住了足足兩年。凡來見他的人，他全都接待，",
+   "passed": true,
+   "issues": []
+  }
+ ]
+}

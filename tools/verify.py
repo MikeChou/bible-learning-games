@@ -23,6 +23,7 @@ from books import get_book  # noqa: E402
 EDITOR_FIELDS = ("title", "note", "note_ext", "prompt")
 PUNCT = re.compile(r"[\s，。、；：？！「」『』（）─－•．,.;:?!()]")
 FUZZY_MIN, FUZZY_RATIO = 6, 0.75
+PLACEHOLDER = re.compile(r"[A-Za-z]{1,2}")   # 來源檔中只有一兩個英文字母的節＝佔位，不是經文
 
 
 def normalized_hits(segment_text, chapters_text):
@@ -108,7 +109,7 @@ def check_fragments(r, text):
             frag, iss = check_one_fragment(r["fragment"], text, "題目片段", r["ref"])
             issues += iss
             if frag and RULES["locate_fragment_must_be_unique_in_book"] and book.count(frag) > 1:
-                issues.append(f"題目片段在馬太福音出現 {book.count(frag)} 次，經文定位答案會有爭議")
+                issues.append(f"題目片段在本卷出現 {book.count(frag)} 次，經文定位答案會有爭議")
     if r["type"] == "person" and not r.get("pending"):
         clues = r.get("clue_fragments", [])
         if not clues:
@@ -148,6 +149,10 @@ def main(book):
         if ach != ch or not (vs <= (av or 0) <= ve):
             issues.append("anchor_ref 不在所標範圍內")
         anchor_text = text.get(str(ach), {}).get(str(av), "")
+        # 來源檔的佔位節（例：使徒行傳 1:25、4:30 原檔只有「a」）：遊戲會顯示前後文，錨點不得緊鄰或就是佔位節
+        for dv in (-1, 0, 1):
+            if PLACEHOLDER.fullmatch(text.get(str(ach), {}).get(str((av or 0) + dv), "-")):
+                issues.append(f"錨點 {ach}:{av} 緊鄰來源檔佔位節 {ach}:{(av or 0) + dv}（前後文會顯示錯誤）")
 
         fields = [(f, r.get(f)) for f in EDITOR_FIELDS]
         fields += [(f"clue{k + 1}", c) for k, c in enumerate(r.get("clues", []))]

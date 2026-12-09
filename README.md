@@ -6,7 +6,7 @@
 - 使徒行傳：製作中（將放在 /acts/）
 
 ## 目錄
-- `books/<key>/`：每卷一個資料夾（目前 `matthew`、`acts`；使徒行傳目前只有 book.json 與 cuv.json）
+- `books/<key>/`：每卷一個資料夾（目前 `matthew`、`acts`；使徒行傳題庫 v0.1 草稿，待審核）
   - `book.json`：書名、章數、來源書名（source_book）、分段、存檔前綴（prefix）、輸出位置（out_dir）、事件排序參數
   - `cuv.json`：和合本繁體原文（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白），由 `tools/extract_book.py` 產生
   - `knowledge.json`：知識資料庫（事件、人物、金句、地點；每筆附章節與錨點）
@@ -27,6 +27,8 @@
   python3 tools/extract_book.py --book matthew --check     # 重取並與現有 cuv.json 逐位元組比對
   ```
 - 錨點只存章節（anchor_ref），文字由程式取出。
+- 選片段時不手打經文：`python3 tools/clauses.py --book acts 13` 印出每節的編號子句，片段選擇寫成 `[章, 節, 起句, 迄句]`（books/<key>/fragment_selection.json），由 `tools/apply_fragments.py` 轉成模板（使徒行傳起使用；馬太福音沿用舊的字串格式）。
+- 來源檔的佔位節（使徒行傳 1:25、4:30 原檔只有「a」）不改動；verify 會擋下緊鄰佔位節的錨點，因為遊戲會顯示前後文。
 - 編者文字（標題、線索、解說）中的引文一律寫成模板 `{{q:章:節:起:迄}}`，顯示時由 `tools/scripture.py` 從原文取出。
 - `tools/verify.py` 會擋下手打的「」與任何未經模板、與經文逐字相同 6 字以上的片段；`tools/audit_scripture.py` 再稽核玩家會看到的所有經文片段；`tools/build_web.py` 打包時再逐筆核對。
 

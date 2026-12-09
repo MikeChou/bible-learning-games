@@ -1,0 +1,2097 @@
+{
+ "book": "使徒行傳",
+ "kb_version": "0.1",
+ "locate_scoring": {
+  "0": 100,
+  "else": 0
+ },
+ "sections": [
+  [
+   1,
+   7,
+   "教會誕生"
+  ],
+  [
+   8,
+   12,
+   "福音擴展"
+  ],
+  [
+   13,
+   15,
+   "宣教啟程"
+  ],
+  [
+   16,
+   21,
+   "福音入歐"
+  ],
+  [
+   22,
+   28,
+   "羅馬見證"
+  ]
+ ],
+ "locate": [
+  {
+   "qid": "LOC-E01",
+   "game": "locate",
+   "source": "E01",
+   "prompt": "他就被取上升，有一朵雲彩把他接去，便看不見他了。",
+   "internal_title": "耶穌升天",
+   "answer_chapter": 1,
+   "ref": "1:9",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V01",
+   "game": "locate",
+   "source": "V01",
+   "prompt": "並要在耶路撒冷、猶太全地，和撒馬利亞，直到地極，作我的見證。",
+   "internal_title": "「並要在耶路撒冷、猶太全地，和撒馬利亞，直到地極，作我的見證。」",
+   "answer_chapter": 1,
+   "ref": "1:8",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E02",
+   "game": "locate",
+   "source": "E02",
+   "prompt": "就是那叫做巴撒巴，又稱呼猶士都的約瑟，和馬提亞。",
+   "internal_title": "選舉兩人補猶大的位分",
+   "answer_chapter": 1,
+   "ref": "1:23",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E03",
+   "game": "locate",
+   "source": "E03",
+   "prompt": "又有舌頭如火焰顯現出來，分開落在他們各人頭上。",
+   "internal_title": "五旬節聖靈降臨",
+   "answer_chapter": 2,
+   "ref": "2:3",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V02",
+   "game": "locate",
+   "source": "V02",
+   "prompt": "你們各人要悔改，奉耶穌基督的名受洗，叫你們的罪得赦",
+   "internal_title": "「你們各人要悔改，奉耶穌基督的名受洗，叫你們的罪得赦」",
+   "answer_chapter": 2,
+   "ref": "2:38",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E04",
+   "game": "locate",
+   "source": "E04",
+   "prompt": "那一天，門徒約添了三千人",
+   "internal_title": "五旬節後的受洗人數",
+   "answer_chapter": 2,
+   "ref": "2:41",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E05",
+   "game": "locate",
+   "source": "E05",
+   "prompt": "信的人都在一處，凡物公用",
+   "internal_title": "信的人凡物公用",
+   "answer_chapter": 2,
+   "ref": "2:44",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E06",
+   "game": "locate",
+   "source": "E06",
+   "prompt": "金銀我都沒有，只把我所有的給你",
+   "internal_title": "美門口醫好瘸腿的人",
+   "answer_chapter": 3,
+   "ref": "3:6",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E07",
+   "game": "locate",
+   "source": "E07",
+   "prompt": "你們當悔改歸正，使你們的罪得以塗抹",
+   "internal_title": "彼得在所羅門廊下勸人悔改",
+   "answer_chapter": 3,
+   "ref": "3:19",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V03",
+   "game": "locate",
+   "source": "V03",
+   "prompt": "因為在天下人間，沒有賜下別的名，我們可以靠著得救。",
+   "internal_title": "「因為在天下人間，沒有賜下別的名，我們可以靠著得救。」",
+   "answer_chapter": 4,
+   "ref": "4:12",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E08",
+   "game": "locate",
+   "source": "E08",
+   "prompt": "我們所看見所聽見的，不能不說。",
+   "internal_title": "彼得約翰在公會前回答",
+   "answer_chapter": 4,
+   "ref": "4:20",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E09",
+   "game": "locate",
+   "source": "E09",
+   "prompt": "有一個利未人，生在塞浦路斯，名叫約瑟",
+   "internal_title": "巴拿巴賣田",
+   "answer_chapter": 4,
+   "ref": "4:36",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E10",
+   "game": "locate",
+   "source": "E10",
+   "prompt": "為甚麼撒但充滿了你的心，叫你欺哄聖靈",
+   "internal_title": "亞拿尼亞與撒非喇",
+   "answer_chapter": 5,
+   "ref": "5:3",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E11",
+   "game": "locate",
+   "source": "E11",
+   "prompt": "但主的使者夜間開了監門，領他們出來",
+   "internal_title": "使徒再次被捕後出監",
+   "answer_chapter": 5,
+   "ref": "5:19",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V04",
+   "game": "locate",
+   "source": "V04",
+   "prompt": "順從神，不順從人，是應當的。",
+   "internal_title": "「順從神，不順從人，是應當的。」",
+   "answer_chapter": 5,
+   "ref": "5:29",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E12",
+   "game": "locate",
+   "source": "E12",
+   "prompt": "若是出於神，你們就不能敗壞他們，恐怕你們倒是攻擊神了。",
+   "internal_title": "迦瑪列勸公會",
+   "answer_chapter": 5,
+   "ref": "5:39",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E13",
+   "game": "locate",
+   "source": "E13",
+   "prompt": "當從你們中間選出七個有好名聲、被聖靈充滿、智慧充足的人",
+   "internal_title": "選立七人管理飯食",
+   "answer_chapter": 6,
+   "ref": "6:3",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E14",
+   "game": "locate",
+   "source": "E14",
+   "prompt": "見他的面貌，好像天使的面貌。",
+   "internal_title": "司提反在公會受審",
+   "answer_chapter": 6,
+   "ref": "6:15",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E15",
+   "game": "locate",
+   "source": "E15",
+   "prompt": "求主耶穌接收我的靈魂！",
+   "internal_title": "司提反被石頭打死",
+   "answer_chapter": 7,
+   "ref": "7:59",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E16",
+   "game": "locate",
+   "source": "E16",
+   "prompt": "作見證的人把衣裳放在一個少年人名叫掃羅的腳前。",
+   "internal_title": "掃羅首次出現",
+   "answer_chapter": 7,
+   "ref": "7:58",
+   "section": 1,
+   "section_name": "教會誕生",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E17",
+   "game": "locate",
+   "source": "E17",
+   "prompt": "掃羅卻殘害教會，進各人的家，拉著男女下在監裡。",
+   "internal_title": "掃羅迫害信徒",
+   "answer_chapter": 8,
+   "ref": "8:3",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E18",
+   "game": "locate",
+   "source": "E18",
+   "prompt": "你的銀子和你一同滅亡吧！因你想神的恩賜是可以用錢買的。",
+   "internal_title": "彼得斥責行邪術的西門",
+   "answer_chapter": 8,
+   "ref": "8:20",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E19",
+   "game": "locate",
+   "source": "E19",
+   "prompt": "腓利和太監二人同下水裡去，腓利就給他施洗。",
+   "internal_title": "腓利給太監施洗",
+   "answer_chapter": 8,
+   "ref": "8:38",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E20",
+   "game": "locate",
+   "source": "E20",
+   "prompt": "將到大馬士革，忽然從天上發光，四面照著他",
+   "internal_title": "掃羅在往大馬士革的路上",
+   "answer_chapter": 9,
+   "ref": "9:3",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E21",
+   "game": "locate",
+   "source": "E21",
+   "prompt": "掃羅的眼睛上，好像有鱗立刻掉下來，他就能看見。",
+   "internal_title": "掃羅眼睛復明",
+   "answer_chapter": 9,
+   "ref": "9:18",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E22",
+   "game": "locate",
+   "source": "E22",
+   "prompt": "他的門徒就在夜間用筐子把他從城牆上縋下去。",
+   "internal_title": "門徒用筐子把掃羅縋下城牆",
+   "answer_chapter": 9,
+   "ref": "9:25",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E23",
+   "game": "locate",
+   "source": "E23",
+   "prompt": "她就睜開眼睛，見了彼得，便坐起來。",
+   "internal_title": "大比大（多加）復活",
+   "answer_chapter": 9,
+   "ref": "9:40",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E24",
+   "game": "locate",
+   "source": "E24",
+   "prompt": "他是個虔誠人，他和全家都敬畏神，多多賙濟百姓，常常禱告神。",
+   "internal_title": "哥尼流的為人",
+   "answer_chapter": 10,
+   "ref": "10:2",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E25",
+   "game": "locate",
+   "source": "E25",
+   "prompt": "我真看出神是不偏待人。",
+   "internal_title": "彼得在哥尼流家講道",
+   "answer_chapter": 10,
+   "ref": "10:34",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E26",
+   "game": "locate",
+   "source": "E26",
+   "prompt": "彼得還說這話的時候，聖靈降在一切聽道的人身上。",
+   "internal_title": "外邦人領受聖靈",
+   "answer_chapter": 10,
+   "ref": "10:44",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E27",
+   "game": "locate",
+   "source": "E27",
+   "prompt": "神也賜恩給外邦人，叫他們悔改得生命了。",
+   "internal_title": "耶路撒冷信徒接受外邦人得救",
+   "answer_chapter": 11,
+   "ref": "11:18",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E28",
+   "game": "locate",
+   "source": "E28",
+   "prompt": "門徒稱為「基督徒」是從安提阿起首。",
+   "internal_title": "安提阿教會與新稱呼",
+   "answer_chapter": 11,
+   "ref": "11:26",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E29",
+   "game": "locate",
+   "source": "E29",
+   "prompt": "名叫亞迦布，站起來，藉著聖靈指明天下將有大饑荒。",
+   "internal_title": "亞迦布預言大饑荒",
+   "answer_chapter": 11,
+   "ref": "11:28",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E30",
+   "game": "locate",
+   "source": "E30",
+   "prompt": "用刀殺了約翰的哥哥雅各。",
+   "internal_title": "希律殺雅各",
+   "answer_chapter": 12,
+   "ref": "12:2",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E31",
+   "game": "locate",
+   "source": "E31",
+   "prompt": "天使拍彼得的肋旁，拍醒了他",
+   "internal_title": "天使救彼得出監",
+   "answer_chapter": 12,
+   "ref": "12:7",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E32",
+   "game": "locate",
+   "source": "E32",
+   "prompt": "聽得是彼得的聲音，就歡喜的顧不得開門",
+   "internal_title": "使女羅大聽見彼得的聲音",
+   "answer_chapter": 12,
+   "ref": "12:14",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E33",
+   "game": "locate",
+   "source": "E33",
+   "prompt": "他被蟲所咬，氣就絕了。",
+   "internal_title": "希律被蟲所咬而死",
+   "answer_chapter": 12,
+   "ref": "12:23",
+   "section": 2,
+   "section_name": "福音擴展",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E34",
+   "game": "locate",
+   "source": "E34",
+   "prompt": "要為我分派巴拿巴和掃羅，去做我召他們所做的工。",
+   "internal_title": "安提阿差派宣教",
+   "answer_chapter": 13,
+   "ref": "13:2",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E35",
+   "game": "locate",
+   "source": "E35",
+   "prompt": "掃羅又名保羅，被聖靈充滿，定睛看他",
+   "internal_title": "帕弗的術士",
+   "answer_chapter": 13,
+   "ref": "13:9",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E36",
+   "game": "locate",
+   "source": "E36",
+   "prompt": "約翰就離開他們，回耶路撒冷去。",
+   "internal_title": "約翰（馬可）離開",
+   "answer_chapter": 13,
+   "ref": "13:13",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E37",
+   "game": "locate",
+   "source": "E37",
+   "prompt": "我們就轉向外邦人去。",
+   "internal_title": "保羅巴拿巴轉向外邦人",
+   "answer_chapter": 13,
+   "ref": "13:46",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E38",
+   "game": "locate",
+   "source": "E38",
+   "prompt": "二人對著眾人跺下腳上的塵土，就往以哥念去了。",
+   "internal_title": "被趕出境後前往下一城",
+   "answer_chapter": 13,
+   "ref": "13:51",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E39",
+   "game": "locate",
+   "source": "E39",
+   "prompt": "那人就跳起來，而且行走。",
+   "internal_title": "路司得醫好生來瘸腿的人",
+   "answer_chapter": 14,
+   "ref": "14:10",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E40",
+   "game": "locate",
+   "source": "E40",
+   "prompt": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
+   "internal_title": "路司得人要向使徒獻祭",
+   "answer_chapter": 14,
+   "ref": "14:12",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E41",
+   "game": "locate",
+   "source": "E41",
+   "prompt": "就用石頭打保羅，以為他是死了，便拖到城外。",
+   "internal_title": "保羅在路司得被石頭打",
+   "answer_chapter": 14,
+   "ref": "14:19",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E42",
+   "game": "locate",
+   "source": "E42",
+   "prompt": "並神怎樣為外邦人開了信道的門。",
+   "internal_title": "回到安提阿述說",
+   "answer_chapter": 14,
+   "ref": "14:27",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E43",
+   "game": "locate",
+   "source": "E43",
+   "prompt": "你們若不按摩西的規條受割禮，不能得救。",
+   "internal_title": "有人主張受割禮才能得救",
+   "answer_chapter": 15,
+   "ref": "15:1",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E44",
+   "game": "locate",
+   "source": "E44",
+   "prompt": "我們得救乃是因主耶穌的恩",
+   "internal_title": "耶路撒冷會議：彼得發言",
+   "answer_chapter": 15,
+   "ref": "15:11",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E45",
+   "game": "locate",
+   "source": "E45",
+   "prompt": "吩咐他們禁戒偶像的污穢和姦淫，並勒死的牲畜和血。",
+   "internal_title": "耶路撒冷會議：雅各的意見",
+   "answer_chapter": 15,
+   "ref": "15:20",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E46",
+   "game": "locate",
+   "source": "E46",
+   "prompt": "於是二人起了爭論，甚至彼此分開。",
+   "internal_title": "保羅與巴拿巴分開",
+   "answer_chapter": 15,
+   "ref": "15:39",
+   "section": 3,
+   "section_name": "宣教啟程",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E47",
+   "game": "locate",
+   "source": "E47",
+   "prompt": "請你過到馬其頓來幫助我們。",
+   "internal_title": "馬其頓的異象",
+   "answer_chapter": 16,
+   "ref": "16:9",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E48",
+   "game": "locate",
+   "source": "E48",
+   "prompt": "有一個賣紫色布疋的婦人，名叫呂底亞",
+   "internal_title": "呂底亞信主",
+   "answer_chapter": 16,
+   "ref": "16:14",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E49",
+   "game": "locate",
+   "source": "E49",
+   "prompt": "保羅和西拉禱告，唱詩讚美神",
+   "internal_title": "保羅西拉在監裡禱告唱詩",
+   "answer_chapter": 16,
+   "ref": "16:25",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V05",
+   "game": "locate",
+   "source": "V05",
+   "prompt": "當信主耶穌，你和你一家都必得救。",
+   "internal_title": "「當信主耶穌，你和你一家都必得救。」",
+   "answer_chapter": 16,
+   "ref": "16:31",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E50",
+   "game": "locate",
+   "source": "E50",
+   "prompt": "那攪亂天下的也到這裡來了",
+   "internal_title": "耶孫家被闖",
+   "answer_chapter": 17,
+   "ref": "17:6",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E51",
+   "game": "locate",
+   "source": "E51",
+   "prompt": "甘心領受這道，天天考查聖經，要曉得這道是與不是。",
+   "internal_title": "庇哩亞人考查聖經",
+   "answer_chapter": 17,
+   "ref": "17:11",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E52",
+   "game": "locate",
+   "source": "E52",
+   "prompt": "遇見一座壇，上面寫著『未識之神』。",
+   "internal_title": "雅典的亞略・巴古",
+   "answer_chapter": 17,
+   "ref": "17:23",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E53",
+   "game": "locate",
+   "source": "E53",
+   "prompt": "他們本是製造帳棚為業。",
+   "internal_title": "保羅與亞居拉、百基拉同住做工",
+   "answer_chapter": 18,
+   "ref": "18:3",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E54",
+   "game": "locate",
+   "source": "E54",
+   "prompt": "不要怕，只管講，不要閉口",
+   "internal_title": "哥林多的異象",
+   "answer_chapter": 18,
+   "ref": "18:9",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E55",
+   "game": "locate",
+   "source": "E55",
+   "prompt": "有一個猶太人，名叫亞波羅，來到以弗所。",
+   "internal_title": "亞波羅出場",
+   "answer_chapter": 18,
+   "ref": "18:24",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E56",
+   "game": "locate",
+   "source": "E56",
+   "prompt": "沒有，也未曾聽見有聖靈賜下來。",
+   "internal_title": "以弗所的門徒受聖靈",
+   "answer_chapter": 19,
+   "ref": "19:2",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E57",
+   "game": "locate",
+   "source": "E57",
+   "prompt": "也有許多人把書拿來，堆積在眾人面前焚燒。",
+   "internal_title": "焚燒邪術的書",
+   "answer_chapter": 19,
+   "ref": "19:19",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E58",
+   "game": "locate",
+   "source": "E58",
+   "prompt": "有一個銀匠，名叫底米丟，是製造亞底米神銀龕的",
+   "internal_title": "銀匠底米丟引起擾亂",
+   "answer_chapter": 19,
+   "ref": "19:24",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E59",
+   "game": "locate",
+   "source": "E59",
+   "prompt": "少年人睡熟了，就從三層樓上掉下去",
+   "internal_title": "猶推古從樓上掉下去",
+   "answer_chapter": 20,
+   "ref": "20:9",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V06",
+   "game": "locate",
+   "source": "V06",
+   "prompt": "施比受更為有福。",
+   "internal_title": "「施比受更為有福。」",
+   "answer_chapter": 20,
+   "ref": "20:35",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E60",
+   "game": "locate",
+   "source": "E60",
+   "prompt": "眾人痛哭，抱著保羅的頸項，和他親嘴。",
+   "internal_title": "米利都告別以弗所長老",
+   "answer_chapter": 20,
+   "ref": "20:37",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E61",
+   "game": "locate",
+   "source": "E61",
+   "prompt": "就拿保羅的腰帶捆上自己的手腳",
+   "internal_title": "亞迦布用腰帶預言",
+   "answer_chapter": 21,
+   "ref": "21:11",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E62",
+   "game": "locate",
+   "source": "E62",
+   "prompt": "不但被人捆綁，就是死在耶路撒冷也是願意的。",
+   "internal_title": "保羅不聽勸阻",
+   "answer_chapter": 21,
+   "ref": "21:13",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E63",
+   "game": "locate",
+   "source": "E63",
+   "prompt": "百姓一齊跑來，拿住保羅，拉他出殿，殿門立刻都關了。",
+   "internal_title": "保羅在殿裡被拿",
+   "answer_chapter": 21,
+   "ref": "21:30",
+   "section": 4,
+   "section_name": "福音入歐",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E64",
+   "game": "locate",
+   "source": "E64",
+   "prompt": "這樣的人，從世上除掉他吧！他是不當活著的。",
+   "internal_title": "眾人聽保羅分訴後喧嚷",
+   "answer_chapter": 22,
+   "ref": "22:22",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E65",
+   "game": "locate",
+   "source": "E65",
+   "prompt": "我用許多銀子才入了羅馬的民籍。",
+   "internal_title": "保羅是生來的羅馬人",
+   "answer_chapter": 22,
+   "ref": "22:28",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E66",
+   "game": "locate",
+   "source": "E66",
+   "prompt": "你這粉飾的牆，神要打你！",
+   "internal_title": "保羅在公會前",
+   "answer_chapter": 23,
+   "ref": "23:3",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E67",
+   "game": "locate",
+   "source": "E67",
+   "prompt": "你怎樣在耶路撒冷為我作見證，也必怎樣在羅馬為我作見證。",
+   "internal_title": "夜間主的鼓勵（耶路撒冷）",
+   "answer_chapter": 23,
+   "ref": "23:11",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E68",
+   "game": "locate",
+   "source": "E68",
+   "prompt": "保羅的外甥聽見他們設下埋伏，就來到營樓裡告訴保羅。",
+   "internal_title": "保羅的外甥報告埋伏",
+   "answer_chapter": 23,
+   "ref": "23:16",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E69",
+   "game": "locate",
+   "source": "E69",
+   "prompt": "保羅講論公義、節制，和將來的審判。",
+   "internal_title": "保羅向腓力斯講道",
+   "answer_chapter": 24,
+   "ref": "24:25",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E70",
+   "game": "locate",
+   "source": "E70",
+   "prompt": "過了兩年，波求•非斯都接了腓力斯的任",
+   "internal_title": "腓力斯卸任",
+   "answer_chapter": 24,
+   "ref": "24:27",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E71",
+   "game": "locate",
+   "source": "E71",
+   "prompt": "就沒有人可以把我交給他們。我要上告於凱撒。",
+   "internal_title": "保羅上告於凱撒",
+   "answer_chapter": 25,
+   "ref": "25:11",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E72",
+   "game": "locate",
+   "source": "E72",
+   "prompt": "亞基帕和百妮基大張威勢而來",
+   "internal_title": "亞基帕王聽審",
+   "answer_chapter": 25,
+   "ref": "25:23",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-V07",
+   "game": "locate",
+   "source": "V07",
+   "prompt": "要叫他們的眼睛得開，從黑暗中歸向光明，從撒但權下歸向神",
+   "internal_title": "「要叫他們的眼睛得開，從黑暗中歸向光明，從撒但權下歸向神」",
+   "answer_chapter": 26,
+   "ref": "26:18",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E73",
+   "game": "locate",
+   "source": "E73",
+   "prompt": "你癲狂了吧。你的學問太大，反叫你癲狂了！",
+   "internal_title": "保羅分訴被打斷",
+   "answer_chapter": 26,
+   "ref": "26:24",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E74",
+   "game": "locate",
+   "source": "E74",
+   "prompt": "只是不要像我有這些鎖鍊。",
+   "internal_title": "保羅對亞基帕的回答",
+   "answer_chapter": 26,
+   "ref": "26:29",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E75",
+   "game": "locate",
+   "source": "E75",
+   "prompt": "狂風從島上撲下來；那風名叫「友拉革羅」。",
+   "internal_title": "遇上狂風",
+   "answer_chapter": 27,
+   "ref": "27:14",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E76",
+   "game": "locate",
+   "source": "E76",
+   "prompt": "你必定站在凱撒面前",
+   "internal_title": "天使向保羅保證",
+   "answer_chapter": 27,
+   "ref": "27:24",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E77",
+   "game": "locate",
+   "source": "E77",
+   "prompt": "我們在船上的共有二百七十六個人。",
+   "internal_title": "船上的人數",
+   "answer_chapter": 27,
+   "ref": "27:37",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 3,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E78",
+   "game": "locate",
+   "source": "E78",
+   "prompt": "船頭膠住不動，船尾被浪的猛力衝壞。",
+   "internal_title": "船擱淺",
+   "answer_chapter": 27,
+   "ref": "27:41",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E79",
+   "game": "locate",
+   "source": "E79",
+   "prompt": "有一條毒蛇，因為熱了出來，咬住他的手。",
+   "internal_title": "毒蛇咬住保羅的手",
+   "answer_chapter": 28,
+   "ref": "28:3",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E80",
+   "game": "locate",
+   "source": "E80",
+   "prompt": "我們來到羅馬。",
+   "internal_title": "來到羅馬",
+   "answer_chapter": 28,
+   "ref": "28:14",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  },
+  {
+   "qid": "LOC-E81",
+   "game": "locate",
+   "source": "E81",
+   "prompt": "保羅在自己所租的房子裡住了足足兩年。",
+   "internal_title": "保羅在羅馬租房住了兩年",
+   "answer_chapter": 28,
+   "ref": "28:30",
+   "section": 5,
+   "section_name": "羅馬見證",
+   "difficulty": 1,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": []
+  }
+ ],
+ "order": [
+  {
+   "qid": "ORD-01",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E04",
+     "card": "那一天，門徒約添了三千人",
+     "internal_title": "五旬節後的受洗人數",
+     "ref": "2:41"
+    },
+    {
+     "source": "E25",
+     "card": "我真看出神是不偏待人。",
+     "internal_title": "彼得在哥尼流家講道",
+     "ref": "10:34"
+    },
+    {
+     "source": "E40",
+     "card": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
+     "internal_title": "路司得人要向使徒獻祭",
+     "ref": "14:12"
+    },
+    {
+     "source": "E48",
+     "card": "有一個賣紫色布疋的婦人，名叫呂底亞",
+     "internal_title": "呂底亞信主",
+     "ref": "16:14"
+    },
+    {
+     "source": "E80",
+     "card": "我們來到羅馬。",
+     "internal_title": "來到羅馬",
+     "ref": "28:14"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-02",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E11",
+     "card": "但主的使者夜間開了監門，領他們出來",
+     "internal_title": "使徒再次被捕後出監",
+     "ref": "5:19"
+    },
+    {
+     "source": "E18",
+     "card": "你的銀子和你一同滅亡吧！因你想神的恩賜是可以用錢買的。",
+     "internal_title": "彼得斥責行邪術的西門",
+     "ref": "8:20"
+    },
+    {
+     "source": "E38",
+     "card": "二人對著眾人跺下腳上的塵土，就往以哥念去了。",
+     "internal_title": "被趕出境後前往下一城",
+     "ref": "13:51"
+    },
+    {
+     "source": "E54",
+     "card": "不要怕，只管講，不要閉口",
+     "internal_title": "哥林多的異象",
+     "ref": "18:9"
+    },
+    {
+     "source": "E66",
+     "card": "你這粉飾的牆，神要打你！",
+     "internal_title": "保羅在公會前",
+     "ref": "23:3"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-03",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E03",
+     "card": "又有舌頭如火焰顯現出來，分開落在他們各人頭上。",
+     "internal_title": "五旬節聖靈降臨",
+     "ref": "2:3"
+    },
+    {
+     "source": "E26",
+     "card": "彼得還說這話的時候，聖靈降在一切聽道的人身上。",
+     "internal_title": "外邦人領受聖靈",
+     "ref": "10:44"
+    },
+    {
+     "source": "E39",
+     "card": "那人就跳起來，而且行走。",
+     "internal_title": "路司得醫好生來瘸腿的人",
+     "ref": "14:10"
+    },
+    {
+     "source": "E53",
+     "card": "他們本是製造帳棚為業。",
+     "internal_title": "保羅與亞居拉、百基拉同住做工",
+     "ref": "18:3"
+    },
+    {
+     "source": "E73",
+     "card": "你癲狂了吧。你的學問太大，反叫你癲狂了！",
+     "internal_title": "保羅分訴被打斷",
+     "ref": "26:24"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-04",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E16",
+     "card": "作見證的人把衣裳放在一個少年人名叫掃羅的腳前。",
+     "internal_title": "掃羅首次出現",
+     "ref": "7:58"
+    },
+    {
+     "source": "E22",
+     "card": "他的門徒就在夜間用筐子把他從城牆上縋下去。",
+     "internal_title": "門徒用筐子把掃羅縋下城牆",
+     "ref": "9:25"
+    },
+    {
+     "source": "E34",
+     "card": "要為我分派巴拿巴和掃羅，去做我召他們所做的工。",
+     "internal_title": "安提阿差派宣教",
+     "ref": "13:2"
+    },
+    {
+     "source": "E61",
+     "card": "就拿保羅的腰帶捆上自己的手腳",
+     "internal_title": "亞迦布用腰帶預言",
+     "ref": "21:11"
+    },
+    {
+     "source": "E71",
+     "card": "就沒有人可以把我交給他們。我要上告於凱撒。",
+     "internal_title": "保羅上告於凱撒",
+     "ref": "25:11"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-05",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E02",
+     "card": "就是那叫做巴撒巴，又稱呼猶士都的約瑟，和馬提亞。",
+     "internal_title": "選舉兩人補猶大的位分",
+     "ref": "1:23"
+    },
+    {
+     "source": "E32",
+     "card": "聽得是彼得的聲音，就歡喜的顧不得開門",
+     "internal_title": "使女羅大聽見彼得的聲音",
+     "ref": "12:14"
+    },
+    {
+     "source": "E45",
+     "card": "吩咐他們禁戒偶像的污穢和姦淫，並勒死的牲畜和血。",
+     "internal_title": "耶路撒冷會議：雅各的意見",
+     "ref": "15:20"
+    },
+    {
+     "source": "E49",
+     "card": "保羅和西拉禱告，唱詩讚美神",
+     "internal_title": "保羅西拉在監裡禱告唱詩",
+     "ref": "16:25"
+    },
+    {
+     "source": "E64",
+     "card": "這樣的人，從世上除掉他吧！他是不當活著的。",
+     "internal_title": "眾人聽保羅分訴後喧嚷",
+     "ref": "22:22"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-06",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E01",
+     "card": "他就被取上升，有一朵雲彩把他接去，便看不見他了。",
+     "internal_title": "耶穌升天",
+     "ref": "1:9"
+    },
+    {
+     "source": "E29",
+     "card": "名叫亞迦布，站起來，藉著聖靈指明天下將有大饑荒。",
+     "internal_title": "亞迦布預言大饑荒",
+     "ref": "11:28"
+    },
+    {
+     "source": "E37",
+     "card": "我們就轉向外邦人去。",
+     "internal_title": "保羅巴拿巴轉向外邦人",
+     "ref": "13:46"
+    },
+    {
+     "source": "E63",
+     "card": "百姓一齊跑來，拿住保羅，拉他出殿，殿門立刻都關了。",
+     "internal_title": "保羅在殿裡被拿",
+     "ref": "21:30"
+    },
+    {
+     "source": "E81",
+     "card": "保羅在自己所租的房子裡住了足足兩年。",
+     "internal_title": "保羅在羅馬租房住了兩年",
+     "ref": "28:30"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-07",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E08",
+     "card": "我們所看見所聽見的，不能不說。",
+     "internal_title": "彼得約翰在公會前回答",
+     "ref": "4:20"
+    },
+    {
+     "source": "E20",
+     "card": "將到大馬士革，忽然從天上發光，四面照著他",
+     "internal_title": "掃羅在往大馬士革的路上",
+     "ref": "9:3"
+    },
+    {
+     "source": "E43",
+     "card": "你們若不按摩西的規條受割禮，不能得救。",
+     "internal_title": "有人主張受割禮才能得救",
+     "ref": "15:1"
+    },
+    {
+     "source": "E51",
+     "card": "甘心領受這道，天天考查聖經，要曉得這道是與不是。",
+     "internal_title": "庇哩亞人考查聖經",
+     "ref": "17:11"
+    },
+    {
+     "source": "E78",
+     "card": "船頭膠住不動，船尾被浪的猛力衝壞。",
+     "internal_title": "船擱淺",
+     "ref": "27:41"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-08",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E14",
+     "card": "見他的面貌，好像天使的面貌。",
+     "internal_title": "司提反在公會受審",
+     "ref": "6:15"
+    },
+    {
+     "source": "E27",
+     "card": "神也賜恩給外邦人，叫他們悔改得生命了。",
+     "internal_title": "耶路撒冷信徒接受外邦人得救",
+     "ref": "11:18"
+    },
+    {
+     "source": "E42",
+     "card": "並神怎樣為外邦人開了信道的門。",
+     "internal_title": "回到安提阿述說",
+     "ref": "14:27"
+    },
+    {
+     "source": "E57",
+     "card": "也有許多人把書拿來，堆積在眾人面前焚燒。",
+     "internal_title": "焚燒邪術的書",
+     "ref": "19:19"
+    },
+    {
+     "source": "E70",
+     "card": "過了兩年，波求•非斯都接了腓力斯的任",
+     "internal_title": "腓力斯卸任",
+     "ref": "24:27"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-09",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E05",
+     "card": "信的人都在一處，凡物公用",
+     "internal_title": "信的人凡物公用",
+     "ref": "2:44"
+    },
+    {
+     "source": "E30",
+     "card": "用刀殺了約翰的哥哥雅各。",
+     "internal_title": "希律殺雅各",
+     "ref": "12:2"
+    },
+    {
+     "source": "E35",
+     "card": "掃羅又名保羅，被聖靈充滿，定睛看他",
+     "internal_title": "帕弗的術士",
+     "ref": "13:9"
+    },
+    {
+     "source": "E59",
+     "card": "少年人睡熟了，就從三層樓上掉下去",
+     "internal_title": "猶推古從樓上掉下去",
+     "ref": "20:9"
+    },
+    {
+     "source": "E68",
+     "card": "保羅的外甥聽見他們設下埋伏，就來到營樓裡告訴保羅。",
+     "internal_title": "保羅的外甥報告埋伏",
+     "ref": "23:16"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-10",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
+     "source": "E09",
+     "card": "有一個利未人，生在塞浦路斯，名叫約瑟",
+     "internal_title": "巴拿巴賣田",
+     "ref": "4:36"
+    },
+    {
+     "source": "E17",
+     "card": "掃羅卻殘害教會，進各人的家，拉著男女下在監裡。",
+     "internal_title": "掃羅迫害信徒",
+     "ref": "8:3"
+    },
+    {
+     "source": "E41",
+     "card": "就用石頭打保羅，以為他是死了，便拖到城外。",
+     "internal_title": "保羅在路司得被石頭打",
+     "ref": "14:19"
+    },
+    {
+     "source": "E60",
+     "card": "眾人痛哭，抱著保羅的頸項，和他親嘴。",
+     "internal_title": "米利都告別以弗所長老",
+     "ref": "20:37"
+    },
+    {
+     "source": "E67",
+     "card": "你怎樣在耶路撒冷為我作見證，也必怎樣在羅馬為我作見證。",
+     "internal_title": "夜間主的鼓勵（耶路撒冷）",
+     "ref": "23:11"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S1-1",
+   "game": "order",
+   "scope": "教會誕生",
+   "items": [
+    {
+     "source": "E01",
+     "card": "他就被取上升，有一朵雲彩把他接去，便看不見他了。",
+     "internal_title": "耶穌升天",
+     "ref": "1:9"
+    },
+    {
+     "source": "E03",
+     "card": "又有舌頭如火焰顯現出來，分開落在他們各人頭上。",
+     "internal_title": "五旬節聖靈降臨",
+     "ref": "2:3"
+    },
+    {
+     "source": "E06",
+     "card": "金銀我都沒有，只把我所有的給你",
+     "internal_title": "美門口醫好瘸腿的人",
+     "ref": "3:6"
+    },
+    {
+     "source": "E08",
+     "card": "我們所看見所聽見的，不能不說。",
+     "internal_title": "彼得約翰在公會前回答",
+     "ref": "4:20"
+    },
+    {
+     "source": "E10",
+     "card": "為甚麼撒但充滿了你的心，叫你欺哄聖靈",
+     "internal_title": "亞拿尼亞與撒非喇",
+     "ref": "5:3"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S1-2",
+   "game": "order",
+   "scope": "教會誕生",
+   "items": [
+    {
+     "source": "E02",
+     "card": "就是那叫做巴撒巴，又稱呼猶士都的約瑟，和馬提亞。",
+     "internal_title": "選舉兩人補猶大的位分",
+     "ref": "1:23"
+    },
+    {
+     "source": "E09",
+     "card": "有一個利未人，生在塞浦路斯，名叫約瑟",
+     "internal_title": "巴拿巴賣田",
+     "ref": "4:36"
+    },
+    {
+     "source": "E11",
+     "card": "但主的使者夜間開了監門，領他們出來",
+     "internal_title": "使徒再次被捕後出監",
+     "ref": "5:19"
+    },
+    {
+     "source": "E13",
+     "card": "當從你們中間選出七個有好名聲、被聖靈充滿、智慧充足的人",
+     "internal_title": "選立七人管理飯食",
+     "ref": "6:3"
+    },
+    {
+     "source": "E15",
+     "card": "求主耶穌接收我的靈魂！",
+     "internal_title": "司提反被石頭打死",
+     "ref": "7:59"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S2-1",
+   "game": "order",
+   "scope": "福音擴展",
+   "items": [
+    {
+     "source": "E17",
+     "card": "掃羅卻殘害教會，進各人的家，拉著男女下在監裡。",
+     "internal_title": "掃羅迫害信徒",
+     "ref": "8:3"
+    },
+    {
+     "source": "E20",
+     "card": "將到大馬士革，忽然從天上發光，四面照著他",
+     "internal_title": "掃羅在往大馬士革的路上",
+     "ref": "9:3"
+    },
+    {
+     "source": "E24",
+     "card": "他是個虔誠人，他和全家都敬畏神，多多賙濟百姓，常常禱告神。",
+     "internal_title": "哥尼流的為人",
+     "ref": "10:2"
+    },
+    {
+     "source": "E27",
+     "card": "神也賜恩給外邦人，叫他們悔改得生命了。",
+     "internal_title": "耶路撒冷信徒接受外邦人得救",
+     "ref": "11:18"
+    },
+    {
+     "source": "E30",
+     "card": "用刀殺了約翰的哥哥雅各。",
+     "internal_title": "希律殺雅各",
+     "ref": "12:2"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S2-2",
+   "game": "order",
+   "scope": "福音擴展",
+   "items": [
+    {
+     "source": "E18",
+     "card": "你的銀子和你一同滅亡吧！因你想神的恩賜是可以用錢買的。",
+     "internal_title": "彼得斥責行邪術的西門",
+     "ref": "8:20"
+    },
+    {
+     "source": "E21",
+     "card": "掃羅的眼睛上，好像有鱗立刻掉下來，他就能看見。",
+     "internal_title": "掃羅眼睛復明",
+     "ref": "9:18"
+    },
+    {
+     "source": "E25",
+     "card": "我真看出神是不偏待人。",
+     "internal_title": "彼得在哥尼流家講道",
+     "ref": "10:34"
+    },
+    {
+     "source": "E28",
+     "card": "門徒稱為「基督徒」是從安提阿起首。",
+     "internal_title": "安提阿教會與新稱呼",
+     "ref": "11:26"
+    },
+    {
+     "source": "E31",
+     "card": "天使拍彼得的肋旁，拍醒了他",
+     "internal_title": "天使救彼得出監",
+     "ref": "12:7"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S3-1",
+   "game": "order",
+   "scope": "宣教啟程",
+   "items": [
+    {
+     "source": "E34",
+     "card": "要為我分派巴拿巴和掃羅，去做我召他們所做的工。",
+     "internal_title": "安提阿差派宣教",
+     "ref": "13:2"
+    },
+    {
+     "source": "E39",
+     "card": "那人就跳起來，而且行走。",
+     "internal_title": "路司得醫好生來瘸腿的人",
+     "ref": "14:10"
+    },
+    {
+     "source": "E43",
+     "card": "你們若不按摩西的規條受割禮，不能得救。",
+     "internal_title": "有人主張受割禮才能得救",
+     "ref": "15:1"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S3-2",
+   "game": "order",
+   "scope": "宣教啟程",
+   "items": [
+    {
+     "source": "E35",
+     "card": "掃羅又名保羅，被聖靈充滿，定睛看他",
+     "internal_title": "帕弗的術士",
+     "ref": "13:9"
+    },
+    {
+     "source": "E40",
+     "card": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
+     "internal_title": "路司得人要向使徒獻祭",
+     "ref": "14:12"
+    },
+    {
+     "source": "E44",
+     "card": "我們得救乃是因主耶穌的恩",
+     "internal_title": "耶路撒冷會議：彼得發言",
+     "ref": "15:11"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S4-1",
+   "game": "order",
+   "scope": "福音入歐",
+   "items": [
+    {
+     "source": "E47",
+     "card": "請你過到馬其頓來幫助我們。",
+     "internal_title": "馬其頓的異象",
+     "ref": "16:9"
+    },
+    {
+     "source": "E50",
+     "card": "那攪亂天下的也到這裡來了",
+     "internal_title": "耶孫家被闖",
+     "ref": "17:6"
+    },
+    {
+     "source": "E53",
+     "card": "他們本是製造帳棚為業。",
+     "internal_title": "保羅與亞居拉、百基拉同住做工",
+     "ref": "18:3"
+    },
+    {
+     "source": "E56",
+     "card": "沒有，也未曾聽見有聖靈賜下來。",
+     "internal_title": "以弗所的門徒受聖靈",
+     "ref": "19:2"
+    },
+    {
+     "source": "E59",
+     "card": "少年人睡熟了，就從三層樓上掉下去",
+     "internal_title": "猶推古從樓上掉下去",
+     "ref": "20:9"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S4-2",
+   "game": "order",
+   "scope": "福音入歐",
+   "items": [
+    {
+     "source": "E48",
+     "card": "有一個賣紫色布疋的婦人，名叫呂底亞",
+     "internal_title": "呂底亞信主",
+     "ref": "16:14"
+    },
+    {
+     "source": "E51",
+     "card": "甘心領受這道，天天考查聖經，要曉得這道是與不是。",
+     "internal_title": "庇哩亞人考查聖經",
+     "ref": "17:11"
+    },
+    {
+     "source": "E57",
+     "card": "也有許多人把書拿來，堆積在眾人面前焚燒。",
+     "internal_title": "焚燒邪術的書",
+     "ref": "19:19"
+    },
+    {
+     "source": "E60",
+     "card": "眾人痛哭，抱著保羅的頸項，和他親嘴。",
+     "internal_title": "米利都告別以弗所長老",
+     "ref": "20:37"
+    },
+    {
+     "source": "E61",
+     "card": "就拿保羅的腰帶捆上自己的手腳",
+     "internal_title": "亞迦布用腰帶預言",
+     "ref": "21:11"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S5-1",
+   "game": "order",
+   "scope": "羅馬見證",
+   "items": [
+    {
+     "source": "E64",
+     "card": "這樣的人，從世上除掉他吧！他是不當活著的。",
+     "internal_title": "眾人聽保羅分訴後喧嚷",
+     "ref": "22:22"
+    },
+    {
+     "source": "E66",
+     "card": "你這粉飾的牆，神要打你！",
+     "internal_title": "保羅在公會前",
+     "ref": "23:3"
+    },
+    {
+     "source": "E69",
+     "card": "保羅講論公義、節制，和將來的審判。",
+     "internal_title": "保羅向腓力斯講道",
+     "ref": "24:25"
+    },
+    {
+     "source": "E71",
+     "card": "就沒有人可以把我交給他們。我要上告於凱撒。",
+     "internal_title": "保羅上告於凱撒",
+     "ref": "25:11"
+    },
+    {
+     "source": "E73",
+     "card": "你癲狂了吧。你的學問太大，反叫你癲狂了！",
+     "internal_title": "保羅分訴被打斷",
+     "ref": "26:24"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S5-2",
+   "game": "order",
+   "scope": "羅馬見證",
+   "items": [
+    {
+     "source": "E65",
+     "card": "我用許多銀子才入了羅馬的民籍。",
+     "internal_title": "保羅是生來的羅馬人",
+     "ref": "22:28"
+    },
+    {
+     "source": "E72",
+     "card": "亞基帕和百妮基大張威勢而來",
+     "internal_title": "亞基帕王聽審",
+     "ref": "25:23"
+    },
+    {
+     "source": "E74",
+     "card": "只是不要像我有這些鎖鍊。",
+     "internal_title": "保羅對亞基帕的回答",
+     "ref": "26:29"
+    },
+    {
+     "source": "E75",
+     "card": "狂風從島上撲下來；那風名叫「友拉革羅」。",
+     "internal_title": "遇上狂風",
+     "ref": "27:14"
+    },
+    {
+     "source": "E79",
+     "card": "有一條毒蛇，因為熱了出來，咬住他的手。",
+     "internal_title": "毒蛇咬住保羅的手",
+     "ref": "28:3"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  }
+ ],
+ "who": [],
+ "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"
+}
