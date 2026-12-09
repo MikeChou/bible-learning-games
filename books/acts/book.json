@@ -40,5 +40,6 @@
   "section_cards": 5
  },
  "review_sheet": "review/使徒行傳題庫審核表.xlsx",
- "note": "書卷設定（規格 v2.0 第 5.1 節、附錄 B）。分段依 D-047；prefix ac 用於本機存檔（ac-ch-game、ac-ch-sfx）與離線快取（ac-shell-*、ac-runtime）；事件排序：全書組 10 組（每組 5 張）＋每段組每段 2 組，章數不足 5 的段落卡片數＝章數（D-053、D-054）。"
+ "note": "書卷設定（規格 v2.0 第 5.1 節、附錄 B）。分段依 D-047；prefix ac 用於本機存檔（ac-ch-game、ac-ch-sfx）與離線快取（ac-shell-*、ac-runtime）；事件排序：全書組 10 組（每組 5 張）＋每段組每段 2 組，章數不足 5 的段落卡片數＝章數（D-053、D-054）。 App 圖示款式 B：十字在左、米白宋體「徒」字（D-051，Q67，M 對話）。",
+ "icon_variant": "B"
 }
