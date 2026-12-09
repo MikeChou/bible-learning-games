@@ -1,6 +1,6 @@
 {
  "book": "使徒行傳",
- "kb_version": "0.1",
+ "kb_version": "0.2",
  "locate_scoring": {
   "0": 100,
   "else": 0
@@ -44,7 +44,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "升天之前，耶穌用四十天向使徒顯現（1:3）；升天後兩個穿白衣的人說他還要照樣再來（1:10-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -59,8 +59,8 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
-   "explanation_ext": "",
+   "explanation": "耶穌升天前的吩咐。",
+   "explanation_ext": "許多解經書把這節當作全書的大綱：耶路撒冷（1–7 章）、猶太和撒馬利亞（8–12 章）、直到地極（13–28 章）。",
    "confusable": []
   },
   {
@@ -74,7 +74,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "為補足十二使徒之數，最後搖籤選出馬提亞（1:26）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -89,7 +89,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "五旬節門徒聚在一處，有響聲如大風，又有如火的舌頭；各地來的人都聽到自己家鄉的話（2:1-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -104,7 +104,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "彼得講道後，眾人問該怎麼辦時，彼得的回答（2:37-38）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -119,7 +119,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "彼得在五旬節講道（2:14-40）之後的結果。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -134,7 +134,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "4:32-35 有相近的記載；本題出自五旬節之後的描述（2:42-47）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -149,7 +149,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "瘸腿的人天天被抬到殿門口求人賙濟（3:2）；彼得奉耶穌的名使他起來（3:6-8）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -164,7 +164,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "醫好瘸腿的人之後，百姓跑到所羅門廊下，彼得對他們講道（3:11-26）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -179,7 +179,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "彼得在公會的審問中，為醫好瘸腿之人的事作答（4:5-12）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -194,7 +194,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "公會禁止二人再傳講耶穌，這是彼得、約翰的回答（4:18-20）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -209,7 +209,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "這位約瑟就是巴拿巴，名字意思是勸慰子（4:36）；他之後在 9:27、11:22 起有重要角色。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -224,7 +224,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "夫妻二人私下扣留賣田的錢，又說謊，先後倒地而死（5:1-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -239,7 +239,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "大祭司把使徒關進監牢，夜裡天使領他們出來（5:17-21）；使徒第一次被拿在 4:3。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -254,7 +254,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "公會責問使徒為何仍然教訓人，這是使徒們的答覆；4:19 也有意思相近的話。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -269,7 +269,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "迦瑪列屬法利賽派，在百姓中很有聲望的律法教師（5:34）；他舉從前兩個起事者的下場為例，勸公會暫且不要管使徒。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -284,7 +284,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "因供給寡婦的事起了怨言，十二使徒請眾人選出七個人；司提反、腓利都在其中（6:1-6）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -299,7 +299,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "有人設假見證控告司提反（6:11-14），他因此在公會受審。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -314,7 +314,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "司提反在公會長篇講論（7:2-53）後殉道，臨死前還為害他的人求主（7:60）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -329,7 +329,7 @@
    "section": 1,
    "section_name": "教會誕生",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "掃羅（保羅）在本書第一次出現，就在司提反殉道的現場（7:58；8:1）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -344,7 +344,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "司提反死後，耶路撒冷的信徒遭受迫害，除使徒以外都分散到各地（8:1-4）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -359,7 +359,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "撒馬利亞的西門想用錢買到按手使人受聖靈的能力（8:18-19）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -374,7 +374,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "天使差腓利往迦薩的路上，遇見衣索匹亞的太監在車上讀以賽亞書（8:26-39）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -389,7 +389,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "掃羅帶著大祭司的文書，要去大馬士革捉拿信徒（9:1-2）。這件事保羅後來兩次親口述說（22:6-11；26:12-18），答案以本題片段的出處為準。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -404,7 +404,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "主差大馬士革的門徒亞拿尼亞去按手在掃羅身上（9:10-17）；保羅在 22:12-13 自述時也提到。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -419,7 +419,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "大馬士革的猶太人想殺他，門徒在夜裡幫他逃出城（9:23-25）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -434,7 +434,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "彼得在約帕使去世的女徒大比大活過來（9:36-41）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -449,7 +449,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "哥尼流是凱撒利亞的百夫長（10:1），在異象中得知要派人請彼得來。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -464,7 +464,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "彼得看見大布從天降下的異象（10:9-16）後，到哥尼流家講道。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -479,7 +479,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "彼得還在講道，聖靈就降在外邦聽眾身上，他們隨後受洗（10:44-48）；彼得在 11:15 向耶路撒冷的信徒述說這事。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -494,7 +494,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "彼得回耶路撒冷說明在哥尼流家的經過後，眾人的回應（11:1-18）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -509,7 +509,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "因司提反的事分散的門徒把福音傳到安提阿；巴拿巴和掃羅在那裡教導了一整年（11:19-26）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -524,7 +524,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "安提阿的門徒因此捐錢，託巴拿巴和掃羅送往猶太（11:29-30）；亞迦布在 21:10 再次出現。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -539,7 +539,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "這是約翰的哥哥雅各；後來 12:17、15:13 提到的雅各是另一位。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -554,7 +554,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "希律把彼得關在監裡，打算過了節期再處置他；天使在夜裡救他出來（12:3-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -569,7 +569,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "彼得出監後，到馬可母親的家；開門的使女高興得忘了開門（12:12-16）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -584,7 +584,7 @@
    "section": 2,
    "section_name": "福音擴展",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "希律在凱撒利亞接受百姓稱頌，因沒有把榮耀歸給神而被擊殺（12:20-23）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -599,8 +599,8 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 1,
-   "explanation": "",
-   "explanation_ext": "",
+   "explanation": "安提阿教會禁食禱告後，按手差派兩人出去（13:1-3）。",
+   "explanation_ext": "一般稱這趟為保羅的第一次宣教旅程（13–14 章）。",
    "confusable": []
   },
   {
@@ -614,7 +614,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "在塞浦路斯的帕弗，術士敵擋，方伯卻信了主；從此經文改稱掃羅為保羅（13:6-12）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -629,7 +629,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "約翰（馬可）在旁非利亞的別加離開他們（13:13）；這件事後來成為保羅與巴拿巴分開的原因（15:37-39）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -644,7 +644,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "在彼西底境內的安提阿，猶太人因嫉妒而反對，保羅和巴拿巴宣告要轉向外邦人（13:44-48）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -659,7 +659,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "二人被趕出境後前往以哥念（13:50-51）。注意這個安提阿在彼西底，不是差派他們的那個安提阿（13:1）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -674,7 +674,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅在路司得醫好一個生來不能走路的人（14:8-10）；與 3 章彼得在殿門口的神蹟相似，答案以本題片段的出處為準。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -683,13 +683,13 @@
    "game": "locate",
    "source": "E40",
    "prompt": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
-   "internal_title": "路司得人要向使徒獻祭",
+   "internal_title": "路司得人把使徒當作神",
    "answer_chapter": 14,
    "ref": "14:12",
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "路司得人以為神降臨，城外廟的祭司要來獻祭，巴拿巴、保羅極力阻止（14:11-18）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -704,7 +704,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "從安提阿和以哥念來的猶太人挑唆眾人（14:19）；保羅隨後起來進城，第二天往特庇去。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -719,7 +719,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "旅程結束，二人回到當初差派他們的安提阿，向教會述說經過（14:26-28）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -734,7 +734,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "這場爭論引出耶路撒冷的會議（15:2-6）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -749,7 +749,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "彼得在會議中提到神早已揀選他向外邦人傳福音（15:7），指的是第 10 章哥尼流家的事。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -764,7 +764,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "雅各引先知的話，主張不要加重外邦信徒的擔子，只寫信要他們禁戒幾件事（15:13-21）；同樣的內容又寫在書信中（15:29）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -779,7 +779,7 @@
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "二人為了是否帶馬可同去起了爭論；巴拿巴帶馬可往塞浦路斯，保羅帶西拉出發（15:36-40）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -794,7 +794,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "聖靈不許他們在亞細亞講道，也不許往庇推尼去，保羅在特羅亞夜間看見異象（16:6-10）；從 16:10 起敘事改用第一人稱複數。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -809,7 +809,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "呂底亞是推雅推喇城的人，在腓立比城外河邊的禱告處聽道，全家受洗（16:13-15）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -824,7 +824,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "保羅趕出使女身上的鬼後，與西拉被打、下在監裡（16:16-24）；半夜發生大地震。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -839,7 +839,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "地震後禁卒問要怎樣才能得救時，保羅和西拉的回答（16:30-31）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -854,7 +854,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "不信的猶太人找不到保羅、西拉，就把收留他們的耶孫帶去見官（17:5-9）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -869,7 +869,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅、西拉離開帖撒羅尼迦到庇哩亞（17:10）；經上稱讚當地人用心查考。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -884,7 +884,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "保羅在雅典看見滿城的偶像，在亞略・巴古向雅典人講論（17:16-31）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -899,7 +899,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "在哥林多遇見從意大利來的亞居拉和百基拉（18:1-3）；他們後來在以弗所為亞波羅詳細講解神的道（18:26）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -914,7 +914,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "主在異象中鼓勵保羅在哥林多放膽傳道；他在當地停留約一年半（18:9-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -929,7 +929,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "亞波羅生在亞歷山大，熟悉聖經，但對洗禮只知道約翰所行的（18:24-25）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -944,7 +944,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "這幾個以弗所門徒只受過約翰的洗，保羅為他們奉主耶穌的名施洗、按手，他們便領受了聖靈（19:1-7）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -959,7 +959,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "士基瓦的七個兒子被惡鬼所傷之後（19:13-17），許多行邪術的人當眾焚書。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -974,7 +974,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "底米丟擔心生意受損，聳動眾人；群眾湧進戲園喊叫了約兩小時（19:23-41）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -983,13 +983,13 @@
    "game": "locate",
    "source": "E59",
    "prompt": "少年人睡熟了，就從三層樓上掉下去",
-   "internal_title": "猶推古從樓上掉下去",
+   "internal_title": "特羅亞的少年人墜樓",
    "answer_chapter": 20,
    "ref": "20:9",
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "在特羅亞，保羅講論到半夜，猶推古睡著掉了下去；保羅使他活過來（20:7-12）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1004,7 +1004,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "保羅在米利都對以弗所長老的臨別講話，最後引用主耶穌的話（20:17-35）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1019,7 +1019,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "因保羅說這是最後一次見面，眾人十分傷心，送他上船（20:36-38）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1034,7 +1034,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "先知亞迦布在凱撒利亞預言保羅要在耶路撒冷被捆綁（21:10-11）；他在 11:28 也曾預言饑荒。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1049,7 +1049,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "眾人苦勸保羅不要上耶路撒冷時，保羅的回答（21:12-14）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1064,7 +1064,7 @@
    "section": 4,
    "section_name": "福音入歐",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "幾個從亞細亞來的猶太人在殿裡認出保羅，煽動群眾（21:27-30）；千夫長隨即帶兵趕到。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1079,7 +1079,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅在營樓臺階上用希伯來話分訴，說到主差他到外邦去時，眾人喧嚷起來（22:1-22）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1094,7 +1094,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "保羅將被鞭打拷問時表明自己是羅馬人（22:25）；千夫長說自己是花錢入籍，保羅則是生來的羅馬人。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1109,7 +1109,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "大祭司亞拿尼亞叫人打保羅的嘴，保羅這樣回應（23:2-3）；不要和 5:1、9:10 的亞拿尼亞混淆。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1124,7 +1124,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅在公會受審後的那一夜（23:11）；主說他還要到羅馬作見證，27:24 天使也這樣說。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1139,7 +1139,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "四十多個猶太人起誓要殺保羅（23:12-13）；千夫長因此連夜派兵護送保羅到凱撒利亞（23:23-24）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1154,7 +1154,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "腓力斯和土西拉一同聽保羅講道，腓力斯聽了害怕，叫保羅暫且離開（24:24-25）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1169,7 +1169,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "腓力斯把保羅留在監裡兩年，直到非斯都接任（24:27）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1184,7 +1184,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "非斯都問保羅願不願上耶路撒冷受審，保羅於是要求由凱撒審判（25:9-12）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1199,7 +1199,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "非斯都把保羅帶到亞基帕王和百妮基面前（25:23–26:32）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1214,7 +1214,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅向亞基帕述說主在大馬士革路上差派他時說的話（26:12-18）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1229,7 +1229,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "保羅講到基督受害、從死裡復活時，非斯都大聲打斷他（26:23-24）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1244,7 +1244,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "亞基帕說保羅想勸他作基督徒，這是保羅的回答（26:28-29）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1259,7 +1259,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "船離開佳澳一帶後遇上狂風，多日不見日頭和星辰（27:13-20）；保羅事先曾勸眾人不要冒險（27:9-11）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1274,7 +1274,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "眾人絕望時，保羅說天使夜裡告訴他船上無人會喪命（27:21-26）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1289,7 +1289,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 3,
-   "explanation": "",
+   "explanation": "天亮前保羅勸眾人吃飯（27:33-36）之後的記載。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1304,7 +1304,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "船在一個海灣附近擱淺，眾人全都平安上岸（27:39-44）；後來才知道那島是馬耳他（28:1）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1319,7 +1319,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "在馬耳他生火時發生；土人起初以為保羅是兇手，後來又說他是神（28:3-6）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1334,7 +1334,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "從部丟利一路往羅馬，羅馬的弟兄們到亞比烏市和三館迎接（28:13-15）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1349,7 +1349,7 @@
    "section": 5,
    "section_name": "羅馬見證",
    "difficulty": 1,
-   "explanation": "",
+   "explanation": "全書結尾：保羅在羅馬仍自由地傳講，沒有人禁止（28:30-31）。",
    "explanation_ext": "",
    "confusable": []
   }
@@ -1375,7 +1375,7 @@
     {
      "source": "E40",
      "card": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
-     "internal_title": "路司得人要向使徒獻祭",
+     "internal_title": "路司得人把使徒當作神",
      "ref": "14:12"
     },
     {
@@ -1685,7 +1685,7 @@
     {
      "source": "E59",
      "card": "少年人睡熟了，就從三層樓上掉下去",
-     "internal_title": "猶推古從樓上掉下去",
+     "internal_title": "特羅亞的少年人墜樓",
      "ref": "20:9"
     },
     {
@@ -1927,7 +1927,7 @@
     {
      "source": "E40",
      "card": "於是稱巴拿巴為宙斯，稱保羅為希耳米",
-     "internal_title": "路司得人要向使徒獻祭",
+     "internal_title": "路司得人把使徒當作神",
      "ref": "14:12"
     },
     {
@@ -1971,7 +1971,7 @@
     {
      "source": "E59",
      "card": "少年人睡熟了，就從三層樓上掉下去",
-     "internal_title": "猶推古從樓上掉下去",
+     "internal_title": "特羅亞的少年人墜樓",
      "ref": "20:9"
     }
    ],

@@ -135,6 +135,7 @@ def main(book):
     kb = book.load("knowledge.json")
     out_path = book.path("verify_report.json")
     names = {r["title"] for r in kb["records"] if r["type"] in ("person", "place")}
+    names |= set(kb.get("names", []))   # 知識資料庫另列的人名、地名（編者文字提到時不算照抄經文）
     results, ids = [], set()
     for r in kb["records"]:
         issues = []
