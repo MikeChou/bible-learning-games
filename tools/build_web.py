@@ -41,14 +41,24 @@ def locate_in_verse(frag, ref, qid):
     return c, v, t, i
 
 
+def bracket_open(t):
+    """全形括號未閉合數：正＝有「（」未閉合，負＝有多出的「）」。"""
+    return t.count("（") - t.count("）")
+
+
 def context(c, v):
-    """前一節、本節、後一節（只在同一章內），文字直接取自原文檔。"""
+    """前一節、本節、後一節（只在同一章內），文字直接取自原文檔。
+    古卷異文的括號跨節時（例：使徒行傳 8:36–37、28:28–29），把配對的那一節也取進來，
+    讓前後文的括號成對；只增加原文節數，不加任何文字（第 4 階段，L 對話審核發現）。"""
     vs = text[c]
-    out = []
-    for n in (int(v) - 1, int(v), int(v) + 1):
-        if str(n) in vs:
-            out.append({"v": n, "t": vs[str(n)]})
-    return out
+    ns = [n for n in (int(v) - 1, int(v), int(v) + 1) if str(n) in vs]
+    while sum(bracket_open(vs[str(n)]) for n in ns) < 0 and str(ns[0] - 1) in vs:
+        ns.insert(0, ns[0] - 1)
+    while sum(bracket_open(vs[str(n)]) for n in ns) > 0 and str(ns[-1] + 1) in vs:
+        ns.append(ns[-1] + 1)
+    if sum(bracket_open(vs[str(n)]) for n in ns) != 0:
+        errors.append(f"{c}:{v} 前後文括號無法配對")
+    return [{"v": n, "t": vs[str(n)]} for n in ns]
 
 
 locate = []
