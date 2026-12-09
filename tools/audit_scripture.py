@@ -1,15 +1,19 @@
 """最終稽核：玩家會看到的所有文字中，凡標為經文的（「」內引文、金句題目），
 必須逐字出現在和合本原文中。
 
-用法：python3 tools/audit_scripture.py
+用法：python3 tools/audit_scripture.py [--book matthew]
 """
-import json
+import os
 import re
 import sys
 
-text = json.load(open("data/matthew_cuv.json", encoding="utf-8"))["chapters"]
-q = json.load(open("data/questions_matthew.json", encoding="utf-8"))
-kb = {r["id"]: r for r in json.load(open("data/knowledge_matthew.json", encoding="utf-8"))["records"]}
+sys.path.insert(0, os.path.dirname(__file__))
+from books import get_book  # noqa: E402
+
+book = get_book(description="稽核玩家會看到的經文片段")
+text = book.text()
+q = book.load("questions.json")
+kb = {r["id"]: r for r in book.load("knowledge.json")["records"]}
 book = "".join(v for c in text.values() for v in c.values())
 book_noq = re.sub(r"[「」『』]", "", book)
 

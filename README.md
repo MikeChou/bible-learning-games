@@ -1,29 +1,41 @@
 # 聖經學習遊戲（Bible Learning Games）
 
-第一個遊戲：馬太福音「這是第幾章？」（經文定位）＋事件排序。
+單卷原文小遊戲系列：「這是第幾章？」（經文定位）＋事件排序，每卷一個網頁／App，共用同一套遊戲引擎（規格 v2.0，多卷架構）。
+
+- 馬太福音：https://mikechou.github.io/bible-learning-games/（網頁 v0.7.1）
+- 使徒行傳：製作中（將放在 /acts/）
 
 ## 目錄
-- `data/matthew_cuv.json`：和合本繁體馬太福音（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白）
-- `data/knowledge_matthew.json`：知識資料庫（事件、人物、金句、地點；每筆附章節與錨點）
-- `data/verify_report.json`：錨點驗證結果
-- `data/questions_matthew.json`：自動產生的題目
-- `data/ai_review.json`：獨立 AI 審核結果
-- `tools/verify.py`、`tools/generate.py`：驗證與出題程式
-- `web/template.html`、`tools/build_web.py`：MVP 網頁（經文定位＋事件排序；個人／帶領者模式）。`build_web.py` 從原文檔切出所有片段與前後文並逐筆核對，產生單一檔案 `web/index.html`
+- `books/<key>/`：每卷一個資料夾（目前 `matthew`）
+  - `book.json`：書名、章數、分段、存檔前綴（prefix）、輸出位置（out_dir）、事件排序參數
+  - `cuv.json`：和合本繁體原文（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白）
+  - `knowledge.json`：知識資料庫（事件、人物、金句、地點；每筆附章節與錨點）
+  - `verify_report.json`：驗證結果；`questions.json`：自動產生的題目
+  - `fragment_selection.json`：片段選擇（由 apply_fragments.py 套用）
+  - `pwa/`：manifest.webmanifest、icons/
+  - `review/`：獨立 AI 審核結果、審核處理紀錄、人工審核表
+- `tools/`：共用程式，全部用 `--book <key>` 指定書卷（預設 matthew）；`tools/books.py` 讀取書卷設定
+- `web/template.html`、`web/sw.template.js`：共用網頁模板；書卷文字以 `%%BOOK%%`、`%%N%%`、`%%PFX%%` 在產生時代入
+- `web/`：馬太福音的輸出（index.html、sw.js、manifest.webmanifest、icons/，部署到 gh-pages 根目錄）；其他書卷輸出到 book.json 的 out_dir（例：`web/acts/`）
+- `tests/`：Playwright 測試（見 tests/README.md）
 
-## 經文規則（D-011）
-經文一律由程式從 `data/matthew_cuv.json` 取出，不由人或 AI 輸入。
+## 經文規則（D-011，所有書卷適用）
+經文一律由程式從 `books/<key>/cuv.json` 取出，不由人或 AI 輸入。
 - 錨點只存章節（anchor_ref），文字由程式取出。
 - 編者文字（標題、線索、解說）中的引文一律寫成模板 `{{q:章:節:起:迄}}`，顯示時由 `tools/scripture.py` 從原文取出。
-- `tools/verify.py` 會擋下手打的「」與任何未經模板、與經文逐字相同 6 字以上的片段；`tools/audit_scripture.py` 再稽核玩家會看到的所有經文片段。
+- `tools/verify.py` 會擋下手打的「」與任何未經模板、與經文逐字相同 6 字以上的片段；`tools/audit_scripture.py` 再稽核玩家會看到的所有經文片段；`tools/build_web.py` 打包時再逐筆核對。
 
-## 流程
+## 流程（以馬太福音為例；其他書卷加 --book <key>）
 ```
-python3 tools/verify.py data/matthew_cuv.json data/knowledge_matthew.json
-python3 tools/generate.py
-python3 tools/audit_scripture.py
-python3 tools/build_review_sheet.py
-python3 tools/build_web.py
+python3 tools/verify.py --book matthew
+python3 tools/generate.py --book matthew
+python3 tools/audit_scripture.py --book matthew
+python3 tools/build_review_sheet.py --book matthew
+python3 tools/build_web.py --book matthew
 ```
 
-專案紀錄（WORK_LOG、DECISION_LOG、SESSION_LOG、正式規格）目前存於 claude.ai Project「程式設計」文件「聖經學習遊戲/」。
+## 存檔與快取（規格 v2.0 第 5.3 節）
+每卷用自己的前綴：本機紀錄 `<prefix>-ch-game`、`<prefix>-ch-sfx`；離線快取 `<prefix>-shell-*`、`<prefix>-runtime`。
+馬太福音固定為 `mt`，不得更改（已安裝的 App 與玩家紀錄依賴這些名稱）。
+
+專案紀錄（WORK_LOG、DECISION_LOG、SESSION_LOG、正式規格）存於 claude.ai Project「程式設計」文件「聖經學習遊戲/」。

@@ -1,7 +1,7 @@
 """經文取用的唯一入口（D-011：經文一律由程式從原文檔取出，不由人或 AI 輸入）。
 
 引文模板：{{q:章:節:起:迄}} 代表該節第「起」到第「迄」個字（Python 切片，迄不含），
-顯示時由 render() 從 matthew_cuv.json 取出原文並加上「」。
+顯示時由 render() 從該卷原文檔（books/<key>/cuv.json）取出原文並加上「」。
 """
 import json
 import re
@@ -10,7 +10,8 @@ Q_RE = re.compile(r"\{\{q:(\d+):(\d+):(\d+):(\d+)\}\}")
 MIN_RUN = 6  # 編者文字中，與經文逐字相同達此長度即視為引文，必須改用模板
 
 
-def load_text(path="data/matthew_cuv.json"):
+def load_text(path):
+    """path：原文檔路徑（books/<key>/cuv.json）；一般改用 books.Book(key).text()。"""
     return json.load(open(path, encoding="utf-8"))["chapters"]
 
 

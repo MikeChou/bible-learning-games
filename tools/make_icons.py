@@ -1,9 +1,15 @@
 """產生 PWA 圖示（原創）：書與十字，磚紅底、米白線條、金色書脊（Q48：C 款造型＋A 款配色）
-用法：python3 tools/make_icons.py   → web/icons/*.png"""
-from pathlib import Path
+用法：python3 tools/make_icons.py [--book matthew]   → books/<key>/pwa/icons/*.png（build_web.py 再複製到網頁輸出位置）
+目前只有馬太福音的圖案；使徒行傳「徒」字版（D-051）於第 4 階段加入。"""
+import os
+import sys
 from PIL import Image, ImageDraw
-ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "web/icons"; OUT.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, os.path.dirname(__file__))
+from books import get_book  # noqa: E402
+BOOK = get_book(description="產生 PWA 圖示")
+if BOOK.key != "matthew":
+    sys.exit(f"{BOOK.name} 的圖示尚未設計（D-051，第 4 階段）")
+OUT = BOOK.path("pwa/icons"); OUT.mkdir(parents=True, exist_ok=True)
 TERRA, CREAM, GOLD = (191, 94, 53), (255, 249, 242), (214, 172, 92)
 
 def bez(p0, p1, p2, n=80):
@@ -35,4 +41,4 @@ draw(192).save(OUT / "icon-192.png")
 draw(512).save(OUT / "icon-512.png")
 draw(512, scale=0.80, rounded=False).save(OUT / "maskable-512.png")
 draw(180, scale=0.90, rounded=False).convert("RGB").save(OUT / "apple-touch-icon.png")
-print("web/icons：icon-192、icon-512、maskable-512、apple-touch-icon")
+print(f"{OUT}：icon-192、icon-512、maskable-512、apple-touch-icon")

@@ -6,8 +6,9 @@
 3. 編者文字（標題、線索、解說、自訂題目）不得含手打的「」，
    也不得含與經文逐字相同 >= 6 字的片段（必須改用引文模板）；人物、地點名稱除外。
 
-用法：python3 tools/verify.py data/matthew_cuv.json data/knowledge_matthew.json
-輸出：data/verify_report.json
+用法：python3 tools/verify.py [--book matthew]
+輸入：books/<key>/cuv.json、books/<key>/knowledge.json
+輸出：books/<key>/verify_report.json
 """
 import difflib
 import json
@@ -17,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from scripture import Q_RE, find_runs, render  # noqa: E402
+from books import get_book  # noqa: E402
 
 EDITOR_FIELDS = ("title", "note", "note_ext", "prompt")
 PUNCT = re.compile(r"[\s，。、；：？！「」『』（）─－•．,.;:?!()]")
@@ -127,9 +129,10 @@ def check_fragments(r, text):
     return issues
 
 
-def main(text_path, kb_path, out_path="data/verify_report.json"):
-    text = json.load(open(text_path, encoding="utf-8"))["chapters"]
-    kb = json.load(open(kb_path, encoding="utf-8"))
+def main(book):
+    text = book.text()
+    kb = book.load("knowledge.json")
+    out_path = book.path("verify_report.json")
     names = {r["title"] for r in kb["records"] if r["type"] in ("person", "place")}
     results, ids = [], set()
     for r in kb["records"]:
@@ -191,4 +194,4 @@ def main(text_path, kb_path, out_path="data/verify_report.json"):
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:]))
+    sys.exit(main(get_book(description="驗證知識資料庫")))

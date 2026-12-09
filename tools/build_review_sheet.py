@@ -1,12 +1,14 @@
 """人工審核表（方案 A，v0.6 起）：以「玩家看到的題目」為單位。
 
-用法：python3 tools/build_review_sheet.py [審核結果檔]
-輸出：review/馬太福音題庫審核表.xlsx
+用法：python3 tools/build_review_sheet.py [--book matthew] [審核結果檔]
+輸出：books/<key>/ 下 book.json 的 review_sheet（馬太福音：review/馬太福音題庫審核表.xlsx）
 """
 import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(__file__))
+from books import get_book  # noqa: E402
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -32,16 +34,17 @@ def dropdown(ws, col):
     dv.add(f"{col}2:{col}{max(ws.max_row, 2)}")
 
 
-def main(review_path="data/ai_review_v06.json"):
-    q = json.load(open("data/questions_matthew.json", encoding="utf-8"))
-    kb = {r["id"]: r for r in json.load(open("data/knowledge_matthew.json", encoding="utf-8"))["records"]}
+def main(book, review_path=None):
+    review_path = review_path or book.path("review/ai_review_v06.json")
+    q = book.load("questions.json")
+    kb = {r["id"]: r for r in book.load("knowledge.json")["records"]}
     rv = {}
     if os.path.exists(review_path):
         for it in json.load(open(review_path, encoding="utf-8"))["items"]:
             rv.setdefault(it["id"], []).append(it)
     handled = {}
-    if os.path.exists("data/review_handling.json"):
-        handled = json.load(open("data/review_handling.json", encoding="utf-8"))
+    if os.path.exists(book.path("review/review_handling.json")):
+        handled = json.load(open(book.path("review/review_handling.json"), encoding="utf-8"))
 
     def ai(qid):
         items = rv.get(qid, [])
@@ -91,11 +94,12 @@ def main(review_path="data/ai_review_v06.json"):
     style(ws3, {"A": 9, "B": 14, "C": 52, "D": 8, "E": 10, "F": 26, "G": 9, "H": 22, "I": 40, "J": 30, "K": 28})
 
     os.makedirs("review", exist_ok=True)
-    out = "review/馬太福音題庫審核表.xlsx"
+    out = book.path(book.cfg.get("review_sheet", f"review/{book.name}題庫審核表.xlsx"))
     wb.save(out)
     nflag = sum(1 for items in rv.values() if any(i.get("verdict") == "flag" for i in items))
     print(out, f"經文定位 {len(q['locate'])}、事件排序 {len(q['order'])}、猜人物 {len(q.get('who', []))}；AI 標記 {nflag} 題")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    b = get_book(description="產生人工審核表")
+    main(b, *b.args)

@@ -1,6 +1,6 @@
-/* 馬太福音原文小遊戲 — Service Worker（由 tools/build_web.py 產生 web/sw.js；版本＝網頁檔案雜湊） */
+/* %%BOOK%%原文小遊戲 — Service Worker（由 tools/build_web.py 產生 web/sw.js；版本＝網頁檔案雜湊） */
 const VERSION = "__VERSION__";
-const SHELL = "mt-shell-" + VERSION, RUNTIME = "mt-runtime";
+const SHELL = "%%PFX%%-shell-" + VERSION, RUNTIME = "%%PFX%%-runtime";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 
@@ -9,7 +9,7 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith("mt-shell-") && k !== SHELL).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith("%%PFX%%-shell-") && k !== SHELL).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {

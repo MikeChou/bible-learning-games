@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#FFF9F2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="馬太福音">
+<meta name="apple-mobile-web-app-title" content="%%BOOK%%">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow"><!-- 試玩期不讓搜尋引擎收錄（Q25）；正式公開時移除 -->
-<title>馬太福音・這是第幾章？</title>
+<title>%%BOOK%%・這是第幾章？</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/500.css">
 <style>
 :root{
@@ -36,7 +36,7 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .modes button[aria-pressed=true]{background:var(--accent);color:#fff}
 
 /* ---------- 章節條：本遊戲的招牌 ---------- */
-.strip{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:8px 0 4px}
+.strip{display:grid;grid-template-columns:repeat(%%N%%,1fr);gap:3px;margin:8px 0 4px}
 .strip .sec-label{grid-row:1;font-size:.72rem;color:var(--c);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:2px;border-bottom:3px solid var(--c)}
 .cell{grid-row:2;aspect-ratio:3/4;min-height:38px;border:1px solid color-mix(in srgb,var(--c) 35%,#fff);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:6px;
   display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;font-size:.9rem;position:relative;padding:0}
@@ -173,7 +173,7 @@ body.leader header.top{max-width:1280px}
 </head>
 <body>
 <header class="top">
-  <button class="brand" id="home">馬太福音<small>原文小遊戲</small></button>
+  <button class="brand" id="home">%%BOOK%%<small>原文小遊戲</small></button>
   <div class="modes" role="group" aria-label="模式">
     <button data-mode="solo" aria-pressed="true">個人</button>
     <button data-mode="leader" aria-pressed="false">帶領者</button>
@@ -209,14 +209,14 @@ const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
 
 /* ---------- 本機紀錄（只存在這個瀏覽器） ---------- */
 const store = {
-  get(){ try{ return JSON.parse(localStorage.getItem("mt-ch-game")||"{}"); }catch(e){ return null; } },
-  set(v){ try{ localStorage.setItem("mt-ch-game", JSON.stringify(v)); }catch(e){} },
+  get(){ try{ return JSON.parse(localStorage.getItem("%%PFX%%-ch-game")||"{}"); }catch(e){ return null; } },
+  set(v){ try{ localStorage.setItem("%%PFX%%-ch-game", JSON.stringify(v)); }catch(e){} },
 };
 let rec = { seen:{}, wrong:[], wrongOrder:[], wrongScope:{} };
 /* 每次讀寫前先從瀏覽器重新載入，避免同時開著兩個頁面時互相蓋掉（例如答對移除後又被另一頁寫回） */
 function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[], wrongScope:{} }, v); }
 load();
-window.addEventListener("storage", e => { if (e.key==="mt-ch-game") load(); });
+window.addEventListener("storage", e => { if (e.key==="%%PFX%%-ch-game") load(); });
 const wrongCount = () => { load(); return rec.wrong.length + rec.wrongOrder.length; };
 function record(q, pts){
   load();
@@ -228,9 +228,9 @@ function record(q, pts){
 }
 /* ---------- 音效：用 Web Audio 即時合成，不需音檔 ---------- */
 const sfx = {
-  on: (() => { try{ return localStorage.getItem("mt-ch-sfx") !== "off"; }catch(e){ return true; } })(),
+  on: (() => { try{ return localStorage.getItem("%%PFX%%-ch-sfx") !== "off"; }catch(e){ return true; } })(),
   ctx: null,
-  set(v){ this.on = v; try{ localStorage.setItem("mt-ch-sfx", v ? "on" : "off"); }catch(e){} },
+  set(v){ this.on = v; try{ localStorage.setItem("%%PFX%%-ch-sfx", v ? "on" : "off"); }catch(e){} },
   tone(freq, start, dur, type="sine", vol=.18){
     const c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime + start;
     o.type = type; o.frequency.setValueAtTime(freq, t);
@@ -282,7 +282,7 @@ function resetWrong(game, scKey){
 function strip({onPick, mastery=false, range=[1,N]}={}){
   const el = document.createElement("div");
   el.className = "strip";
-  el.setAttribute("role","group"); el.setAttribute("aria-label","第 1 到 28 章");
+  el.setAttribute("role","group"); el.setAttribute("aria-label","第 1 到 %%N%% 章");
   DATA.sections.forEach(([a,b,name],i) => {
     const l = document.createElement("div");
     l.className = "sec-label"; l.textContent = name;
@@ -333,7 +333,7 @@ const SCOPES = [{ key:"all", name:"全書", range:[1,N], color:"var(--ink)" }]
   .concat(DATA.sections.map(([a,b,name],i) => ({ key:"s"+(i+1), name, range:[a,b], color:secColor(i+1) })));
 /* 錯題本：取出該遊戲上一局的範圍；舊紀錄沒有範圍時視為全書 */
 const wrongScopeOf = game => SCOPES.find(x => x.key===(rec.wrongScope||{})[game]) || SCOPES[0];
-const scopeLabel = sc => sc.key==="all" ? "全書（馬太福音第 1–28 章）" : `${sc.name}（馬太福音第 ${sc.range[0]}–${sc.range[1]} 章）`;
+const scopeLabel = sc => sc.key==="all" ? "全書（%%BOOK%%第 1–%%N%% 章）" : `${sc.name}（%%BOOK%%第 ${sc.range[0]}–${sc.range[1]} 章）`;
 const inScope = (sc, ch) => ch>=sc.range[0] && ch<=sc.range[1];
 const locateIn = sc => DATA.locate.filter(q => inScope(sc, q.ch));
 const orderIn = sc => DATA.order.filter(o => o.cards.every(c => inScope(sc, c.ch)));
@@ -352,7 +352,7 @@ function soloHome(){
   app.innerHTML = `
     <section class="hero">
       <h1>讀一句，猜一章。</h1>
-      <p>馬太福音的原文小遊戲。選一種遊戲開始。</p>
+      <p>%%BOOK%%的原文小遊戲。選一種遊戲開始。</p>
     </section>
     <div class="games">${Object.entries(GAMES).map(([k,g]) => `
       <button class="game" data-g="${k}"><span class="gn">${g.name}</span><span class="gd">${g.desc}</span><span class="gc">${g.count()}</span></button>`).join("")}
@@ -374,7 +374,7 @@ function scopePick(game){
     <div class="levels">${SCOPES.map(sc => `
       <button class="level" style="--c:${sc.color}" data-sc="${sc.key}" ${n(sc)?"":"disabled"}>
         <span class="n">${esc(sc.name)}</span>
-        <span class="r">${sc.key==="all"?"第 1–28 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>10?"，每局抽 10 題":""}</span>
+        <span class="r">${sc.key==="all"?"第 1–%%N%% 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>10?"，每局抽 10 題":""}</span>
       </button>`).join("")}</div>`;
   $("#bk").onclick = soloHome;
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
@@ -450,7 +450,7 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
       const msg = d===0 ? "答對了！" : `你選第 ${ch} 章，正確是第 ${q.ch} 章`;
       $("#r").innerHTML = `<div class="reveal">
         <div class="verdict"><span class="pts ${cls}">+${p}</span><span>${msg}</span>
-          <span class="ref">出處：馬太福音 ${q.ch}:${q.v}</span></div>
+          <span class="ref">出處：%%BOOK%% ${q.ch}:${q.v}</span></div>
         ${revealHTML(q)}
         <div class="actions"><button class="btn" id="nx">${i+1<qs.length?"下一題":"看結果"}</button></div></div>`;
       i++; $("#nx").onclick = next; $("#nx").focus();
@@ -713,7 +713,7 @@ function leaderPlay(items){
       if (isLoc){
         resetAnswerArea(); markStrip(s, q.ch, null);
         const marks = teams.map((t,k) => ans[k]==null ? "" : `<span style="--c:${t.color}">${t.name}：第 ${ans[k]} 章</span>`).join("");
-        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">答案：馬太福音 ${q.ch}:${q.v}</span>
+        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">答案：%%BOOK%% ${q.ch}:${q.v}</span>
           <span class="legend">答對 100 分，答錯 0 分。</span></div>${marks?`<div class="tmarks">${marks}</div>`:""}
           ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一題":"看總分"}</button></div></div>`;
       } else {
@@ -778,7 +778,7 @@ soloHome();
     : ios ? "<p>用 <b>Safari</b> 開啟，點下方（iPad 在上方）的「分享」按鈕，再選「<b>加入主畫面</b>」。</p>"
     : /SamsungBrowser/i.test(ua) ? "<p>點下方選單（≡），選「<b>新增頁面至</b>」→「<b>主畫面</b>」。</p>"
     : /Android/i.test(ua) ? "<p>點 Chrome 右上角選單（⋮），選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。</p>"
-    : "<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝馬太福音」。</p>";
+    : "<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝%%BOOK%%」。</p>";
   $("#insthow").innerHTML = how;
   btn.hidden = false;
   btn.onclick = async () => {

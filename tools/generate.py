@@ -1,8 +1,8 @@
 """由知識資料庫自動產生題目（只使用通過驗證的資料）。
 
-用法：python3 tools/generate.py
-輸入：data/knowledge_matthew.json、data/verify_report.json
-輸出：data/questions_matthew.json
+用法：python3 tools/generate.py [--book matthew]
+輸入：books/<key>/knowledge.json、verify_report.json、book.json（分段、事件排序參數）
+輸出：books/<key>/questions.json
 """
 import json
 import os
@@ -10,13 +10,11 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from scripture import load_text, render  # noqa: E402
+from scripture import render  # noqa: E402
+from books import get_book  # noqa: E402
 
-SECTIONS = [  # 規格 3.3 關卡結構
-    (1, 4, "降生與預備"), (5, 7, "登山寶訓"), (8, 10, "神蹟與差遣"),
-    (11, 13, "反對與天國比喻"), (14, 18, "門徒的訓練"),
-    (19, 25, "往耶路撒冷"), (26, 28, "受難與復活"),
-]
+BOOK = None      # 由 main() 依 --book 設定
+SECTIONS = []    # 關卡分段：取自 books/<key>/book.json（規格 v2.0 3.3、附錄）
 # 經文定位計分：依與正確章節的距離
 LOCATE_SCORING = {"0": 100, "else": 0}   # 答對 100、答錯 0（D-038；原為差一章 60、差兩章 30）
 
@@ -40,11 +38,15 @@ def section_of(ch):
 
 
 def main():
-    kb = json.load(open("data/knowledge_matthew.json", encoding="utf-8"))
-    rep = json.load(open("data/verify_report.json", encoding="utf-8"))
+    global BOOK, SECTIONS
+    BOOK = get_book(description="由知識資料庫產生題目")
+    SECTIONS[:] = BOOK.sections
+    oc = BOOK.cfg["order"]
+    kb = BOOK.load("knowledge.json")
+    rep = BOOK.load("verify_report.json")
     ok = {x["id"]: x for x in rep["results"] if x["passed"]}
     recs = [r for r in kb["records"] if r["id"] in ok]
-    text = load_text()
+    text = BOOK.text()
     # 所有經文字句由程式從原文取出：模板一律在此展開
     for r in recs:
         for f in ("title", "note", "note_ext"):
@@ -73,7 +75,7 @@ def main():
 
     # 事件排序：每組 5 個不同章節的事件
     events = [r for r in recs if r["type"] == "event"]
-    rng = random.Random(20261207)
+    rng = random.Random(oc["seed"])
     order = []
     # 全書組：每組從不同關卡抽事件，確保涵蓋全書
     by_sec = {}
@@ -81,8 +83,8 @@ def main():
         by_sec.setdefault(section_of(e["ref"][0])[0], []).append(e)
     for s in by_sec.values():
         rng.shuffle(s)
-    for n in range(8):
-        secs = rng.sample(sorted(by_sec), 5)
+    for n in range(oc["full_groups"]):
+        secs = rng.sample(sorted(by_sec), oc["full_cards"])
         pick = []
         for s in secs:
             cands = [e for e in by_sec[s] if e["ref"][0] not in {p["ref"][0] for p in pick}]
@@ -99,8 +101,8 @@ def main():
         uniq = {}
         for e in sorted(evs, key=lambda e: (e["ref"][0], e["ref"][1])):
             uniq.setdefault(e["ref"][0], e)
-        if len(uniq) >= 4:
-            pick = list(uniq.values())[:5]
+        if len(uniq) >= oc["section_min_chapters"]:
+            pick = list(uniq.values())[:oc["section_cards"]]
             order.append({
                 "qid": f"ORD-S{s}", "game": "order", "scope": SECTIONS[s - 1][2],
                 "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
@@ -123,7 +125,7 @@ def main():
            "locate_scoring": LOCATE_SCORING, "sections": SECTIONS,
            "locate": locate, "order": order, "who": who,
            "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"}
-    json.dump(out, open("data/questions_matthew.json", "w", encoding="utf-8"),
+    json.dump(out, open(BOOK.path("questions.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"經文定位 {len(locate)} 題；事件排序 {len(order)} 組；猜人物 {len(who)} 題（第二階段用）")
 

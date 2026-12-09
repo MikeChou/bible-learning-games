@@ -12,6 +12,7 @@ with sync_playwright() as p:
         pg.screenshot(path=f"tests/out/sim_{sys.argv[2]}_{name}.png")
         if sys.argv[2]=="new":
             pg.click("#go"); pg.wait_for_timeout(300)
-            print(" team select color", pg.eval_on_selector(".team select","e=>getComputedStyle(e).webkitTextFillColor"))
+            # D-034 起帶領者改為畫面上輪流作答，已無各組答案選單；改查作答畫面的按鈕文字顏色
+            print(" play button color", pg.eval_on_selector("#ok","e=>getComputedStyle(e).webkitTextFillColor"), "errs", errs)
             pg.screenshot(path=f"tests/out/sim_new_{name}_play.png")
     b.close()

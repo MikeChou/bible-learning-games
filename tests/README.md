@@ -6,8 +6,8 @@
 | 腳本 | 測什麼 |
 |---|---|
 | t_setup.py | 帶領者設定頁各欄位可點、可改（手機 390px／桌面 1200px） |
-| t_avail.py | 帶領者範圍選單：兩種玩法 × 全書＋7 段的可用題數與「開始」狀態 |
-| t_sim.py `<路徑> new` | 模擬瀏覽器預設白色欄位文字（深色系統主題），檢查欄位文字仍為深色（D-030） |
+| t_avail.py | 帶領者範圍選單：兩種玩法 × 全書＋各段的可用題數與「開始」狀態；停用的段落（D-033）只列出不選 |
+| t_sim.py `<路徑> new` | 模擬瀏覽器預設白色欄位文字（深色系統主題），檢查欄位文字仍為深色（D-030）；作答畫面按鈕可讀 |
 | t_turn.py | 帶領者輪流作答（D-034）：作答遮住、公布後算分與鎖定、每題換組先答、時間到自動送出、未動卡片＝沒有作答、範圍題數不足提示 |
 | t_shots.py | 帶領者畫面截圖、橫向溢出、JS 錯誤 |
 | t_look.py | 主要畫面截圖（首頁、範圍、答對／答錯、帶領者）＋計分：答對 100、答錯 0（D-038） |
@@ -16,5 +16,6 @@
 | t_pwa.py `<web 資料夾>` | PWA（D-042）：manifest 無錯誤、可安裝、Service Worker 控制頁面、離線重新載入仍可玩、框架內（claude.ai 試玩頁）不啟用 |
 | t_pwa_ios.py `<web 資料夾>` | iPhone 瀏覽器：「安裝」按鈕顯示加入主畫面說明 |
 
-PWA 相關檔案：web/manifest.webmanifest、web/icons/（tools/make_icons.py 產生）、web/sw.js（tools/build_web.py 由 web/sw.template.js 產生，版本＝網頁與圖示雜湊）。
+PWA 相關檔案：原始檔在 books/<key>/pwa/（manifest.webmanifest、icons/，圖示由 tools/make_icons.py 產生）；tools/build_web.py 複製到輸出位置，並由 web/sw.template.js 產生 sw.js（版本＝網頁與圖示雜湊）。
 | t_pwa_ua.py `<web 資料夾>` | 各瀏覽器（Android Chrome、LINE 內建瀏覽器、Samsung、iPhone Safari、電腦）都顯示「安裝」按鈕與對應說明 |
+| t_multibook.py | 多卷引擎（規格 v2.0）：建立臨時「測試卷」（馬太福音 1–9 章、3 段、前綴 zz），檢查網頁不寫死馬太福音、章節條格數與段數、馬太福音輸出不受影響，以及兩卷 Service Worker 範圍、本機紀錄、離線快取互不干擾；結束後自動刪除測試卷 |
