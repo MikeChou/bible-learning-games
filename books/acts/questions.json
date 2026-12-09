@@ -637,7 +637,7 @@
    "qid": "LOC-E37",
    "game": "locate",
    "source": "E37",
-   "prompt": "斷定自己不配得永生，我們就轉向外邦人去。",
+   "prompt": "只因你們棄絕這道，斷定自己不配得永生",
    "internal_title": "保羅巴拿巴轉向外邦人",
    "answer_chapter": 13,
    "ref": "13:46",
@@ -712,14 +712,14 @@
    "qid": "LOC-E42",
    "game": "locate",
    "source": "E42",
-   "prompt": "他們被眾人所託、蒙神之恩、要辦現在所做之工，就是在這地方。",
-   "internal_title": "回到安提阿述說",
+   "prompt": "二人在各教會中選立了長老，又禁食禱告",
+   "internal_title": "回程堅固各地教會",
    "answer_chapter": 14,
-   "ref": "14:26",
+   "ref": "14:23",
    "section": 3,
    "section_name": "宣教啟程",
    "difficulty": 3,
-   "explanation": "旅程結束，二人回到當初差派他們的安提阿，向教會述說經過（14:26-28）。",
+   "explanation": "回程再經過路司得、以哥念和彼西底的安提阿，堅固門徒（14:21-23）；之後才回到當初差派他們的安提阿（14:26-27）。",
    "explanation_ext": "",
    "confusable": []
   },
@@ -1564,7 +1564,7 @@
     },
     {
      "source": "E37",
-     "card": "斷定自己不配得永生，我們就轉向外邦人去。",
+     "card": "只因你們棄絕這道，斷定自己不配得永生",
      "internal_title": "保羅巴拿巴轉向外邦人",
      "ref": "13:46"
     },
@@ -1640,9 +1640,9 @@
     },
     {
      "source": "E42",
-     "card": "他們被眾人所託、蒙神之恩、要辦現在所做之工，就是在這地方。",
-     "internal_title": "回到安提阿述說",
-     "ref": "14:26"
+     "card": "二人在各教會中選立了長老，又禁食禱告",
+     "internal_title": "回程堅固各地教會",
+     "ref": "14:23"
     },
     {
      "source": "E57",
