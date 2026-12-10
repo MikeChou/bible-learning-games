@@ -89,3 +89,15 @@ scrollmapper/bible_databases 本身以 MIT License 釋出，其版權聲明如�
 - App 圖示（books/*/pwa/icons/、web/**/icons/）中的文字以 Noto Serif CJK TC／Noto Sans CJK TC
   繪製成圖片，由 tools/make_icons.py 產生；本 repo 不含字型檔。
 授權：SIL Open Font License 1.1（https://openfontlicense.org）。
+
+==============================================================================
+6. 英文經文 English scripture — Berean Standard Bible (BSB), CC0
+   範圍：books/*/bsb.json 及由其取出、內嵌於各卷網頁的英文經文（需-003，D-081）
+==============================================================================
+
+英文經文取自 scrollmapper/bible_databases（https://github.com/scrollmapper/bible_databases），
+固定版本 commit 59b18c5af5845728c275d5b7178ad0d024172b1f，檔案 formats/json/BSB.json；
+由 tools/extract_book.py --translation bsb 下載、核對 Git blob SHA-1 後取出，文字不做任何改動。
+該版本中 sources/en/BSB/README.md 標示授權為 Creative Commons CC0（放棄著作權，公眾領域）。
+scrollmapper/bible_databases 本身的 MIT 聲明見第 2 部分。
+英文說明與英文介面文字屬第 3 部分（AI 撰寫、獨立 AI 審核；CC BY 4.0）；英文介面文字所在的程式屬第 1 部分。

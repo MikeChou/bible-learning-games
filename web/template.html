@@ -47,6 +47,14 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .cell.correct{background:var(--hit);border-color:var(--hit);color:#fff;font-weight:600}
 .cell.picked{box-shadow:0 0 0 3px var(--ink) inset;background:color-mix(in srgb,var(--c) 40%,#fff)}
 .cell.picked.correct{box-shadow:0 0 0 3px #fff inset;background:var(--hit)}
+/* 顯示語言切換與英文（需-003 第二期，D-081） */
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);margin:0 0 14px}
+.langs button{border:0;background:none;padding:4px 14px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+.langs button[aria-pressed=true]{background:var(--accent);color:#fff}
+.frag.en::before{content:"“"}.frag.en::after{content:"”"}
+.frag.sub{font-size:calc(var(--fs-frag)*.62);color:var(--muted);margin-top:-18px}
+.en2{display:block;font-size:.92em;color:var(--muted);margin-top:3px}
+.ctx.en2{margin-top:10px;font-size:1em}
 .cell .m{position:absolute;left:3px;right:3px;bottom:3px;height:4px;border-radius:2px;background:var(--c);opacity:var(--o,0)}
 /* 章數多（超過 STRIP_ONE_ROW 章，例：創世記 50 章）：每列 10 章、多列，段名改為圖例（需-001，D-079） */
 .strip.multi{grid-template-columns:repeat(10,minmax(0,1fr));max-width:640px}
@@ -233,6 +241,156 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
 
+/* ---------- 顯示語言（需-003 第二期，D-081）：中／中英／英；只有有英文資料的書卷顯示切換 ----------
+   zh＝中文；bi＝中英（介面中文，經文中文在上、英文在下）；en＝英文（介面也英文）。設定存 %%PFX%%-ch-lang，預設 zh。
+   英文經文一律是程式從 BSB 取出的原文片段（DATA 的 *_en 欄位）；介面字串集中在 T，之後新增的介面文字一律進字串表（K6）。 */
+const LANG_ON = !!(DATA.name_en && DATA.locate.some(q => q.frag_en));
+let LANG = (() => { if (!LANG_ON) return "zh"; try{ const v = localStorage.getItem("%%PFX%%-ch-lang"); return ["zh","bi","en"].includes(v) ? v : "zh"; }catch(e){ return "zh"; } })();
+const EN = () => LANG === "en";
+const BOOK = () => EN() ? DATA.name_en : "%%BOOK%%";
+const nQ = n => n === 1 ? "1 question" : `${n} questions`, nG = n => n === 1 ? "1 set" : `${n} sets`;
+const T = {
+ zh: {
+  doc_title: () => `${BOOK()}・這是第幾章？`, brand_small: "原文小遊戲", mode_aria: "模式", solo: "個人", leader: "帶領者",
+  sfx_title: "音效開關", sfx_lab: "音效", sfx_aria: on => `音效：${on?"開":"關"}`,
+  bgm_title: "背景音樂（奇異恩典）", bgm_lab: "音樂", bgm_aria: on => `背景音樂：${on?"開":"關"}`,
+  inst_title: "安裝成 App", inst_lab: "安裝", insthelp_aria: "安裝說明", insthelp_head: "加到主畫面，像 App 一樣使用", insthelp_ok: "知道了",
+  lang_aria: "顯示語言",
+  strip_aria: n => `第 1 到 ${n} 章`, cell_aria: ch => `第 ${ch} 章`, cell_title: (ch,n,avg) => `第 ${ch} 章：答過 ${n} 次，平均 ${avg} 分`,
+  note: "說明", note_ext: "說明（經外／詮釋）",
+  whole: "全書", scope_label: (name,a,b,all) => all ? `全書（${BOOK()}第 1–${N} 章）` : `${name}（${BOOK()}第 ${a}–${b} 章）`,
+  g_locate: "這是第幾章？", d_locate: "讀一段經文，點出它在第幾章。答對 100 分，答錯 0 分。",
+  g_order: "事件排序", d_order: "把幾段經文排成在書中出現的先後順序。",
+  g_wrong: "錯題本", d_wrong: "重練上一局沒有答對的題目。答對後會從錯題本移除；重新開一局時會歸零。",
+  n_q: n => `${n} 題`, n_g: n => `${n} 組`,
+  hero_h1: "讀一句，猜一章。", hero_p: () => `${BOOK()}的原文小遊戲。選一種遊戲開始。`,
+  mastery_h: "我的熟練度", mastery_legend: "色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。",
+  about_link: "關於・意見回饋", about: "關於", back: "返回", back_home: "回首頁", back_wrong: "回錯題本",
+  choose_scope: "選擇範圍", ch_range: (a,b) => `第 ${a}–${b} 章`, sep: "，", none_yet: "這個範圍還沒有題目", per_round: k => `，每局抽 ${k} 題`,
+  wl_line: n => `${n} 題沒有答對${n>10?"，每局抽 10 題":""}`, wo_line: n => `${n} 組沒有全對`, scope_pre: "範圍：",
+  answers_after: "答案（出處）要作答後才會顯示。",
+  wrong_empty: "錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡；每次重新開一局都會歸零。",
+  go_locate: "去玩這是第幾章？", wrong_title: name => `錯題本・${name}`,
+  wb_cleared: (k,unitG) => `答對的 ${k} ${unitG?"組":"題"}已從錯題本移除。`, wb_none: "這一局沒有全對的題目，錯題本沒有變。", wb_left: n => `錯題本還剩 ${n} 題。`,
+  quit_ask: "放棄這一局？", quit: "放棄", cont: "繼續", end_round: "結束這一輪",
+  prog_loc: (title,i,n,tot) => `這是第幾章？・${title}・第 ${i} / ${n} 題・${tot} 分`, retry_hint: sc => `錯題本重作・範圍：${sc}`,
+  ask: "這是第幾章？", right: "答對了！", wrong_msg: (ch,ans) => `你選第 ${ch} 章，正確是第 ${ans} 章`,
+  ref: (ch,v) => `出處：${BOOK()} ${ch}:${v}`, next_q: "下一題", see_result: "看結果",
+  prog_loc_end: (title,quit,k,n) => `這是第幾章？・${title}・${quit?`已放棄（答了 ${k} / ${n} 題）`:"結果"}`,
+  pts_of: n => `/ ${n} 分`, you_chose: ch => "你選 "+ch, again: "再玩一局",
+  prog_ord: (title,i,n,tot) => `事件排序・${title}・第 ${i} / ${n} 組・${tot} 分`,
+  order_ask: "把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。",
+  drag: "拖曳", up: "上移", down: "下移", check: "檢查順序", should_be: k => "應在第 "+k+" 位",
+  order_res: (ok,n,all) => `${ok} / ${n} 張放對位置${all?"，全對！":"（每張 20 分）"}`, next_g: "下一組",
+  prog_ord_end: (title,quit,k,n) => `事件排序・${title}・${quit?`已放棄（完成 ${k} / ${n} 組）`:"結果"}`,
+  all_right: "✓ 全對", pts: p => p+" 分",
+  l_h1: "帶全班一起猜。", l_p: "把畫面投影出來。各組輪流在畫面上作答（答完就遮住，別組看不到），全部作答後按「公布答案」一起揭曉、自動算分。",
+  l_game: "玩法", opt_loc: "經文定位（這是第幾章？）", opt_ord: "事件排序", l_scope: "範圍", l_count: "題數", l_teams: "組數", l_timer: "計時",
+  on: " 開啟", per_q: "，每題", secs: " 秒", start: "開始",
+  opt_range: (a,b,cnt) => `（第 ${a}–${b} 章，${cnt}）`, no_q: "沒有題目",
+  avail: s => `這個範圍有 ${s}可用。`, avail_half: (k,c) => `每局最多出這個範圍的一半（${k} 題），題數設定 ${c}，這一輪會出 ${k} 題。`,
+  avail_less: (c,s) => `題數設定 ${c}，這一輪只會出 ${s}。`,
+  team: k => `第 ${k} 組`, l_head: (i,n,isLoc,name,a,b) => `第 ${i} / ${n} ${isLoc?"題":"組"}・${name}（第 ${a}–${b} 章）`,
+  secs_left: n => `${n} 秒　`, time_up: "時間到！　", gap: "　",
+  confirm_ch: ch => `確定：第 ${ch} 章`, answering: "<b>作答中…</b>", waiting: "等待作答", no_answer: "沒有作答", answered: "已作答 ✓（答案遮住）",
+  all_done: "各組都作答完了<small>按「公布答案」一起揭曉、自動算分</small>", reveal: "公布答案",
+  turn: (name,isLoc) => `輪到 ${name} 作答<small>${isLoc ? "點選章數，再按確定。答案會遮住，別組看不到。" : "排好順序後按確定。答案會遮住，下一組會看到重新打亂的卡片。"}</small>`,
+  pick_first: "請先點選章數", confirm_order: "確定這個順序", skip: "這組不作答", reveal_now: "直接公布答案",
+  ans_ch: a => `答：<b>第 ${a} 章</b>`, ans_seq: (sq,ok,n) => `答：<b>${sq}</b>（放對 ${ok}／${n} 張）`, mark: (name,a) => `${name}：第 ${a} 章`,
+  answer_ref: (ch,v) => `答案：${BOOK()} ${ch}:${v}`, loc_rule: "答對 100 分，答錯 0 分。", see_total: "看總分",
+  correct_order: sq => `正確順序：${sq}`, ord_rule: "每張放對位置 20 分，全對 100 分。",
+  round_over: "這一輪結束", tie: w => w.join("、")+" 同分最高", top: w => w+" 得分最高", again_round: "再來一輪",
+  how_inapp: "<p>你現在是在 LINE、Facebook 等 App 裡開啟網頁，這裡無法安裝。請點右上角選單，選「用預設瀏覽器開啟」（或「在 Chrome／Safari 中開啟」），再按一次「安裝」。</p>",
+  how_ios: "<p>用 <b>Safari</b> 開啟，點下方（iPad 在上方）的「分享」按鈕，再選「<b>加入主畫面</b>」。</p>",
+  how_samsung: "<p>點下方選單（≡），選「<b>新增頁面至</b>」→「<b>主畫面</b>」。</p>",
+  how_android: "<p>點 Chrome 右上角選單（⋮），選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。</p>",
+  how_pc: () => `<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝${"%%BOOK%%"}」。</p>`,
+ },
+ en: {
+  doc_title: () => `${BOOK()} · Which Chapter?`, brand_small: "Scripture Game", mode_aria: "Mode", solo: "Solo", leader: "Leader",
+  sfx_title: "Sound effects", sfx_lab: "Sound", sfx_aria: on => `Sound effects: ${on?"on":"off"}`,
+  bgm_title: "Background music (Amazing Grace)", bgm_lab: "Music", bgm_aria: on => `Background music: ${on?"on":"off"}`,
+  inst_title: "Install as an app", inst_lab: "Install", insthelp_aria: "How to install", insthelp_head: "Add it to your home screen and use it like an app", insthelp_ok: "Got it",
+  lang_aria: "Display language",
+  strip_aria: n => `Chapters 1 to ${n}`, cell_aria: ch => `Chapter ${ch}`, cell_title: (ch,n,avg) => `Chapter ${ch}: answered ${n} ${n===1?"time":"times"}, average ${avg} points`,
+  note: "Note", note_ext: "Note (beyond the text / interpretation)",
+  whole: "Whole book", scope_label: (name,a,b,all) => `${name} (${BOOK()} ${a}–${b})`,
+  g_locate: "Which Chapter?", d_locate: "Read a passage and tap the chapter it comes from. Right: 100 points; wrong: 0.",
+  g_order: "Put in Order", d_order: "Arrange passages in the order they appear in the book.",
+  g_wrong: "Review", d_wrong: "Retry what you missed last round. Correct answers leave the list; it resets when you start a new round.",
+  n_q: nQ, n_g: nG,
+  hero_h1: "Read a line, guess the chapter.", hero_p: () => `A scripture game for ${BOOK()}. Pick a game to start.`,
+  mastery_h: "My mastery", mastery_legend: "The darker the bar, the better you know that chapter. Records stay in this device’s browser only.",
+  about_link: "About · Feedback", about: "About", back: "Back", back_home: "Home", back_wrong: "Back to Review",
+  choose_scope: "Choose a range", ch_range: (a,b) => `Chapters ${a}–${b}`, sep: ", ", none_yet: "no questions in this range yet", per_round: k => `; ${k} per round`,
+  wl_line: n => `${n} missed${n>10?"; 10 per round":""}`, wo_line: n => `${n} not fully correct`, scope_pre: "Range: ",
+  answers_after: "Answers (references) appear after you answer.",
+  wrong_empty: "Your review list is empty. Questions you miss in “Which Chapter?” or “Put in Order” are collected here; the list resets each time you start a new round.",
+  go_locate: "Play Which Chapter?", wrong_title: name => `Review · ${name}`,
+  wb_cleared: (k,unitG) => `${unitG?nG(k):nQ(k)} answered correctly ${k===1?"was":"were"} removed from Review. `, wb_none: "Nothing was fully correct this round, so Review is unchanged. ", wb_left: n => `${nQ(n)} left in Review.`,
+  quit_ask: "Quit this round?", quit: "Quit", cont: "Continue", end_round: "End round",
+  prog_loc: (title,i,n,tot) => `Which Chapter? · ${title} · ${i} / ${n} · ${tot} pts`, retry_hint: sc => `Review retry · Range: ${sc}`,
+  ask: "Which chapter is this?", right: "Correct!", wrong_msg: (ch,ans) => `You chose chapter ${ch}; the answer is chapter ${ans}`,
+  ref: (ch,v) => `Reference: ${BOOK()} ${ch}:${v}`, next_q: "Next", see_result: "See results",
+  prog_loc_end: (title,quit,k,n) => `Which Chapter? · ${title} · ${quit?`Quit (answered ${k} / ${n})`:"Results"}`,
+  pts_of: n => `/ ${n} pts`, you_chose: ch => "You: "+ch, again: "Play again",
+  prog_ord: (title,i,n,tot) => `Put in Order · ${title} · set ${i} / ${n} · ${tot} pts`,
+  order_ask: "Put these passages in the order they appear in the book (earliest at the top). Drag the handle on the left, or use ▲▼.",
+  drag: "Drag", up: "Move up", down: "Move down", check: "Check order", should_be: k => "should be #"+k,
+  order_res: (ok,n,all) => `${ok} / ${n} cards in the right place${all?" — all correct!":" (20 points each)"}`, next_g: "Next set",
+  prog_ord_end: (title,quit,k,n) => `Put in Order · ${title} · ${quit?`Quit (${k} / ${n} sets done)`:"Results"}`,
+  all_right: "✓ All correct", pts: p => p+" pts",
+  l_h1: "Play together as a group.", l_p: "Project the screen. Teams take turns answering on screen (each answer is hidden from the other teams). When everyone has answered, press “Reveal” to show the answers and score automatically.",
+  l_game: "Game", opt_loc: "Which Chapter?", opt_ord: "Put in Order", l_scope: "Range", l_count: "Questions", l_teams: "Teams", l_timer: "Timer",
+  on: " On", per_q: ", ", secs: " seconds each", start: "Start",
+  opt_range: (a,b,cnt) => ` (Ch. ${a}–${b}, ${cnt})`, no_q: "no questions",
+  avail: s => `${s[0].toUpperCase()+s.slice(1)} available in this range. `, avail_half: (k,c) => `Each round uses at most half of this range (${k}); you set ${c}, so this round has ${k}.`,
+  avail_less: (c,s) => `You set ${c}; this round will have only ${s}.`,
+  team: k => `Team ${k}`, l_head: (i,n,isLoc,name,a,b) => `${isLoc?"Question":"Set"} ${i} / ${n} · ${name} (Ch. ${a}–${b})`,
+  secs_left: n => `${n} s\u2003`, time_up: "Time’s up!\u2003", gap: "\u2003",
+  confirm_ch: ch => `Confirm: chapter ${ch}`, answering: "<b>Answering…</b>", waiting: "Waiting", no_answer: "No answer", answered: "Answered ✓ (hidden)",
+  all_done: "All teams have answered<small>Press “Reveal” to show the answers and score</small>", reveal: "Reveal",
+  turn: (name,isLoc) => `${name}’s turn<small>${isLoc ? "Tap a chapter, then Confirm. The answer stays hidden from other teams." : "Arrange the cards, then Confirm. The answer stays hidden; the next team sees reshuffled cards."}</small>`,
+  pick_first: "Tap a chapter first", confirm_order: "Confirm this order", skip: "Skip this team", reveal_now: "Reveal now",
+  ans_ch: a => `Answer: <b>chapter ${a}</b>`, ans_seq: (sq,ok,n) => `Answer: <b>${sq}</b> (${ok}/${n} in place)`, mark: (name,a) => `${name}: ch. ${a}`,
+  answer_ref: (ch,v) => `Answer: ${BOOK()} ${ch}:${v}`, loc_rule: "Right: 100 points; wrong: 0.", see_total: "See totals",
+  correct_order: sq => `Correct order: ${sq}`, ord_rule: "20 points per card in the right place; 100 for all correct.",
+  round_over: "Round over", tie: w => w.join(", ")+" tie for the top score", top: w => w+" has the top score", again_round: "Play another round",
+  how_inapp: "<p>You opened this page inside an app such as LINE or Facebook, where it can’t be installed. Open the menu at the top right, choose “Open in browser” (or “Open in Chrome / Safari”), then tap “Install” again.</p>",
+  how_ios: "<p>Open in <b>Safari</b>, tap the “Share” button at the bottom (top on iPad), then choose “<b>Add to Home Screen</b>”.</p>",
+  how_samsung: "<p>Tap the menu (≡) at the bottom, then choose “<b>Add page to</b>” → “<b>Home screen</b>”.</p>",
+  how_android: "<p>Tap Chrome’s menu (⋮) at the top right, then choose “<b>Install app</b>” or “<b>Add to Home screen</b>”.</p>",
+  how_pc: () => `<p>Chrome / Edge on a computer: click the “Install” icon at the right of the address bar, or choose “Install ${BOOK()}” in the menu.</p>`,
+ },
+};
+const t = (k, ...a) => { const v = T[EN() ? "en" : "zh"][k] ?? T.zh[k]; return typeof v === "function" ? v(...a) : v; };
+const secName = i => EN() && DATA.sections_en ? DATA.sections_en[i] : DATA.sections[i][2];   // i 從 0 起
+/* 中英、英模式只出有英文的題目 */
+const LOC = () => LANG === "zh" ? DATA.locate : DATA.locate.filter(q => q.frag_en);
+const ORD = () => LANG === "zh" ? DATA.order : DATA.order.filter(o => o.cards.every(c => c.frag_en));
+/* 題目片段：中＝中文；英＝英文（加 “ ”）；中英＝中文在上、英文在下 */
+function fragP(q){
+  if (LANG === "zh") return `<p class="frag">${esc(q.frag)}</p>`;
+  if (LANG === "en") return `<p class="frag en" lang="en">${esc(q.frag_en)}</p>`;
+  return `<p class="frag">${esc(q.frag)}</p><p class="frag en sub" lang="en">${esc(q.frag_en)}</p>`;
+}
+/* 清單、排序卡片裡的片段 */
+const fragI = x => LANG === "zh" ? esc(x.frag) : LANG === "en" ? `<span lang="en">${esc(x.frag_en)}</span>` : `${esc(x.frag)}<span class="en2" lang="en">${esc(x.frag_en)}</span>`;
+/* 出處的節：英文模式用英文片段所在的節 */
+const vOf = x => EN() && x.v_en ? x.v_en : x.v;
+function langBar(){
+  if (!LANG_ON) return "";
+  return `<div class="langs" role="group" aria-label="${t("lang_aria")}">${[["zh","中"],["bi","中英"],["en","EN"]].map(([k,l]) =>
+    `<button data-lang="${k}" aria-pressed="${LANG===k}"${k==="en"?' lang="en"':""}>${l}</button>`).join("")}</div>`;
+}
+function bindLang(rerender){
+  app.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
+    if (b.dataset.lang === LANG) return;
+    LANG = b.dataset.lang; try{ localStorage.setItem("%%PFX%%-ch-lang", LANG); }catch(e){}
+    track("lang/" + LANG); applyStatic(); rerender();
+  });
+}
+
 /* ---------- 匿名使用統計（GoatCounter，站名 mikechou；共用/上線管理規範 v1.0 第 6 節） ----------
    只在正式網址載入（本機檔案、claude.ai 試玩頁不送出）；不用 cookie、不記個人身分、分數或作答內容。
    被擋或離線時 track() 什麼都不做，不影響遊戲。事件名稱一律加本卷代號前綴 %%GC%%/ */
@@ -372,17 +530,17 @@ function strip({onPick, mastery=false, range=[1,N]}={}){
   const el = document.createElement("div");
   const multi = N > STRIP_ONE_ROW;
   el.className = multi ? "strip multi" : "strip";
-  el.setAttribute("role","group"); el.setAttribute("aria-label","第 1 到 %%N%% 章");
+  el.setAttribute("role","group"); el.setAttribute("aria-label", t("strip_aria", N));
   if (multi){
     const lg = document.createElement("div"); lg.className = "strip-legend";
     DATA.sections.forEach(([a,b,name],i) => {
-      const t = document.createElement("span"); t.className = "lg"; t.style.setProperty("--c", secColor(i+1));
-      t.textContent = `${name} ${a}–${b}`; lg.append(t);
+      const g = document.createElement("span"); g.className = "lg"; g.style.setProperty("--c", secColor(i+1));
+      g.textContent = `${secName(i)} ${a}–${b}`; lg.append(g);
     });
     el.append(lg);
   } else DATA.sections.forEach(([a,b,name],i) => {
     const l = document.createElement("div");
-    l.className = "sec-label"; l.textContent = name;
+    l.className = "sec-label"; l.textContent = secName(i);
     l.style.gridColumn = `${a} / ${b+1}`; l.style.setProperty("--c", secColor(i+1));
     el.append(l);
   });
@@ -390,13 +548,13 @@ function strip({onPick, mastery=false, range=[1,N]}={}){
     const b = document.createElement("button");
     b.className = "cell"; b.dataset.ch = ch; b.textContent = ch;
     b.style.setProperty("--c", secColor(secOf(ch)));
-    b.setAttribute("aria-label", `第 ${ch} 章`);
+    b.setAttribute("aria-label", t("cell_aria", ch));
     if (ch<range[0] || ch>range[1]) b.classList.add("dim");
     if (mastery){
       const s = rec.seen[ch]; b.disabled = true;
       const m = document.createElement("span"); m.className="m";
       if (s){ m.style.setProperty("--o", (0.25 + 0.75*s.sum/(s.n*100)).toFixed(2));
-        b.title = `第 ${ch} 章：答過 ${s.n} 次，平均 ${Math.round(s.sum/s.n)} 分`; }
+        b.title = t("cell_title", ch, s.n, Math.round(s.sum/s.n)); }
       b.append(m);
     } else if (onPick) b.onclick = () => onPick(ch);
     el.append(b);
@@ -413,60 +571,70 @@ function markStrip(el, correct, picked){
 }
 
 /* ---------- 揭曉：出處、前後文、說明 ---------- */
-function revealHTML(q){
-  const ctx = q.ctx.map(x => {
-    if (x.v !== q.v) return `<p class="other"><sup>${x.v}</sup>${esc(x.t)}</p>`;
-    const [a,b] = q.hl;
+function ctxHTML(ctx, v, hl){
+  return ctx.map(x => {
+    if (x.v !== v) return `<p class="other"><sup>${x.v}</sup>${esc(x.t)}</p>`;
+    const [a,b] = hl;
     return `<p><sup>${x.v}</sup>${esc(x.t.slice(0,a))}<mark>${esc(x.t.slice(a,b))}</mark>${esc(x.t.slice(b))}</p>`;
   }).join("");
+}
+function revealHTML(q){
+  const box = (label, zh, en) => zh || en ? `<div class="note"><b>${label}</b>${esc(zh||"")}${en ? (zh ? `<span class="en2" lang="en">${esc(en)}</span>` : `<span lang="en">${esc(en)}</span>`) : ""}</div>` : "";
+  if (LANG === "en")
+    return `<div class="ctx" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en)}</div>${box(t("note"), "", q.note_en)}${box(t("note_ext"), "", q.ext_en)}`;
+  if (LANG === "bi")
+    return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl)}</div><div class="ctx en2" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en)}</div>${box(t("note"), q.note, q.note_en)}${box(t("note_ext"), q.ext, q.ext_en)}`;
   const note = q.note ? `<div class="note"><b>說明</b>${esc(q.note)}</div>` : "";
   const ext = q.ext ? `<div class="note"><b>說明（經外／詮釋）</b>${esc(q.ext)}</div>` : "";
-  return `<div class="ctx">${ctx}</div>${note}${ext}`;
+  return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl)}</div>${note}${ext}`;
 }
 
 /* ======================= 個人模式：三種遊戲 ======================= */
 /* 範圍：全書或某一段。以後加「主題」時，在 SCOPES 加上帶 filter 的項目即可。 */
 const SCOPES = [{ key:"all", name:"全書", range:[1,N], color:"var(--ink)" }]
-  .concat(DATA.sections.map(([a,b,name],i) => ({ key:"s"+(i+1), name, range:[a,b], color:secColor(i+1) })));
+  .concat(DATA.sections.map(([a,b,name],i) => ({ key:"s"+(i+1), i, name, range:[a,b], color:secColor(i+1) })));
+const scName = sc => sc.key==="all" ? t("whole") : secName(sc.i);
 /* 錯題本：取出該遊戲上一局的範圍；舊紀錄沒有範圍時視為全書 */
 const wrongScopeOf = game => SCOPES.find(x => x.key===(rec.wrongScope||{})[game]) || SCOPES[0];
-const scopeLabel = sc => sc.key==="all" ? "全書（%%BOOK%%第 1–%%N%% 章）" : `${sc.name}（%%BOOK%%第 ${sc.range[0]}–${sc.range[1]} 章）`;
+const scopeLabel = sc => t("scope_label", scName(sc), sc.range[0], sc.range[1], sc.key==="all");
 const inScope = (sc, ch) => ch>=sc.range[0] && ch<=sc.range[1];
-const locateIn = sc => DATA.locate.filter(q => inScope(sc, q.ch));
-const orderIn = sc => DATA.order.filter(o => o.cards.every(c => inScope(sc, c.ch)));
-const wrongLocate = () => DATA.locate.filter(q => rec.wrong.includes(q.id));
-const wrongOrder = () => DATA.order.filter(o => rec.wrongOrder.includes(o.id));
+const locateIn = sc => LOC().filter(q => inScope(sc, q.ch));
+const orderIn = sc => ORD().filter(o => o.cards.every(c => inScope(sc, c.ch)));
+const wrongLocate = () => LOC().filter(q => rec.wrong.includes(q.id));
+const wrongOrder = () => ORD().filter(o => rec.wrongOrder.includes(o.id));
 
-const GAMES = {
-  locate: { name:"這是第幾章？", desc:"讀一段經文，點出它在第幾章。答對 100 分，答錯 0 分。", count:() => `${DATA.locate.length} 題` },
-  order:  { name:"事件排序", desc:"把幾段經文排成在書中出現的先後順序。", count:() => `${DATA.order.length} 組` },
-  wrong:  { name:"錯題本", desc:"重練上一局沒有答對的題目。答對後會從錯題本移除；重新開一局時會歸零。", count:() => `${wrongLocate().length + wrongOrder().length} 題` },
+const GAMES = {   // 名稱與說明隨顯示語言（getter）
+  get locate(){ return { name:t("g_locate"), desc:t("d_locate"), count:() => t("n_q", LOC().length) }; },
+  get order(){ return { name:t("g_order"), desc:t("d_order"), count:() => t("n_g", ORD().length) }; },
+  get wrong(){ return { name:t("g_wrong"), desc:t("d_wrong"), count:() => t("n_q", wrongLocate().length + wrongOrder().length) }; },
 };
 
 function soloHome(){
   load();
   setMode("solo");
   app.innerHTML = `
-    <section class="hero">
-      <h1>讀一句，猜一章。</h1>
-      <p>%%BOOK%%的原文小遊戲。選一種遊戲開始。</p>
+    <section class="hero">${langBar()}
+      <h1>${t("hero_h1")}</h1>
+      <p>${t("hero_p")}</p>
     </section>
     <div class="games">${Object.entries(GAMES).map(([k,g]) => `
       <button class="game" data-g="${k}"><span class="gn">${g.name}</span><span class="gd">${g.desc}</span><span class="gc">${g.count()}</span></button>`).join("")}
     </div>
-    <h2>我的熟練度</h2>
+    <h2>${t("mastery_h")}</h2>
     <div id="mastery"></div>
-    <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>
-    ${FOOT}`;
+    <p class="legend">${t("mastery_legend")}</p>
+    ${FOOT()}`;
   $("#mastery").append(strip({mastery:true}));
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
   $("#about-link").onclick = () => aboutPage(soloHome);
+  bindLang(soloHome);
 }
 
 /* ---------- 關於：意見回饋、使用統計、來源與授權（共用/上線管理規範 v1.0 第 7 節） ---------- */
-const FOOT = `<div class="foot"><button class="link" id="about-link">關於・意見回饋</button></div>`;
+const FOOT = () => `<div class="foot"><button class="link" id="about-link">${t("about_link")}</button></div>`;
 const FEEDBACK = "%%FEEDBACK%%";
 function aboutPage(back){
+  if (EN()) return aboutPageEn(back);
   app.innerHTML = `
     <div class="progress"><span>關於</span><button class="link" id="bk">返回</button></div>
     <section class="about">
@@ -474,14 +642,37 @@ function aboutPage(back){
       ${FEEDBACK ? `<p>發現錯字、說明不妥、操作問題，或有任何建議，歡迎填寫<a id="a-feedback" href="${FEEDBACK}" target="_blank" rel="noopener">意見回饋表單</a>（約 2 分鐘，免登入，題目皆選填）。</p>`
                  : `<p>意見回饋表單準備中。</p>`}
       <h3>使用統計</h3>
-      <p>本網站以 GoatCounter 做匿名使用統計：網頁開啟次數，以及「這是第幾章？」、事件排序、錯題本、帶領者模式開始與完成的次數，和背景音樂被打開的次數。不使用 cookie，不記錄個人身分、分數或作答內容；分數與設定只存在您自己的瀏覽器裡。離線遊玩時不會回報。</p>
+      <p>本網站以 GoatCounter 做匿名使用統計：網頁開啟次數，以及「這是第幾章？」、事件排序、錯題本、帶領者模式開始與完成的次數，和背景音樂被打開的次數${LANG_ON ? "、切換顯示語言（中／中英／英）的次數" : ""}。不使用 cookie，不記錄個人身分、分數或作答內容；分數與設定只存在您自己的瀏覽器裡。離線遊玩時不會回報。</p>
       <h3>來源與授權</h3>
       <p>程式以 MIT 授權公開於 GitHub（github.com/MikeChou/bible-learning-games）；經文、說明文字、音樂與字型依下列各自的授權。</p>
       <ul>
-        <li>經文：和合本（繁體）ChiUn，公版（Public Domain），取自 scrollmapper/bible_databases（固定版本 59b18c5）。遊戲中所有經文都由程式從原文檔取出，只移除斷詞空白，不改寫、不摘要。</li>
+        <li>經文：和合本（繁體）ChiUn，公版（Public Domain），取自 scrollmapper/bible_databases（固定版本 59b18c5）。遊戲中所有經文都由程式從原文檔取出，只移除斷詞空白，不改寫、不摘要。</li>${LANG_ON ? `
+        <li>英文經文：Berean Standard Bible（BSB），CC0（放棄著作權，公眾領域），取自 scrollmapper/bible_databases（固定版本 59b18c5）。英文經文同樣由程式從原文檔取出，不改寫、不摘要；英文說明與介面文字同樣由 AI 撰寫、經獨立 AI 審核。</li>` : ""}
         <li>說明文字與題目設計：由 AI 撰寫、經獨立 AI 審核，非權威解經，僅供參考，以聖經原文為準；依 CC BY 4.0 授權，引用請註明出處。</li>
         <li>背景音樂：聖詩曲調 NEW BRITAIN（1835 年，公版，常配「奇異恩典」歌詞），由程式即時合成，不含錄音。</li>
         <li>字型：網頁文字 Noto Serif TC、App 圖示文字 Noto Serif／Sans CJK TC，皆為 SIL Open Font License 1.1。</li>
+      </ul>
+    </section>`;
+  $("#bk").onclick = back;
+  $("#bk").focus();
+}
+function aboutPageEn(back){
+  app.innerHTML = `
+    <div class="progress"><span>About</span><button class="link" id="bk">Back</button></div>
+    <section class="about" lang="en">
+      <h3>Feedback</h3>
+      ${FEEDBACK ? `<p>Found a typo, an unclear note or a problem using the game, or have a suggestion? Please fill in the <a id="a-feedback" href="${FEEDBACK}" target="_blank" rel="noopener">feedback form</a> (about 2 minutes, no sign-in, every question optional; the form is in Chinese and English).</p>`
+                 : `<p>The feedback form is being prepared.</p>`}
+      <h3>Usage statistics</h3>
+      <p>This site uses GoatCounter for anonymous usage statistics: how often the page is opened; how often “Which Chapter?”, “Put in Order”, Review and Leader mode are started and finished; how often background music is turned on; and how often the display language (Chinese / Chinese + English / English) is switched. No cookies are used, and no personal identity, scores or answers are recorded; your scores and settings stay in your own browser. Nothing is reported while you play offline.</p>
+      <h3>Sources and licenses</h3>
+      <p>The program is open source under the MIT License on GitHub (github.com/MikeChou/bible-learning-games). Scripture, notes, music and fonts follow their own licenses below.</p>
+      <ul>
+        <li>English scripture: Berean Standard Bible (BSB), CC0 (public domain dedication), from scrollmapper/bible_databases (fixed version 59b18c5). All English scripture in the game is taken from the source file by the program, never rewritten or summarized.</li>
+        <li>Chinese scripture: Chinese Union Version (Traditional), ChiUn, public domain, from scrollmapper/bible_databases (fixed version 59b18c5), taken from the source file by the program.</li>
+        <li>Notes, interface text and question design: written by AI and reviewed by an independent AI; not authoritative interpretation, for reference only — the Bible text itself is the standard. Licensed CC BY 4.0; please credit the source when quoting.</li>
+        <li>Background music: the hymn tune NEW BRITAIN (1835, public domain, usually sung to “Amazing Grace”), synthesized by the program; no recordings.</li>
+        <li>Fonts: Noto Serif TC for page text and Noto Serif / Sans CJK TC for the app icon, all under the SIL Open Font License 1.1.</li>
       </ul>
     </section>`;
   $("#bk").onclick = back;
@@ -494,22 +685,22 @@ const soloCount = n => Math.min(10, halfCap(n));
 function scopePick(game){
   const g = GAMES[game];
   const n = sc => game==="locate" ? locateIn(sc).length : orderIn(sc).length;
-  const unit = game==="locate" ? "題" : "組";
+  const cnt = k => t(game==="locate" ? "n_q" : "n_g", k);
   app.innerHTML = `
-    <div class="progress"><span>${g.name}</span><button class="link" id="bk">回首頁</button></div>
-    <h2 style="margin-top:12px">選擇範圍</h2>
+    <div class="progress"><span>${g.name}</span><button class="link" id="bk">${t("back_home")}</button></div>
+    <h2 style="margin-top:12px">${t("choose_scope")}</h2>
     <div class="levels">${SCOPES.map(sc => `
       <button class="level" style="--c:${sc.color}" data-sc="${sc.key}" ${n(sc)?"":"disabled"}>
-        <span class="n">${esc(sc.name)}</span>
-        <span class="r">${sc.key==="all"?"第 1–%%N%% 章":`第 ${sc.range[0]}–${sc.range[1]} 章`}，${n(sc)?`${n(sc)} ${unit}`:"這個範圍還沒有題目"}${game==="locate"&&n(sc)>soloCount(n(sc))?`，每局抽 ${soloCount(n(sc))} 題`:""}</span>
+        <span class="n">${esc(scName(sc))}</span>
+        <span class="r">${t("ch_range", sc.range[0], sc.range[1])}${t("sep")}${n(sc)?cnt(n(sc)):t("none_yet")}${game==="locate"&&n(sc)>soloCount(n(sc))?t("per_round", soloCount(n(sc))):""}</span>
       </button>`).join("")}</div>`;
   $("#bk").onclick = soloHome;
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
     const sc = SCOPES.find(s => s.key===b.dataset.sc);
     resetWrong(game, sc.key);
     track("play/" + game);
-    game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,soloCount(locateIn(sc).length)), sc.name, sc.range)
-                    : playOrder(shuffle(orderIn(sc)), sc.name);
+    game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,soloCount(locateIn(sc).length)), scName(sc), sc.range)
+                    : playOrder(shuffle(orderIn(sc)), scName(sc));
   });
 }
 
@@ -518,38 +709,38 @@ function wrongHome(){
   const wl = wrongLocate(), wo = wrongOrder();
   const sl = wrongScopeOf("locate"), so = wrongScopeOf("order");
   app.innerHTML = `
-    <div class="progress"><span>錯題本</span><button class="link" id="bk">回首頁</button></div>
+    <div class="progress"><span>${t("g_wrong")}</span><button class="link" id="bk">${t("back_home")}</button></div>
     ${wl.length+wo.length ? `
     <div class="levels" style="margin-top:16px">
       <button class="level" style="--c:var(--miss)" data-w="locate" ${wl.length?"":"disabled"}>
-        <span class="n">這是第幾章？</span><span class="r">${wl.length} 題沒有答對${wl.length>10?"，每局抽 10 題":""}</span>
-        ${wl.length?`<span class="r scope">範圍：${esc(scopeLabel(sl))}</span>`:""}</button>
+        <span class="n">${t("g_locate")}</span><span class="r">${t("wl_line", wl.length)}</span>
+        ${wl.length?`<span class="r scope">${t("scope_pre")}${esc(scopeLabel(sl))}</span>`:""}</button>
       <button class="level" style="--c:var(--miss)" data-w="order" ${wo.length?"":"disabled"}>
-        <span class="n">事件排序</span><span class="r">${wo.length} 組沒有全對</span>
-        ${wo.length?`<span class="r scope">範圍：${esc(scopeLabel(so))}</span>`:""}</button>
+        <span class="n">${t("g_order")}</span><span class="r">${t("wo_line", wo.length)}</span>
+        ${wo.length?`<span class="r scope">${t("scope_pre")}${esc(scopeLabel(so))}</span>`:""}</button>
     </div>
-    <p class="legend" style="margin-top:20px">答案（出處）要作答後才會顯示。</p>
-    <ul class="list">${wl.map(q => `<li><span class="f">${esc(q.frag)}</span></li>`).join("")}</ul>`
-    : `<p class="empty">錯題本是空的。玩「這是第幾章？」或「事件排序」時沒答對的題目會收在這裡；每次重新開一局都會歸零。</p>
-       <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
+    <p class="legend" style="margin-top:20px">${t("answers_after")}</p>
+    <ul class="list">${wl.map(q => `<li><span class="f">${fragI(q)}</span></li>`).join("")}</ul>`
+    : `<p class="empty">${t("wrong_empty")}</p>
+       <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">${t("go_locate")}</button></div>`}`;
   $("#bk").onclick = soloHome;
   const go = $("#go"); if (go) go.onclick = () => scopePick("locate");
   app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => (track("play/wrong-" + b.dataset.w), b.dataset.w==="locate")
-    ? playLocate(shuffle(wl).slice(0,10), `錯題本・${sl.name}`, sl.range, wrongHome, scopeLabel(sl))
-    : playOrder(shuffle(wo), `錯題本・${so.name}`, wrongHome, scopeLabel(so)));
+    ? playLocate(shuffle(wl).slice(0,10), t("wrong_title", scName(sl)), sl.range, wrongHome, scopeLabel(sl))
+    : playOrder(shuffle(wo), t("wrong_title", scName(so)), wrongHome, scopeLabel(so)));
 }
 
 /* 錯題本練習結束時，明確顯示移除了幾題、還剩幾題 */
-function wbNote(cleared, unit){
+function wbNote(cleared, unitG){
   const left = wrongCount();
-  return `<p class="legend" style="margin:0 0 12px">${cleared ? `答對的 ${cleared} ${unit}已從錯題本移除。` : "這一局沒有全對的題目，錯題本沒有變。"}錯題本還剩 ${left} 題。</p>`;
+  return `<p class="legend" style="margin:0 0 12px">${cleared ? t("wb_cleared", cleared, unitG) : t("wb_none")}${t("wb_left", left)}</p>`;
 }
 
 /* ---------- 放棄：先確認，避免誤按 ---------- */
-function quitButton(onQuit, label="放棄"){
+function quitButton(onQuit, label=t("quit")){
   const wrap = document.createElement("span"); wrap.className = "quit";
   const ask = () => {
-    wrap.innerHTML = `<span>放棄這一局？</span><button class="link danger" data-y>放棄</button><button class="link" data-n>繼續</button>`;
+    wrap.innerHTML = `<span>${t("quit_ask")}</span><button class="link danger" data-y>${t("quit")}</button><button class="link" data-n>${t("cont")}</button>`;
     wrap.querySelector("[data-y]").onclick = onQuit;
     wrap.querySelector("[data-n]").onclick = idle;
     wrap.querySelector("[data-n]").focus();
@@ -564,10 +755,10 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
     if (i >= qs.length) return summary(false);
     const q = qs[i];
     app.innerHTML = `
-      <div class="progress"><span>這是第幾章？・${esc(title)}・第 ${i+1} / ${qs.length} 題・${total} 分</span><span id="q"></span></div>
-      ${scopeHint?`<p class="hint">錯題本重作・範圍：${esc(scopeHint)}</p>`:""}
-      <p class="frag">${esc(q.frag)}</p>
-      <p class="ask">這是第幾章？</p>
+      <div class="progress"><span>${t("prog_loc", esc(title), i+1, qs.length, total)}</span><span id="q"></span></div>
+      ${scopeHint?`<p class="hint">${t("retry_hint", esc(scopeHint))}</p>`:""}
+      ${fragP(q)}
+      <p class="ask">${t("ask")}</p>
       <div id="s"></div><div id="r"></div>`;
     $("#q").append(quitButton(() => summary(true)));
     const s = strip({range, onPick: ch => {
@@ -575,12 +766,12 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
       total += p; log.push({q, ch, p}); record(q, p); markStrip(s, q.ch, ch);
       sfx.play(p===100 ? "hit" : p>0 ? "near" : "miss");
       const cls = p===100?"hit":p>0?"near":"miss";
-      const msg = d===0 ? "答對了！" : `你選第 ${ch} 章，正確是第 ${q.ch} 章`;
+      const msg = d===0 ? t("right") : t("wrong_msg", ch, q.ch);
       $("#r").innerHTML = `<div class="reveal">
         <div class="verdict"><span class="pts ${cls}">+${p}</span><span>${msg}</span>
-          <span class="ref">出處：%%BOOK%% ${q.ch}:${q.v}</span></div>
+          <span class="ref">${t("ref", q.ch, vOf(q))}</span></div>
         ${revealHTML(q)}
-        <div class="actions"><button class="btn" id="nx">${i+1<qs.length?"下一題":"看結果"}</button></div></div>`;
+        <div class="actions"><button class="btn" id="nx">${i+1<qs.length?t("next_q"):t("see_result")}</button></div></div>`;
       i++; $("#nx").onclick = next; $("#nx").focus();
     }});
     $("#s").append(s);
@@ -588,14 +779,14 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
   const summary = quit => {
     if (!quit) track(back===soloHome ? "finish/locate" : "finish/wrong-locate");
     if (!log.length) return back();
-    app.innerHTML = `<div class="progress"><span>這是第幾章？・${esc(title)}・${quit?`已放棄（答了 ${log.length} / ${qs.length} 題）`:"結果"}</span></div>
-      <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
-      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, "題")}
-      <ul class="list">${log.map(x => `<li><span class="f">${esc(x.q.frag)}</span>
-        <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
-      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
+    app.innerHTML = `<div class="progress"><span>${t("prog_loc_end", esc(title), quit, log.length, qs.length)}</span></div>
+      <p class="score">${total} <small>${t("pts_of", log.length*100)}</small></p>
+      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, false)}
+      <ul class="list">${log.map(x => `<li><span class="f">${fragI(x.q)}</span>
+        <span>${x.q.ch}:${vOf(x.q)}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":t("you_chose", x.ch)}</span></li>`).join("")}</ul>
+      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?t("back_home"):t("back_wrong")}</button><button class="btn" id="again">${t("again")}</button></div>`;
     $("#bk").onclick = back;
-    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate", (SCOPES.find(x => x.name===title) || SCOPES[0]).key); track("play/locate"); playLocate(shuffle(qs), title, range); } else wrongHome(); };
+    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate", (SCOPES.find(x => scName(x)===title) || SCOPES[0]).key); track("play/locate"); playLocate(shuffle(qs), title, range); } else wrongHome(); };
   };
   next();
 }
@@ -634,14 +825,14 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
     if (gi >= groups.length) return summary(false);
     const o = groups[gi], idx = shuffledCards(o);
     app.innerHTML = `
-      <div class="progress"><span>事件排序・${esc(title)}・第 ${gi+1} / ${groups.length} 組・${total} 分</span><span id="q"></span></div>
-      ${scopeHint?`<p class="hint">錯題本重作・範圍：${esc(scopeHint)}</p>`:""}
-      <p class="ask" style="margin-top:24px">把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。</p>
+      <div class="progress"><span>${t("prog_ord", esc(title), gi+1, groups.length, total)}</span><span id="q"></span></div>
+      ${scopeHint?`<p class="hint">${t("retry_hint", esc(scopeHint))}</p>`:""}
+      <p class="ask" style="margin-top:24px">${t("order_ask")}</p>
       <ol class="cards" id="L">${idx.map(k => `<li class="ocard" data-k="${k}">
-        <button class="handle" aria-label="拖曳">⠿</button><span class="t">${esc(o.cards[k].frag)}</span>
-        <span class="mv"><button data-mv="up" aria-label="上移">▲</button><button data-mv="dn" aria-label="下移">▼</button></span></li>`).join("")}</ol>
+        <button class="handle" aria-label="${t("drag")}">⠿</button><span class="t">${fragI(o.cards[k])}</span>
+        <span class="mv"><button data-mv="up" aria-label="${t("up")}">▲</button><button data-mv="dn" aria-label="${t("down")}">▼</button></span></li>`).join("")}</ol>
       <div id="r"></div>
-      <div class="actions"><button class="btn" id="ck">檢查順序</button></div>`;
+      <div class="actions"><button class="btn" id="ck">${t("check")}</button></div>`;
     $("#q").append(quitButton(() => summary(true)));
     const L = $("#L"); makeSortable(L);
     $("#ck").onclick = () => {
@@ -650,7 +841,7 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
         const k = +li.dataset.k, c = o.cards[k];
         const good = k === pos; ok += good;
         li.classList.add(good?"ok":"bad");
-        li.querySelector(".mv").outerHTML = `<span class="tag">${c.ch}:${c.v}　${good?"✓":"應在第 "+(k+1)+" 位"}</span>`;
+        li.querySelector(".mv").outerHTML = `<span class="tag">${c.ch}:${vOf(c)}${t("gap")}${good?"✓":t("should_be", k+1)}</span>`;
         li.querySelector(".handle").disabled = true;
       });
       const p = ok===lis.length ? 100 : ok*20;
@@ -662,8 +853,8 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
       store.set(rec);
       $("#r").innerHTML = `<div class="reveal"><div class="verdict">
         <span class="pts ${p===100?"hit":p?"near":"miss"}">+${p}</span>
-        <span>${ok} / ${lis.length} 張放對位置${p===100?"，全對！":"（每張 20 分）"}</span></div></div>`;
-      $("#ck").textContent = gi+1<groups.length ? "下一組" : "看結果";
+        <span>${t("order_res", ok, lis.length, p===100)}</span></div></div>`;
+      $("#ck").textContent = gi+1<groups.length ? t("next_g") : t("see_result");
       $("#ck").onclick = () => { gi++; next(); };
       $("#ck").focus();
     };
@@ -671,12 +862,12 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
   const summary = quit => {
     if (!quit) track(back===soloHome ? "finish/order" : "finish/wrong-order");
     if (!log.length) return back();
-    app.innerHTML = `<div class="progress"><span>事件排序・${esc(title)}・${quit?`已放棄（完成 ${log.length} / ${groups.length} 組）`:"結果"}</span></div>
-      <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
-      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, "組")}
-      <ul class="list">${log.map(x => `<li><span class="f">${esc(x.o.cards[0].frag)} ……</span>
-        <span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓ 全對":x.p+" 分"}</span></li>`).join("")}</ul>
-      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button></div>`;
+    app.innerHTML = `<div class="progress"><span>${t("prog_ord_end", esc(title), quit, log.length, groups.length)}</span></div>
+      <p class="score">${total} <small>${t("pts_of", log.length*100)}</small></p>
+      ${back===soloHome ? "" : wbNote(log.filter(x => x.p===100).length, true)}
+      <ul class="list">${log.map(x => `<li><span class="f">${fragI(x.o.cards[0])} ……</span>
+        <span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?t("all_right"):t("pts", x.p)}</span></li>`).join("")}</ul>
+      <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?t("back_home"):t("back_wrong")}</button></div>`;
     $("#bk").onclick = back;
   };
   next();
@@ -689,47 +880,49 @@ function leaderSetup(){
   setMode("leader");
   const c = leaderCfg;
   app.innerHTML = `
-    <section class="hero"><h1>帶全班一起猜。</h1>
-      <p>把畫面投影出來。各組輪流在畫面上作答（答完就遮住，別組看不到），全部作答後按「公布答案」一起揭曉、自動算分。</p></section>
+    <section class="hero">${langBar()}<h1>${t("l_h1")}</h1>
+      <p>${t("l_p")}</p></section>
     <div class="form">
-      <label>玩法</label>
-      <select id="g"><option value="locate" ${c.game==="locate"?"selected":""}>經文定位（這是第幾章？）</option>
-        <option value="order" ${c.game==="order"?"selected":""}>事件排序</option></select>
-      <label>範圍</label>
+      <label>${t("l_game")}</label>
+      <select id="g"><option value="locate" ${c.game==="locate"?"selected":""}>${t("opt_loc")}</option>
+        <option value="order" ${c.game==="order"?"selected":""}>${t("opt_ord")}</option></select>
+      <label>${t("l_scope")}</label>
       <select id="sc0"></select>
-      <label>題數</label><input id="n" type="number" min="1" max="30" value="${c.count}">
-      <label>組數</label><input id="m" type="number" min="1" max="6" value="${c.teams}">
-      <label>計時</label>
-      <span><label><input id="tm" type="checkbox" ${c.timer?"checked":""}> 開啟</label>，每題
-        <input id="sc" type="number" min="5" max="180" step="5" value="${c.secs}"> 秒</span>
+      <label>${t("l_count")}</label><input id="n" type="number" min="1" max="30" value="${c.count}">
+      <label>${t("l_teams")}</label><input id="m" type="number" min="1" max="6" value="${c.teams}">
+      <label>${t("l_timer")}</label>
+      <span><label><input id="tm" type="checkbox" ${c.timer?"checked":""}>${t("on")}</label>${t("per_q")}
+        <input id="sc" type="number" min="5" max="180" step="5" value="${c.secs}">${t("secs")}</span>
     </div>
     <p class="legend" id="avail"></p>
-    <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">開始</button></div>
-    ${FOOT}`;
+    <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">${t("start")}</button></div>
+    ${FOOT()}`;
   $("#about-link").onclick = () => aboutPage(leaderSetup);
+  bindLang(leaderSetup);
   const read = () => {
     const sc = SCOPES.find(x => x.key===$("#sc0").value) || SCOPES[0];
-    Object.assign(leaderCfg, { scope:sc.key, scopeName:sc.name, from:sc.range[0], to:sc.range[1], game:$("#g").value, count:Math.max(1,+$("#n").value||10),
+    Object.assign(leaderCfg, { scope:sc.key, scopeName:scName(sc), from:sc.range[0], to:sc.range[1], game:$("#g").value, count:Math.max(1,+$("#n").value||10),
       teams:Math.min(6,Math.max(1,+$("#m").value||3)), timer:$("#tm").checked, secs:Math.max(5,+$("#sc").value||30) });
     return pool();
   };
   /* 這一輪實際題數：經文定位不超過範圍題數的一半；事件排序不限 */
   const leaderN = n => Math.min(leaderCfg.count, leaderCfg.game==="locate" ? halfCap(n) : n);
   const pool = () => leaderCfg.game==="locate"
-    ? DATA.locate.filter(q => q.ch>=leaderCfg.from && q.ch<=leaderCfg.to)
-    : DATA.order.filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
+    ? LOC().filter(q => q.ch>=leaderCfg.from && q.ch<=leaderCfg.to)
+    : ORD().filter(o => o.cards.every(c => c.ch>=leaderCfg.from && c.ch<=leaderCfg.to));
   /* 範圍選單依玩法重建：顯示各段可用題數；沒有題目的段落停用，原選擇不可用時改回全書 */
   const fillScopes = () => {
-    const g = $("#g").value, unit = g==="locate" ? "題" : "組", cur = $("#sc0").value || c.scope;
+    const g = $("#g").value, cur = $("#sc0").value || c.scope;
+    const cnt = k => t(g==="locate" ? "n_q" : "n_g", k);
     const n = sc => g==="locate" ? locateIn(sc).length : orderIn(sc).length;
     const ok = SCOPES.some(sc => sc.key===cur && n(sc)) ? cur : "all";
-    $("#sc0").innerHTML = SCOPES.map(sc => `<option value="${sc.key}" ${sc.key===ok?"selected":""} ${n(sc)?"":"disabled"}>${esc(sc.name)}（第 ${sc.range[0]}–${sc.range[1]} 章，${n(sc)?`${n(sc)} ${unit}`:"沒有題目"}）</option>`).join("");
+    $("#sc0").innerHTML = SCOPES.map(sc => `<option value="${sc.key}" ${sc.key===ok?"selected":""} ${n(sc)?"":"disabled"}>${esc(scName(sc))}${t("opt_range", sc.range[0], sc.range[1], n(sc)?cnt(n(sc)):t("no_q"))}</option>`).join("");
   };
   fillScopes();
-  const upd = () => { fillScopes(); const p = read(); const u = leaderCfg.game==="locate"?"題":"組";
+  const upd = () => { fillScopes(); const p = read(); const u = k => t(leaderCfg.game==="locate"?"n_q":"n_g", k);
     const k = leaderN(p.length);
-    $("#avail").textContent = `這個範圍有 ${p.length} ${u}可用。` + (p.length && k < leaderCfg.count
-      ? (leaderCfg.game==="locate" && k < p.length ? `每局最多出這個範圍的一半（${k} 題），題數設定 ${leaderCfg.count}，這一輪會出 ${k} 題。` : `題數設定 ${leaderCfg.count}，這一輪只會出 ${p.length} ${u}。`) : ""); $("#go").disabled = !p.length; };
+    $("#avail").textContent = t("avail", u(p.length)) + (p.length && k < leaderCfg.count
+      ? (leaderCfg.game==="locate" && k < p.length ? t("avail_half", k, leaderCfg.count) : t("avail_less", leaderCfg.count, u(p.length))) : ""); $("#go").disabled = !p.length; };
   app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
   $("#go").onclick = () => { const p = read(); sfx.unlock(); track("play/leader-" + leaderCfg.game); leaderPlay(shuffle(p).slice(0, leaderN(p.length))); };
 }
@@ -737,23 +930,22 @@ function leaderSetup(){
 function leaderPlay(items){
   const c = leaderCfg, L = "ABCDE";
   /* 同一台裝置輪流作答：每題各組依序作答，答案先遮住；公布後一起揭曉並自動算分，之後鎖定。每題每組只記一筆（hist[i]） */
-  const teams = Array.from({length:c.teams}, (_,k) => ({ name:`第 ${k+1} 組`, hist:[], color:secColor(TEAM_COLORS[k]) }));
+  const teams = Array.from({length:c.teams}, (_,k) => ({ name:t("team", k+1), hist:[], color:secColor(TEAM_COLORS[k]) }));
   const total = t => t.hist.reduce((a,b) => a+(b||0), 0);
   let i = 0, tick = null;
-  const unit = c.game==="locate" ? "題" : "組";
-  const head = () => `<div class="progress"><span>第 ${i+1} / ${items.length} ${unit}・${esc(c.scopeName||"全書")}（第 ${c.from}–${c.to} 章）</span>
+  const head = () => `<div class="progress"><span>${t("l_head", i+1, items.length, c.game==="locate", esc(c.scopeName||t("whole")), c.from, c.to)}</span>
     <span><span id="left"></span><span id="q"></span></span></div>${c.timer?'<div class="timer"><i></i></div>':""}`;
   const startTimer = onOut => {
     clearInterval(tick); if (!c.timer) return;
     let left = c.secs; const bar = $(".timer i"), lab = $("#left"), tm = $(".timer");
     tm.style.visibility = ""; tm.classList.remove("out"); bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = "";
-    lab.textContent = `${left} 秒　`;
+    lab.textContent = t("secs_left", left);
     tick = setInterval(() => { if (!bar.isConnected){ clearInterval(tick); return; }   // 已離開這一題（切換模式等）
-      left--; bar.style.width = `${100*Math.max(left,0)/c.secs}%`; lab.textContent = `${Math.max(left,0)} 秒　`;
-      if (left<=0){ clearInterval(tick); tm.classList.add("out"); lab.textContent = "時間到！　"; sfx.play("timeup"); onOut(); } }, 1000);
+      left--; bar.style.width = `${100*Math.max(left,0)/c.secs}%`; lab.textContent = t("secs_left", Math.max(left,0));
+      if (left<=0){ clearInterval(tick); tm.classList.add("out"); lab.textContent = t("time_up"); sfx.play("timeup"); onOut(); } }, 1000);
   };
   const stopTimer = () => { clearInterval(tick); const lab = $("#left"); if (lab) lab.textContent = ""; const tm = $(".timer"); if (tm) tm.style.visibility = "hidden"; };
-  const addQuit = () => $("#q").append(quitButton(() => { clearInterval(tick); final(); }, "結束這一輪"));
+  const addQuit = () => $("#q").append(quitButton(() => { clearInterval(tick); final(); }, t("end_round")));
   const next = () => {
     clearInterval(tick);
     if (i >= items.length){ track("finish/leader-" + c.game); return final(); }
@@ -769,8 +961,8 @@ function leaderPlay(items){
     const calc = a => a==null ? 0 : isLoc ? points(Math.abs(a - q.ch)) : (() => { const ok = a.filter((k,pos) => k===pos).length; return ok===n ? 100 : ok*20; })();
     const seq = a => a.map(k => L[idx.indexOf(k)]).join(" ");
     app.innerHTML = `${head()}
-      ${isLoc ? `<p class="frag">${esc(q.frag)}</p><p class="ask">這是第幾章？</p><div id="s"></div>`
-              : `<p class="ask" style="margin-top:24px">把這些經文排成在書中出現的先後順序（最上面最早）。拖曳左側把手，或用 ▲▼ 移動。</p>
+      ${isLoc ? `${fragP(q)}<p class="ask">${t("ask")}</p><div id="s"></div>`
+              : `<p class="ask" style="margin-top:24px">${t("order_ask")}</p>
                  <ol class="cards" id="L"></ol>`}
       <div id="turn"></div><div id="r"></div>
       <div class="teams">${teams.map((t,k) => `<div class="team" data-k="${k}" style="--c:${t.color}">
@@ -785,15 +977,15 @@ function leaderPlay(items){
         s = strip({range:[c.from,c.to], onPick: ch => {
           if (revealed || cur >= queue.length || ch<c.from || ch>c.to) return;
           picked = ch; s.querySelectorAll(".cell").forEach(x => x.classList.toggle("picked", +x.dataset.ch===ch));
-          const b = $("#ok"); if (b){ b.disabled = false; b.textContent = `確定：第 ${ch} 章`; }
+          const b = $("#ok"); if (b){ b.disabled = false; b.textContent = t("confirm_ch", ch); }
         }});
         s.querySelectorAll(".cell").forEach(x => { const ch = +x.dataset.ch; if (ch<c.from || ch>c.to) x.disabled = true; });
         $("#s").append(s);
       } else {
         list = $("#L");
-        list.innerHTML = idx.map((k,pos) => `<li class="ocard" data-k="${k}"><button class="handle" aria-label="拖曳">⠿</button>
-          <span class="letter">${L[pos]}</span><span class="t">${esc(o.cards[k].frag)}</span>
-          <span class="mv"><button data-mv="up" aria-label="上移">▲</button><button data-mv="dn" aria-label="下移">▼</button></span></li>`).join("");
+        list.innerHTML = idx.map((k,pos) => `<li class="ocard" data-k="${k}"><button class="handle" aria-label="${t("drag")}">⠿</button>
+          <span class="letter">${L[pos]}</span><span class="t">${fragI(o.cards[k])}</span>
+          <span class="mv"><button data-mv="up" aria-label="${t("up")}">▲</button><button data-mv="dn" aria-label="${t("down")}">▼</button></span></li>`).join("");
         if (!list.dataset.sortable){ makeSortable(list); list.dataset.sortable = "1"; }
       }
     };
@@ -801,7 +993,7 @@ function leaderPlay(items){
       app.querySelectorAll(".team").forEach(el => {
         const k = +el.dataset.k, a = ans[k], now = !revealed && queue[cur]===k;
         el.classList.toggle("now", now); el.classList.toggle("done", !revealed && a!==undefined);
-        if (!revealed) el.querySelector(".st").innerHTML = now ? "<b>作答中…</b>" : a===undefined ? "等待作答" : a===null ? "沒有作答" : "已作答 ✓（答案遮住）";
+        if (!revealed) el.querySelector(".st").innerHTML = now ? t("answering") : a===undefined ? t("waiting") : a===null ? t("no_answer") : t("answered");
       });
     };
     const turn = () => {
@@ -811,18 +1003,18 @@ function leaderPlay(items){
         stopTimer();
         if (isLoc) s.querySelectorAll(".cell").forEach(x => x.disabled = true);
         else list.querySelectorAll("button").forEach(b => b.disabled = true);
-        box.innerHTML = `<div class="turn" style="--c:var(--ink)"><div class="who">各組都作答完了<small>按「公布答案」一起揭曉、自動算分</small></div>
-          <button class="btn" id="rv">公布答案</button></div>`;
+        box.innerHTML = `<div class="turn" style="--c:var(--ink)"><div class="who">${t("all_done")}</div>
+          <button class="btn" id="rv">${t("reveal")}</button></div>`;
         $("#rv").onclick = reveal; $("#rv").focus();
         return;
       }
-      const k = queue[cur], t = teams[k];
+      const k = queue[cur], tm = teams[k], tr = t;
       resetAnswerArea();
-      box.innerHTML = `<div class="turn" style="--c:${t.color}">
-        <div class="who">輪到 ${t.name} 作答<small>${isLoc ? "點選章數，再按確定。答案會遮住，別組看不到。" : "排好順序後按確定。答案會遮住，下一組會看到重新打亂的卡片。"}</small></div>
-        <button class="btn" id="ok" ${isLoc?"disabled":""}>${isLoc?"請先點選章數":"確定這個順序"}</button>
-        <button class="link" id="skip">這組不作答</button>
-        <button class="link" id="rvNow">直接公布答案</button></div>`;
+      box.innerHTML = `<div class="turn" style="--c:${tm.color}">
+        <div class="who">${tr("turn", tm.name, isLoc)}</div>
+        <button class="btn" id="ok" ${isLoc?"disabled":""}>${isLoc?tr("pick_first"):tr("confirm_order")}</button>
+        <button class="link" id="skip">${tr("skip")}</button>
+        <button class="link" id="rvNow">${tr("reveal_now")}</button></div>`;
       const submit = a => { ans[k] = a; cur++; turn(); };
       $("#ok").onclick = () => submit(isLoc ? picked : [...list.children].map(li => +li.dataset.k));
       $("#skip").onclick = () => submit(null);
@@ -837,6 +1029,7 @@ function leaderPlay(items){
       if (revealed) return; revealed = true; stopTimer(); sfx.play("reveal");
       $("#turn").innerHTML = "";
       let best = -1;
+      const tr = t;
       teams.forEach((t,k) => {
         const a = ans[k] === undefined ? null : ans[k], pts = calc(a);
         t.hist[i] = pts; best = Math.max(best, pts);
@@ -844,20 +1037,20 @@ function leaderPlay(items){
         el.classList.remove("now","done");
         el.querySelector(".tot").textContent = total(t);
         const g = el.querySelector(".gain"); g.textContent = `+${pts}`; g.className = "gain " + (pts===100?"hit":pts>0?"near":"miss");
-        el.querySelector(".st").innerHTML = a==null ? "沒有作答" : isLoc ? `答：<b>第 ${a} 章</b>` : `答：<b>${seq(a)}</b>（放對 ${a.filter((x,pos)=>x===pos).length}／${n} 張）`;
+        el.querySelector(".st").innerHTML = a==null ? tr("no_answer") : isLoc ? tr("ans_ch", a) : tr("ans_seq", seq(a), a.filter((x,pos)=>x===pos).length, n);
       });
       if (isLoc){
         resetAnswerArea(); markStrip(s, q.ch, null);
-        const marks = teams.map((t,k) => ans[k]==null ? "" : `<span style="--c:${t.color}">${t.name}：第 ${ans[k]} 章</span>`).join("");
-        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">答案：%%BOOK%% ${q.ch}:${q.v}</span>
-          <span class="legend">答對 100 分，答錯 0 分。</span></div>${marks?`<div class="tmarks">${marks}</div>`:""}
-          ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一題":"看總分"}</button></div></div>`;
+        const marks = teams.map((tm,k) => ans[k]==null ? "" : `<span style="--c:${tm.color}">${tr("mark", tm.name, ans[k])}</span>`).join("");
+        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="ref">${tr("answer_ref", q.ch, vOf(q))}</span>
+          <span class="legend">${tr("loc_rule")}</span></div>${marks?`<div class="tmarks">${marks}</div>`:""}
+          ${revealHTML(q)}<div class="actions"><button class="btn" id="nx">${i+1<items.length?tr("next_q"):tr("see_total")}</button></div></div>`;
       } else {
         list.innerHTML = o.cards.map((cd,k) => `<li class="ocard ok"><span class="letter">${L[idx.indexOf(k)]}</span>
-          <span class="t">${esc(cd.frag)}</span><span class="tag">${cd.ch}:${cd.v}</span></li>`).join("");
-        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="pts hit">正確順序：${seq(o.cards.map((_,k)=>k))}</span>
-          <span class="legend">每張放對位置 20 分，全對 100 分。</span></div>
-          <div class="actions"><button class="btn" id="nx">${i+1<items.length?"下一組":"看總分"}</button></div></div>`;
+          <span class="t">${fragI(cd)}</span><span class="tag">${cd.ch}:${vOf(cd)}</span></li>`).join("");
+        $("#r").innerHTML = `<div class="reveal"><div class="verdict"><span class="pts hit">${tr("correct_order", seq(o.cards.map((_,k)=>k)))}</span>
+          <span class="legend">${tr("ord_rule")}</span></div>
+          <div class="actions"><button class="btn" id="nx">${i+1<items.length?tr("next_g"):tr("see_total")}</button></div></div>`;
       }
       setTimeout(() => sfx.play(best===100 ? "hit" : best>0 ? "near" : "miss"), 650);
       $("#nx").onclick = () => { i++; next(); };
@@ -866,10 +1059,10 @@ function leaderPlay(items){
   };
   const final = () => {
     const tots = teams.map(total), top = Math.max(...tots);
-    app.innerHTML = `<section class="hero"><h1>${(() => { const w = teams.filter((t,k)=>tots[k]===top).map(t=>t.name);
-      return top===0 || teams.length===1 ? "這一輪結束" : w.length>1 ? w.join("、")+" 同分最高" : w[0]+" 得分最高"; })()}</h1></section>
-      <div class="teams">${teams.map((t,k) => `<div class="team" style="--c:${t.color}"><div class="nm">${t.name}</div><div class="sc">${tots[k]}</div></div>`).join("")}</div>
-      <div class="actions" style="justify-content:flex-start"><button class="btn" id="again">再來一輪</button></div>`;
+    app.innerHTML = `<section class="hero"><h1>${(() => { const w = teams.filter((tm,k)=>tots[k]===top).map(tm=>tm.name);
+      return top===0 || teams.length===1 ? t("round_over") : w.length>1 ? t("tie", w) : t("top", w[0]); })()}</h1></section>
+      <div class="teams">${teams.map((tm,k) => `<div class="team" style="--c:${tm.color}"><div class="nm">${tm.name}</div><div class="sc">${tots[k]}</div></div>`).join("")}</div>
+      <div class="actions" style="justify-content:flex-start"><button class="btn" id="again">${t("again_round")}</button></div>`;
     if (top > 0) sfx.play("reveal");
     $("#again").onclick = leaderSetup;
   };
@@ -885,17 +1078,38 @@ function setMode(m){
 document.querySelectorAll(".modes button").forEach(b => b.onclick = () => b.dataset.mode==="leader" ? leaderSetup() : soloHome());
 /* 右上角音效開關（所有畫面都看得到） */
 const sfxBtn = $("#sfx");
-const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", `音效：${sfx.on?"開":"關"}`); };
+const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", t("sfx_aria", sfx.on)); };
 sfxShow();
 sfxBtn.onclick = () => { sfx.set(!sfx.on); sfxShow(); if (sfx.on) sfx.play("hit"); };   // 打開時試聽一次
 /* 背景音樂開關（只在個人模式顯示）；上次開著時，第一次點畫面後開始播（瀏覽器規定要先有使用者操作） */
 const bgmBtn = $("#bgm");
-const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", `背景音樂：${bgm.on?"開":"關"}`); };
+const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", t("bgm_aria", bgm.on)); };
 bgmShow();
 bgmBtn.onclick = () => { bgm.set(!bgm.on); bgmShow(); bgm.on ? bgm.start() : bgm.stop(); if (bgm.on) track("bgm/on"); };
 document.addEventListener("pointerdown", () => { bgm.gesture = true; bgm.start(); }, { once: true, capture: true });
 document.addEventListener("visibilitychange", () => document.hidden ? bgm.stop() : bgm.start());
 $("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
+/* 頁首等固定文字隨顯示語言更新（中文時與原本相同） */
+function applyStatic(){
+  const set = (sel, prop, v) => { const el = $(sel); if (el && el[prop] !== v) el[prop] = v; };
+  const attr = (sel, a, v) => { const el = $(sel); if (el && el.getAttribute(a) !== v) el.setAttribute(a, v); };
+  const html = document.documentElement, lang = EN() ? "en" : "zh-Hant";
+  if (html.lang !== lang) html.lang = lang;
+  if (document.title !== t("doc_title")) document.title = t("doc_title");
+  const brand = $("#home"); if (brand.firstChild.nodeValue !== BOOK()) brand.firstChild.nodeValue = BOOK();
+  set("#home small", "textContent", t("brand_small"));
+  attr(".modes", "aria-label", t("mode_aria"));
+  set('.modes [data-mode="solo"]', "textContent", t("solo"));
+  set('.modes [data-mode="leader"]', "textContent", t("leader"));
+  attr("#sfx", "title", t("sfx_title")); set("#sfx .sfxt", "textContent", t("sfx_lab"));
+  attr("#bgm", "title", t("bgm_title")); set("#bgm .sfxt", "textContent", t("bgm_lab"));
+  attr("#inst", "title", t("inst_title")); set("#inst .sfxt", "textContent", t("inst_lab"));
+  attr("#insthelp", "aria-label", t("insthelp_aria")); set("#insthelp b", "textContent", t("insthelp_head")); set("#insthelpx", "textContent", t("insthelp_ok"));
+  sfxShow(); bgmShow();
+  if (typeof setInstallHow === "function") setInstallHow();
+}
+let setInstallHow = null;
+applyStatic();
 soloHome();
 
 /* ---------- PWA（D-042）：只在獨立網頁（GitHub Pages）啟用；claude.ai 試玩頁在框架中，不註冊 ---------- */
@@ -918,12 +1132,9 @@ soloHome();
   const ua = navigator.userAgent;
   const ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
-  const how = inApp ? "<p>你現在是在 LINE、Facebook 等 App 裡開啟網頁，這裡無法安裝。請點右上角選單，選「用預設瀏覽器開啟」（或「在 Chrome／Safari 中開啟」），再按一次「安裝」。</p>"
-    : ios ? "<p>用 <b>Safari</b> 開啟，點下方（iPad 在上方）的「分享」按鈕，再選「<b>加入主畫面</b>」。</p>"
-    : /SamsungBrowser/i.test(ua) ? "<p>點下方選單（≡），選「<b>新增頁面至</b>」→「<b>主畫面</b>」。</p>"
-    : /Android/i.test(ua) ? "<p>點 Chrome 右上角選單（⋮），選「<b>安裝應用程式</b>」或「<b>加到主畫面</b>」。</p>"
-    : "<p>電腦版 Chrome／Edge：點網址列右側的「安裝」圖示，或在選單中選「安裝%%BOOK%%」。</p>";
-  $("#insthow").innerHTML = how;
+  const howKey = inApp ? "how_inapp" : ios ? "how_ios" : /SamsungBrowser/i.test(ua) ? "how_samsung" : /Android/i.test(ua) ? "how_android" : "how_pc";
+  setInstallHow = () => { $("#insthow").innerHTML = t(howKey); };
+  setInstallHow();
   btn.hidden = false;
   btn.onclick = async () => {
     if (deferred){ deferred.prompt(); try { await deferred.userChoice; } catch(e){} deferred = null; btn.hidden = true; }

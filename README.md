@@ -6,17 +6,18 @@
 - 使徒行傳：https://mikechou.github.io/bible-learning-games/acts/
 
 ## 授權
-各部分授權不同，見 `LICENSE`：程式碼 MIT；經文和合本（ChiUn）公版，取自 scrollmapper/bible_databases（MIT）；說明文字與題目設計 CC BY 4.0；背景音樂為公版曲調 NEW BRITAIN（1835）；字型 Noto（OFL，本 repo 不含字型檔）。
+各部分授權不同，見 `LICENSE`：程式碼 MIT；經文和合本（ChiUn）公版，取自 scrollmapper/bible_databases（MIT）；英文經文 Berean Standard Bible（BSB）CC0（馬太福音英文版，需-003）；說明文字與題目設計 CC BY 4.0；背景音樂為公版曲調 NEW BRITAIN（1835）；字型 Noto（OFL，本 repo 不含字型檔）。
 
 ## 意見回饋與使用統計（共用/上線管理規範 v1.0）
 - 意見回饋：每卷一份 Google 表單，網址寫在 `books/<key>/book.json` 的 `feedback_url`（關於頁連結）
 - 使用統計：GoatCounter（站名 mikechou，https://mikechou.goatcounter.com）。只在 mikechou.github.io 載入；事件前綴＝`book.json` 的 `stats_code`（馬太福音 `mt`、使徒行傳 `acts`）：
-  `play/locate`、`finish/locate`、`play/order`、`finish/order`、`play/wrong-locate`、`finish/wrong-locate`、`play/wrong-order`、`finish/wrong-order`、`play/leader-locate`、`finish/leader-locate`、`play/leader-order`、`finish/leader-order`、`bgm/on`（finish＝完整一局，中途放棄不計）
+  `play/locate`、`finish/locate`、`play/order`、`finish/order`、`play/wrong-locate`、`finish/wrong-locate`、`play/wrong-order`、`finish/wrong-order`、`play/leader-locate`、`finish/leader-locate`、`play/leader-order`、`finish/leader-order`、`bgm/on`、`lang/zh`、`lang/bi`、`lang/en`（切換顯示語言；只在有英文資料的書卷）（finish＝完整一局，中途放棄不計）
 - 測試：`python3 tests/t_stats.py`
 
 ## 目錄
 - `books/<key>/`：每卷一個資料夾（目前 `matthew`、`acts`；使徒行傳題庫 v0.1 草稿，待審核）
   - `book.json`：書名、章數、來源書名（source_book）、分段、存檔前綴（prefix）、輸出位置（out_dir）、事件排序參數
+  - `bsb.json`：英文 BSB 原文（選用；CC0；`tools/extract_book.py --translation bsb` 產生，文字不改動）
   - `cuv.json`：和合本繁體原文（ChiUn，公版；來源 scrollmapper/bible_databases @ 59b18c5，僅移除斷詞空白），由 `tools/extract_book.py` 產生
   - `knowledge.json`：知識資料庫（事件、人物、金句、地點；每筆附章節與錨點）
   - `verify_report.json`：驗證結果；`questions.json`：自動產生的題目

@@ -121,6 +121,7 @@ for o in q["order"]:
             e = locate_en(it["card_en"], it["ref_en"], o["qid"])
             if e:
                 cards[-1]["frag_en"] = e[2][e[3]:e[3] + len(it["card_en"])]
+                cards[-1]["v_en"] = int(e[1])
     order.append({"id": o["qid"], "scope": o["scope"], "cards": cards})
 
 if errors:
