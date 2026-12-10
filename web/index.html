@@ -264,6 +264,7 @@ const T = {
   g_wrong: "錯題本", d_wrong: "重練上一局沒有答對的題目。答對後會從錯題本移除；重新開一局時會歸零。",
   n_q: n => `${n} 題`, n_g: n => `${n} 組`,
   hero_h1: "讀一句，猜一章。", hero_p: () => `${BOOK()}的原文小遊戲。選一種遊戲開始。`,
+  lang_names: { zh: "中文", bi: "中英並列", en: "英文" },
   mastery_h: "我的熟練度", mastery_legend: "色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。",
   about_link: "關於・意見回饋", about: "關於", back: "返回", back_home: "回首頁", back_wrong: "回錯題本",
   choose_scope: "選擇範圍", ch_range: (a,b) => `第 ${a}–${b} 章`, sep: "，", none_yet: "這個範圍還沒有題目", per_round: k => `，每局抽 ${k} 題`,
@@ -313,23 +314,24 @@ const T = {
   inst_title: "Install as an app", inst_lab: "Install", insthelp_aria: "How to install", insthelp_head: "Add it to your home screen and use it like an app", insthelp_ok: "Got it",
   lang_aria: "Display language",
   strip_aria: n => `Chapters 1 to ${n}`, cell_aria: ch => `Chapter ${ch}`, cell_title: (ch,n,avg) => `Chapter ${ch}: answered ${n} ${n===1?"time":"times"}, average ${avg} points`,
-  note: "Note", note_ext: "Note (beyond the text / interpretation)",
+  note: "Note", note_ext: "Note (background / interpretation)",
   whole: "Whole book", scope_label: (name,a,b,all) => `${name} (${BOOK()} ${a}–${b})`,
   g_locate: "Which Chapter?", d_locate: "Read a passage and tap the chapter it comes from. Right: 100 points; wrong: 0.",
   g_order: "Put in Order", d_order: "Arrange passages in the order they appear in the book.",
-  g_wrong: "Review", d_wrong: "Retry what you missed last round. Correct answers leave the list; it resets when you start a new round.",
+  g_wrong: "Missed Questions", d_wrong: "Retry what you missed last round. Correct answers leave the list; it resets when you start a new round.",
   n_q: nQ, n_g: nG,
-  hero_h1: "Read a line, guess the chapter.", hero_p: () => `A scripture game for ${BOOK()}. Pick a game to start.`,
-  mastery_h: "My mastery", mastery_legend: "The darker the bar, the better you know that chapter. Records stay in this device’s browser only.",
-  about_link: "About · Feedback", about: "About", back: "Back", back_home: "Home", back_wrong: "Back to Review",
+  hero_h1: "Read a line, guess the chapter.", hero_p: () => `A Scripture game for ${BOOK()}. Pick a game to start.`,
+  lang_names: { zh: "Chinese", bi: "Chinese and English", en: "English" },
+  mastery_h: "My progress", mastery_legend: "The darker the bar, the better you know that chapter. Records stay in this device’s browser only.",
+  about_link: "About · Feedback", about: "About", back: "Back", back_home: "Home", back_wrong: "Back to Missed Questions",
   choose_scope: "Choose a range", ch_range: (a,b) => `Chapters ${a}–${b}`, sep: ", ", none_yet: "no questions in this range yet", per_round: k => `; ${k} per round`,
   wl_line: n => `${n} missed${n>10?"; 10 per round":""}`, wo_line: n => `${n} not fully correct`, scope_pre: "Range: ",
   answers_after: "Answers (references) appear after you answer.",
-  wrong_empty: "Your review list is empty. Questions you miss in “Which Chapter?” or “Put in Order” are collected here; the list resets each time you start a new round.",
-  go_locate: "Play Which Chapter?", wrong_title: name => `Review · ${name}`,
-  wb_cleared: (k,unitG) => `${unitG?nG(k):nQ(k)} answered correctly ${k===1?"was":"were"} removed from Review. `, wb_none: "Nothing was fully correct this round, so Review is unchanged. ", wb_left: n => `${nQ(n)} left in Review.`,
+  wrong_empty: "Your Missed Questions list is empty. Questions you miss in “Which Chapter?” or “Put in Order” are collected here; the list resets each time you start a new round.",
+  go_locate: "Play Which Chapter?", wrong_title: name => `Missed Questions · ${name}`,
+  wb_cleared: (k,unitG) => `${unitG?nG(k):nQ(k)} answered correctly ${k===1?"was":"were"} removed from Missed Questions. `, wb_none: "Nothing was fully correct this round, so Missed Questions is unchanged. ", wb_left: n => `${nQ(n)} left in Missed Questions.`,
   quit_ask: "Quit this round?", quit: "Quit", cont: "Continue", end_round: "End round",
-  prog_loc: (title,i,n,tot) => `Which Chapter? · ${title} · ${i} / ${n} · ${tot} pts`, retry_hint: sc => `Review retry · Range: ${sc}`,
+  prog_loc: (title,i,n,tot) => `Which Chapter? · ${title} · Q ${i} / ${n} · ${tot} pts`, retry_hint: sc => `Missed Questions retry · Range: ${sc}`,
   ask: "Which chapter is this?", right: "Correct!", wrong_msg: (ch,ans) => `You chose chapter ${ch}; the answer is chapter ${ans}`,
   ref: (ch,v) => `Reference: ${BOOK()} ${ch}:${v}`, next_q: "Next", see_result: "See results",
   prog_loc_end: (title,quit,k,n) => `Which Chapter? · ${title} · ${quit?`Quit (answered ${k} / ${n})`:"Results"}`,
@@ -344,7 +346,7 @@ const T = {
   l_game: "Game", opt_loc: "Which Chapter?", opt_ord: "Put in Order", l_scope: "Range", l_count: "Questions", l_teams: "Teams", l_timer: "Timer",
   on: " On", per_q: ", ", secs: " seconds each", start: "Start",
   opt_range: (a,b,cnt) => ` (Ch. ${a}–${b}, ${cnt})`, no_q: "no questions",
-  avail: s => `${s[0].toUpperCase()+s.slice(1)} available in this range. `, avail_half: (k,c) => `Each round uses at most half of this range (${k}); you set ${c}, so this round has ${k}.`,
+  avail: s => `${s[0].toUpperCase()+s.slice(1)} available in this range. `, avail_half: (k,c) => `Each round uses at most half of this range (${nQ(k)}); you set ${c}, so this round has ${nQ(k)}.`,
   avail_less: (c,s) => `You set ${c}; this round will have only ${s}.`,
   team: k => `Team ${k}`, l_head: (i,n,isLoc,name,a,b) => `${isLoc?"Question":"Set"} ${i} / ${n} · ${name} (Ch. ${a}–${b})`,
   secs_left: n => `${n} s\u2003`, time_up: "Time’s up!\u2003", gap: "\u2003",
@@ -352,15 +354,15 @@ const T = {
   all_done: "All teams have answered<small>Press “Reveal” to show the answers and score</small>", reveal: "Reveal",
   turn: (name,isLoc) => `${name}’s turn<small>${isLoc ? "Tap a chapter, then Confirm. The answer stays hidden from other teams." : "Arrange the cards, then Confirm. The answer stays hidden; the next team sees reshuffled cards."}</small>`,
   pick_first: "Tap a chapter first", confirm_order: "Confirm this order", skip: "Skip this team", reveal_now: "Reveal now",
-  ans_ch: a => `Answer: <b>chapter ${a}</b>`, ans_seq: (sq,ok,n) => `Answer: <b>${sq}</b> (${ok}/${n} in place)`, mark: (name,a) => `${name}: ch. ${a}`,
+  ans_ch: a => `Answer: <b>chapter ${a}</b>`, ans_seq: (sq,ok,n) => `Answer: <b>${sq}</b> (${ok}/${n} in place)`, mark: (name,a) => `${name}: Ch. ${a}`,
   answer_ref: (ch,v) => `Answer: ${BOOK()} ${ch}:${v}`, loc_rule: "Right: 100 points; wrong: 0.", see_total: "See totals",
   correct_order: sq => `Correct order: ${sq}`, ord_rule: "20 points per card in the right place; 100 for all correct.",
-  round_over: "Round over", tie: w => w.join(", ")+" tie for the top score", top: w => w+" has the top score", again_round: "Play another round",
+  round_over: "Round over", tie: w => (w.length === 2 ? w.join(" and ") : w.slice(0,-1).join(", ")+", and "+w[w.length-1])+" tie for the top score", top: w => w+" has the top score", again_round: "Play another round",
   how_inapp: "<p>You opened this page inside an app such as LINE or Facebook, where it can’t be installed. Open the menu at the top right, choose “Open in browser” (or “Open in Chrome / Safari”), then tap “Install” again.</p>",
   how_ios: "<p>Open in <b>Safari</b>, tap the “Share” button at the bottom (top on iPad), then choose “<b>Add to Home Screen</b>”.</p>",
   how_samsung: "<p>Tap the menu (≡) at the bottom, then choose “<b>Add page to</b>” → “<b>Home screen</b>”.</p>",
   how_android: "<p>Tap Chrome’s menu (⋮) at the top right, then choose “<b>Install app</b>” or “<b>Add to Home screen</b>”.</p>",
-  how_pc: () => `<p>Chrome / Edge on a computer: click the “Install” icon at the right of the address bar, or choose “Install ${BOOK()}” in the menu.</p>`,
+  how_pc: () => `<p>Chrome / Edge on a computer: click the “Install” icon at the right of the address bar, or open the browser menu and choose the install option (for example “Install app”).</p>`,
  },
 };
 const t = (k, ...a) => { const v = T[EN() ? "en" : "zh"][k] ?? T.zh[k]; return typeof v === "function" ? v(...a) : v; };
@@ -381,7 +383,7 @@ const vOf = x => EN() && x.v_en ? x.v_en : x.v;
 function langBar(){
   if (!LANG_ON) return "";
   return `<div class="langs" role="group" aria-label="${t("lang_aria")}">${[["zh","中"],["bi","中英"],["en","EN"]].map(([k,l]) =>
-    `<button data-lang="${k}" aria-pressed="${LANG===k}"${k==="en"?' lang="en"':""}>${l}</button>`).join("")}</div>`;
+    `<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k==="en"?"en":"zh-Hant"}" title="${t("lang_names")[k]}" aria-label="${t("lang_names")[k]}">${l}</button>`).join("")}</div>`;
 }
 function bindLang(rerender){
   app.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
@@ -664,12 +666,12 @@ function aboutPageEn(back){
       ${FEEDBACK ? `<p>Found a typo, an unclear note or a problem using the game, or have a suggestion? Please fill in the <a id="a-feedback" href="${FEEDBACK}" target="_blank" rel="noopener">feedback form</a> (about 2 minutes, no sign-in, every question optional; the form is in Chinese and English).</p>`
                  : `<p>The feedback form is being prepared.</p>`}
       <h3>Usage statistics</h3>
-      <p>This site uses GoatCounter for anonymous usage statistics: how often the page is opened; how often “Which Chapter?”, “Put in Order”, Review and Leader mode are started and finished; how often background music is turned on; and how often the display language (Chinese / Chinese + English / English) is switched. No cookies are used, and no personal identity, scores or answers are recorded; your scores and settings stay in your own browser. Nothing is reported while you play offline.</p>
+      <p>This site uses GoatCounter for anonymous usage statistics: how often the page is opened; how often “Which Chapter?”, “Put in Order”, Missed Questions and Leader mode are started and finished; how often background music is turned on; and how often the display language (Chinese / Chinese + English / English) is switched. No cookies are used, and no personal identity, scores or answers are recorded; your scores and settings stay in your own browser. Nothing is reported while you play offline.</p>
       <h3>Sources and licenses</h3>
       <p>The program is open source under the MIT License on GitHub (github.com/MikeChou/bible-learning-games). Scripture, notes, music and fonts follow their own licenses below.</p>
       <ul>
-        <li>English scripture: Berean Standard Bible (BSB), CC0 (public domain dedication), from scrollmapper/bible_databases (fixed version 59b18c5). All English scripture in the game is taken from the source file by the program, never rewritten or summarized.</li>
-        <li>Chinese scripture: Chinese Union Version (Traditional), ChiUn, public domain, from scrollmapper/bible_databases (fixed version 59b18c5), taken from the source file by the program.</li>
+        <li>English Scripture: Berean Standard Bible (BSB), CC0 (public domain dedication), from scrollmapper/bible_databases (fixed version 59b18c5). All English Scripture in the game is taken from the source file by the program, never rewritten or summarized.</li>
+        <li>Chinese Scripture: Chinese Union Version (Traditional), ChiUn, public domain, from scrollmapper/bible_databases (fixed version 59b18c5), taken from the source file by the program.</li>
         <li>Notes, interface text and question design: written by AI and reviewed by an independent AI; not authoritative interpretation, for reference only — the Bible text itself is the standard. Licensed CC BY 4.0; please credit the source when quoting.</li>
         <li>Background music: the hymn tune NEW BRITAIN (1835, public domain, usually sung to “Amazing Grace”), synthesized by the program; no recordings.</li>
         <li>Fonts: Noto Serif TC for page text and Noto Serif / Sans CJK TC for the app icon, all under the SIL Open Font License 1.1.</li>
