@@ -69,7 +69,7 @@ scrollmapper/bible_databases 本身以 MIT License 釋出，其版權聲明如�
    中的編者文字（標題、線索、說明、經外／詮釋、分段名稱）與題目選擇；books/*/review/
 ==============================================================================
 
-說明文字由 AI（Claude）撰寫，經程式核對與獨立 AI 審核；非權威解經，僅供參考，以聖經原文為準。
+說明文字由 AI 撰寫，經程式核對與獨立 AI 審核；非權威解經，僅供參考，以聖經原文為準。
 依 Creative Commons Attribution 4.0 International（https://creativecommons.org/licenses/by/4.0/）
 授權；引用時請註明出處（本專案名稱與網址）。其中引用的經文屬第 2 部分（公版）。
 
