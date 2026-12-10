@@ -114,7 +114,7 @@
    "explanation": "",
    "explanation_ext": "",
    "confusable": [],
-   "prompt_en": "took the Child and His mother by night, and withdrew to Egypt",
+   "prompt_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
    "ref_en": "2:14",
    "explanation_en": "",
    "explanation_ext_en": ""
@@ -171,7 +171,7 @@
    "explanation": "注意：3:17 天上的聲音所說的話，在 17:5 耶穌變像時也再次出現。",
    "explanation_ext": "",
    "confusable": [],
-   "prompt_en": "and He saw the Spirit of God descending like a dove and resting on Him.",
+   "prompt_en": "Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him.",
    "ref_en": "3:16",
    "explanation_en": "Careful: the words spoken from heaven in 3:17 are heard again when Jesus is transfigured (17:5).",
    "explanation_ext_en": ""
@@ -209,8 +209,8 @@
    "explanation": "",
    "explanation_ext": "",
    "confusable": [],
-   "prompt_en": "and I will make you fishers of men.",
-   "ref_en": "4:19",
+   "prompt_en": "He saw two brothers, Simon called Peter and his brother Andrew.",
+   "ref_en": "4:18",
    "explanation_en": "",
    "explanation_ext_en": ""
   },
@@ -439,7 +439,7 @@
    "confusable": [],
    "prompt_en": "A farmer went out to sow his seed.",
    "ref_en": "13:3",
-   "explanation_en": "Chapter 13 collects the parables about the kingdom of heaven.",
+   "explanation_en": "Chapter 13 brings together many of the parables about the kingdom of heaven.",
    "explanation_ext_en": "The third of the five major discourses."
   },
   {
@@ -764,8 +764,8 @@
    "explanation": "",
    "explanation_ext": "24–25章是五大講論的第五段，講末世與預備。",
    "confusable": [],
-   "prompt_en": "Five of them were foolish, and five were wise.",
-   "ref_en": "25:2",
+   "prompt_en": "The foolish ones took their lamps but did not take along any extra oil.",
+   "ref_en": "25:3",
    "explanation_en": "",
    "explanation_ext_en": "Chapters 24–25 form the fifth major discourse, on the last days and being prepared."
   },
@@ -1304,7 +1304,7 @@
      "card": "夜間帶著小孩子和他母親往埃及去",
      "internal_title": "約瑟連夜帶全家逃到埃及",
      "ref": "2:14",
-     "card_en": "took the Child and His mother by night, and withdrew to Egypt",
+     "card_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
      "ref_en": "2:14"
     },
     {
@@ -1400,8 +1400,8 @@
      "card": "我要叫你們得人如得魚一樣",
      "internal_title": "呼召彼得和安得烈：得人如得魚",
      "ref": "4:19",
-     "card_en": "and I will make you fishers of men.",
-     "ref_en": "4:19"
+     "card_en": "He saw two brothers, Simon called Peter and his brother Andrew.",
+     "ref_en": "4:18"
     },
     {
      "source": "E11",
@@ -1448,7 +1448,7 @@
      "card": "他就看見神的靈彷彿鴿子降下",
      "internal_title": "耶穌受洗，天上有聲音稱他為愛子",
      "ref": "3:16",
-     "card_en": "and He saw the Spirit of God descending like a dove and resting on Him.",
+     "card_en": "Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him.",
      "ref_en": "3:16"
     },
     {
@@ -2028,7 +2028,7 @@
  "sections_en": [
   "Birth and Preparation",
   "The Sermon on the Mount",
-  "Miracles and the Mission",
+  "Miracles and the Sending of the Twelve",
   "Opposition and Kingdom Parables",
   "Training the Disciples",
   "On the Way to Jerusalem",
