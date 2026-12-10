@@ -38,7 +38,7 @@ for nm in names:
     by[nm] = row
 out["names"] = by
 
-# 3. 家譜密度：每章含「生」「歲」「年」的節比例（家譜章判斷）
+# 3. 家譜密度：每章含「生了」「歲」等詞的節比例（家譜章判斷）
 gen = []
 for c in range(1, 51):
     vs = text[str(c)]
@@ -46,8 +46,8 @@ for c in range(1, 51):
     gen.append((c, len(vs), k, round(k/len(vs), 2)))
 out["genealogy"] = gen
 
-# 4. 「後代記在下面」類段落標記（僅列出處）
-tol = [(int(c), int(v)) for c, vs in text.items() for v, t in vs.items() if "後代記在下面" in t or "的後代記在" in t or "的家譜" in t or "的後代" in t and "記在" in t]
+# 4. 段落標記（同一節同時含「後代」與「記在」兩個詞，或含「家譜」；搜尋詞只用 2 字詞，不寫經文句子，D-011）
+tol = [(int(c), int(v)) for c, vs in text.items() for v, t in vs.items() if ("後代" in t and "記在" in t) or "家譜" in t]
 out["toledot"] = tol
 
 # 5. 子句長度與重複
