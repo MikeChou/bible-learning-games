@@ -152,6 +152,11 @@ body.leader header.top{max-width:1280px}
 .timer i{display:block;height:100%;background:linear-gradient(90deg,var(--s4),var(--s1));width:100%;transition:width 1s linear}
 .timer.out i{background:var(--miss)}
 .empty{color:var(--muted);padding:24px 0}
+.foot{margin-top:40px;padding-top:12px;border-top:1px solid var(--line);text-align:center}
+.about h3{font-size:1rem;margin:28px 0 6px}
+.about p,.about li{font-size:.92rem;line-height:1.7}
+.about ul{padding-left:1.2em;margin:6px 0}
+.about a{color:var(--accent-d)}
 .list{list-style:none;padding:0;margin:0}
 .list li{border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:12px;align-items:baseline}
 .list .f{font-family:var(--serif);flex:1}
@@ -215,6 +220,13 @@ const secColor = i => `var(--s${i})`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
+
+/* ---------- 匿名使用統計（GoatCounter，站名 mikechou；共用/上線管理規範 v1.0 第 6 節） ----------
+   只在正式網址載入（本機檔案、claude.ai 試玩頁不送出）；不用 cookie、不記個人身分、分數或作答內容。
+   被擋或離線時 track() 什麼都不做，不影響遊戲。事件名稱一律加本卷代號前綴 acts/ */
+const STATS_ON = location.hostname === "mikechou.github.io";
+function track(name){ try{ if(STATS_ON && window.goatcounter && goatcounter.count) goatcounter.count({ path: "acts/" + name, title: name, event: true }); }catch(e){} }
+if(STATS_ON){ try{ const s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js"; s.dataset.goatcounter = "https://mikechou.goatcounter.com/count"; document.head.appendChild(s); }catch(e){} }
 
 /* ---------- 本機紀錄（只存在這個瀏覽器） ---------- */
 const store = {
@@ -423,9 +435,36 @@ function soloHome(){
     </div>
     <h2>我的熟練度</h2>
     <div id="mastery"></div>
-    <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>`;
+    <p class="legend">色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。</p>
+    ${FOOT}`;
   $("#mastery").append(strip({mastery:true}));
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
+  $("#about-link").onclick = () => aboutPage(soloHome);
+}
+
+/* ---------- 關於：意見回饋、使用統計、來源與授權（共用/上線管理規範 v1.0 第 7 節） ---------- */
+const FOOT = `<div class="foot"><button class="link" id="about-link">關於・意見回饋</button></div>`;
+const FEEDBACK = "https://forms.gle/hzz2XwAc46ukq77Z7";
+function aboutPage(back){
+  app.innerHTML = `
+    <div class="progress"><span>關於</span><button class="link" id="bk">返回</button></div>
+    <section class="about">
+      <h3>意見回饋</h3>
+      ${FEEDBACK ? `<p>發現錯字、說明不妥、操作問題，或有任何建議，歡迎填寫<a id="a-feedback" href="${FEEDBACK}" target="_blank" rel="noopener">意見回饋表單</a>（約 2 分鐘，免登入，題目皆選填）。</p>`
+                 : `<p>意見回饋表單準備中。</p>`}
+      <h3>使用統計</h3>
+      <p>本網站以 GoatCounter 做匿名使用統計：網頁開啟次數，以及「這是第幾章？」、事件排序、錯題本、帶領者模式開始與完成的次數，和背景音樂被打開的次數。不使用 cookie，不記錄個人身分、分數或作答內容；分數與設定只存在您自己的瀏覽器裡。離線遊玩時不會回報。</p>
+      <h3>來源與授權</h3>
+      <p>程式以 MIT 授權公開於 GitHub（github.com/MikeChou/bible-learning-games）；經文、說明文字、音樂與字型依下列各自的授權。</p>
+      <ul>
+        <li>經文：和合本（繁體）ChiUn，公版（Public Domain），取自 scrollmapper/bible_databases（固定版本 59b18c5）。遊戲中所有經文都由程式從原文檔取出，只移除斷詞空白，不改寫、不摘要。</li>
+        <li>說明文字與題目設計：由 AI 撰寫、經獨立 AI 審核，非權威解經，僅供參考，以聖經原文為準；依 CC BY 4.0 授權，引用請註明出處。</li>
+        <li>背景音樂：聖詩曲調 NEW BRITAIN（1835 年，公版，常配「奇異恩典」歌詞），由程式即時合成，不含錄音。</li>
+        <li>字型：網頁文字 Noto Serif TC、App 圖示文字 Noto Serif／Sans CJK TC，皆為 SIL Open Font License 1.1。</li>
+      </ul>
+    </section>`;
+  $("#bk").onclick = back;
+  $("#bk").focus();
 }
 
 /* 經文定位每局題數上限：不超過該範圍題數的一半（無條件捨去，至少 1 題）；個人模式另以 10 題為上限（M 對話，Q70） */
@@ -447,6 +486,7 @@ function scopePick(game){
   app.querySelectorAll("[data-sc]").forEach(b => b.onclick = () => {
     const sc = SCOPES.find(s => s.key===b.dataset.sc);
     resetWrong(game, sc.key);
+    track("play/" + game);
     game==="locate" ? playLocate(shuffle(locateIn(sc)).slice(0,soloCount(locateIn(sc).length)), sc.name, sc.range)
                     : playOrder(shuffle(orderIn(sc)), sc.name);
   });
@@ -473,7 +513,7 @@ function wrongHome(){
        <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">去玩這是第幾章？</button></div>`}`;
   $("#bk").onclick = soloHome;
   const go = $("#go"); if (go) go.onclick = () => scopePick("locate");
-  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => b.dataset.w==="locate"
+  app.querySelectorAll("[data-w]").forEach(b => b.onclick = () => (track("play/wrong-" + b.dataset.w), b.dataset.w==="locate")
     ? playLocate(shuffle(wl).slice(0,10), `錯題本・${sl.name}`, sl.range, wrongHome, scopeLabel(sl))
     : playOrder(shuffle(wo), `錯題本・${so.name}`, wrongHome, scopeLabel(so)));
 }
@@ -525,6 +565,7 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
     $("#s").append(s);
   };
   const summary = quit => {
+    if (!quit) track(back===soloHome ? "finish/locate" : "finish/wrong-locate");
     if (!log.length) return back();
     app.innerHTML = `<div class="progress"><span>這是第幾章？・${esc(title)}・${quit?`已放棄（答了 ${log.length} / ${qs.length} 題）`:"結果"}</span></div>
       <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
@@ -533,7 +574,7 @@ function playLocate(qs, title, range, back=soloHome, scopeHint=""){
         <span>${x.q.ch}:${x.q.v}</span><span style="color:var(--${x.p===100?"hit":x.p?"near":"miss"})">${x.p===100?"✓":"你選 "+x.ch}</span></li>`).join("")}</ul>
       <div class="actions"><button class="btn ghost" id="bk">${back===soloHome?"回首頁":"回錯題本"}</button><button class="btn" id="again">再玩一局</button></div>`;
     $("#bk").onclick = back;
-    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate", (SCOPES.find(x => x.name===title) || SCOPES[0]).key); playLocate(shuffle(qs), title, range); } else wrongHome(); };
+    $("#again").onclick = () => { if (back===soloHome){ resetWrong("locate", (SCOPES.find(x => x.name===title) || SCOPES[0]).key); track("play/locate"); playLocate(shuffle(qs), title, range); } else wrongHome(); };
   };
   next();
 }
@@ -607,6 +648,7 @@ function playOrder(groups, title, back=soloHome, scopeHint=""){
     };
   };
   const summary = quit => {
+    if (!quit) track(back===soloHome ? "finish/order" : "finish/wrong-order");
     if (!log.length) return back();
     app.innerHTML = `<div class="progress"><span>事件排序・${esc(title)}・${quit?`已放棄（完成 ${log.length} / ${groups.length} 組）`:"結果"}</span></div>
       <p class="score">${total} <small>/ ${log.length*100} 分</small></p>
@@ -641,7 +683,9 @@ function leaderSetup(){
         <input id="sc" type="number" min="5" max="180" step="5" value="${c.secs}"> 秒</span>
     </div>
     <p class="legend" id="avail"></p>
-    <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">開始</button></div>`;
+    <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">開始</button></div>
+    ${FOOT}`;
+  $("#about-link").onclick = () => aboutPage(leaderSetup);
   const read = () => {
     const sc = SCOPES.find(x => x.key===$("#sc0").value) || SCOPES[0];
     Object.assign(leaderCfg, { scope:sc.key, scopeName:sc.name, from:sc.range[0], to:sc.range[1], game:$("#g").value, count:Math.max(1,+$("#n").value||10),
@@ -666,7 +710,7 @@ function leaderSetup(){
     $("#avail").textContent = `這個範圍有 ${p.length} ${u}可用。` + (p.length && k < leaderCfg.count
       ? (leaderCfg.game==="locate" && k < p.length ? `每局最多出這個範圍的一半（${k} 題），題數設定 ${leaderCfg.count}，這一輪會出 ${k} 題。` : `題數設定 ${leaderCfg.count}，這一輪只會出 ${p.length} ${u}。`) : ""); $("#go").disabled = !p.length; };
   app.querySelectorAll("select,input").forEach(x => x.onchange = upd); upd();
-  $("#go").onclick = () => { const p = read(); sfx.unlock(); leaderPlay(shuffle(p).slice(0, leaderN(p.length))); };
+  $("#go").onclick = () => { const p = read(); sfx.unlock(); track("play/leader-" + leaderCfg.game); leaderPlay(shuffle(p).slice(0, leaderN(p.length))); };
 }
 
 function leaderPlay(items){
@@ -691,7 +735,7 @@ function leaderPlay(items){
   const addQuit = () => $("#q").append(quitButton(() => { clearInterval(tick); final(); }, "結束這一輪"));
   const next = () => {
     clearInterval(tick);
-    if (i >= items.length) return final();
+    if (i >= items.length){ track("finish/leader-" + c.game); return final(); }
     play(items[i]);
   };
   const play = item => {
@@ -827,7 +871,7 @@ sfxBtn.onclick = () => { sfx.set(!sfx.on); sfxShow(); if (sfx.on) sfx.play("hit"
 const bgmBtn = $("#bgm");
 const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", `背景音樂：${bgm.on?"開":"關"}`); };
 bgmShow();
-bgmBtn.onclick = () => { bgm.set(!bgm.on); bgmShow(); bgm.on ? bgm.start() : bgm.stop(); };
+bgmBtn.onclick = () => { bgm.set(!bgm.on); bgmShow(); bgm.on ? bgm.start() : bgm.stop(); if (bgm.on) track("bgm/on"); };
 document.addEventListener("pointerdown", () => { bgm.gesture = true; bgm.start(); }, { once: true, capture: true });
 document.addEventListener("visibilitychange", () => document.hidden ? bgm.stop() : bgm.start());
 $("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
