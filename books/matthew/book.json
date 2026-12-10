@@ -1,6 +1,7 @@
 {
  "key": "matthew",
  "name": "馬太福音",
+ "name_en": "Matthew",
  "chapters": 28,
  "source_book": "Matthew",
  "sections": [
@@ -39,6 +40,15 @@
    28,
    "受難與復活"
   ]
+ ],
+ "sections_en": [
+  "Birth and Preparation",
+  "The Sermon on the Mount",
+  "Miracles and the Mission",
+  "Opposition and Kingdom Parables",
+  "Training the Disciples",
+  "On the Way to Jerusalem",
+  "Passion and Resurrection"
  ],
  "prefix": "mt",
  "stats_code": "mt",
