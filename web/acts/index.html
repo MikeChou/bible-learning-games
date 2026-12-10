@@ -81,6 +81,8 @@ body.leader .strip-legend{font-size:1rem}
 .progress{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:20px 0 8px;font-variant-numeric:tabular-nums}
 .frag{font-family:var(--serif);font-weight:500;font-size:var(--fs-frag);line-height:1.55;margin:28px 0 32px;max-width:24em;text-wrap:balance}
 .frag::before{content:"「"}.frag::after{content:"」"}
+.frag.td::before{content:"†\2009「"}.frag.en.td::before{content:"†\2009“"}
+.dag{font-family:var(--serif);color:var(--accent);margin-right:.25em;cursor:help}
 .score{font-size:clamp(2.4rem,7vw,3.6rem);font-weight:700;margin:16px 0 20px;font-variant-numeric:tabular-nums}
 .score small{font-size:.45em;color:var(--muted);font-weight:400}
 .ask{font-size:1rem;color:var(--muted);margin:0 0 4px}
@@ -245,6 +247,8 @@ const points = d => DATA.scoring[String(d)] ?? DATA.scoring.else;
    zh＝中文；bi＝中英（介面中文，經文中文在上、英文在下）；en＝英文（介面也英文）。設定存 ac-ch-lang，預設 zh。
    英文經文一律是程式從 BSB 取出的原文片段（DATA 的 *_en 欄位）；介面字串集中在 T，之後新增的介面文字一律進字串表（K6）。 */
 const LANG_ON = !!(DATA.name_en && DATA.locate.some(q => q.frag_en));
+/* 中英譯本有差異（需-005，D-087）：資料 td:1 時，三種模式都在中文與英文片段前加 †，意思在關於頁說明 */
+const TD_ON = DATA.locate.some(q => q.td) || DATA.order.some(o => o.cards.some(c => c.td));
 let LANG = (() => { if (!LANG_ON) return "zh"; try{ const v = localStorage.getItem("ac-ch-lang"); return ["zh","bi","en"].includes(v) ? v : "zh"; }catch(e){ return "zh"; } })();
 const EN = () => LANG === "en";
 const BOOK = () => EN() ? DATA.name_en : "使徒行傳";
@@ -265,6 +269,7 @@ const T = {
   n_q: n => `${n} 題`, n_g: n => `${n} 組`,
   hero_h1: "讀一句，猜一章。", hero_p: () => `${BOOK()}的原文小遊戲。選一種遊戲開始。`,
   lang_names: { zh: "中文", bi: "中英並列", en: "英文" },
+  td_title: "† 中英譯本此處內容不同，各依原譯本呈現（見「關於」）",
   mastery_h: "我的熟練度", mastery_legend: "色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。",
   about_link: "關於・意見回饋", about: "關於", back: "返回", back_home: "回首頁", back_wrong: "回錯題本",
   choose_scope: "選擇範圍", ch_range: (a,b) => `第 ${a}–${b} 章`, sep: "，", none_yet: "這個範圍還沒有題目", per_round: k => `，每局抽 ${k} 題`,
@@ -322,6 +327,7 @@ const T = {
   n_q: nQ, n_g: nG,
   hero_h1: "Read a line, guess the chapter.", hero_p: () => `A Scripture game for ${BOOK()}. Pick a game to start.`,
   lang_names: { zh: "Chinese", bi: "Chinese and English", en: "English" },
+  td_title: "† The Chinese and English translations differ here; each is shown as in its own translation (see About)",
   mastery_h: "My progress", mastery_legend: "The darker the bar, the better you know that chapter. Records stay in this device’s browser only.",
   about_link: "About · Feedback", about: "About", back: "Back", back_home: "Home", back_wrong: "Back to Missed Questions",
   choose_scope: "Choose a range", ch_range: (a,b) => `Chapters ${a}–${b}`, sep: ", ", none_yet: "no questions in this range yet", per_round: k => `; ${k} per round`,
@@ -372,12 +378,14 @@ const LOC = () => LANG === "zh" ? DATA.locate : DATA.locate.filter(q => q.frag_e
 const ORD = () => LANG === "zh" ? DATA.order : DATA.order.filter(o => o.cards.every(c => c.frag_en));
 /* 題目片段：中＝中文；英＝英文（加 “ ”）；中英＝中文在上、英文在下 */
 function fragP(q){
-  if (LANG === "zh") return `<p class="frag">${esc(q.frag)}</p>`;
-  if (LANG === "en") return `<p class="frag en" lang="en">${esc(q.frag_en)}</p>`;
-  return `<p class="frag">${esc(q.frag)}</p><p class="frag en sub" lang="en">${esc(q.frag_en)}</p>`;
+  const td = q.td ? ` td" title="${t("td_title")}` : "";
+  if (LANG === "zh") return `<p class="frag${td}">${esc(q.frag)}</p>`;
+  if (LANG === "en") return `<p class="frag en${td}" lang="en">${esc(q.frag_en)}</p>`;
+  return `<p class="frag${td}">${esc(q.frag)}</p><p class="frag en sub${td}" lang="en">${esc(q.frag_en)}</p>`;
 }
 /* 清單、排序卡片裡的片段 */
-const fragI = x => LANG === "zh" ? esc(x.frag) : LANG === "en" ? `<span lang="en">${esc(x.frag_en)}</span>` : `${esc(x.frag)}<span class="en2" lang="en">${esc(x.frag_en)}</span>`;
+const dag = x => x.td ? `<span class="dag" title="${t("td_title")}">†</span>` : "";
+const fragI = x => LANG === "zh" ? dag(x)+esc(x.frag) : LANG === "en" ? `<span lang="en">${dag(x)}${esc(x.frag_en)}</span>` : `${dag(x)}${esc(x.frag)}<span class="en2" lang="en">${dag(x)}${esc(x.frag_en)}</span>`;
 /* 出處的節：英文模式用英文片段所在的節 */
 const vOf = x => EN() && x.v_en ? x.v_en : x.v;
 function langBar(){
@@ -573,22 +581,22 @@ function markStrip(el, correct, picked){
 }
 
 /* ---------- 揭曉：出處、前後文、說明 ---------- */
-function ctxHTML(ctx, v, hl){
+function ctxHTML(ctx, v, hl, td){
   return ctx.map(x => {
     if (x.v !== v) return `<p class="other"><sup>${x.v}</sup>${esc(x.t)}</p>`;
     const [a,b] = hl;
-    return `<p><sup>${x.v}</sup>${esc(x.t.slice(0,a))}<mark>${esc(x.t.slice(a,b))}</mark>${esc(x.t.slice(b))}</p>`;
+    return `<p><sup>${x.v}</sup>${esc(x.t.slice(0,a))}${td ? `<span class="dag" title="${t("td_title")}">†</span>` : ""}<mark>${esc(x.t.slice(a,b))}</mark>${esc(x.t.slice(b))}</p>`;
   }).join("");
 }
 function revealHTML(q){
   const box = (label, zh, en) => zh || en ? `<div class="note"><b>${label}</b>${esc(zh||"")}${en ? (zh ? `<span class="en2" lang="en">${esc(en)}</span>` : `<span lang="en">${esc(en)}</span>`) : ""}</div>` : "";
   if (LANG === "en")
-    return `<div class="ctx" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en)}</div>${box(t("note"), "", q.note_en)}${box(t("note_ext"), "", q.ext_en)}`;
+    return `<div class="ctx" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en, q.td)}</div>${box(t("note"), "", q.note_en)}${box(t("note_ext"), "", q.ext_en)}`;
   if (LANG === "bi")
-    return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl)}</div><div class="ctx en2" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en)}</div>${box(t("note"), q.note, q.note_en)}${box(t("note_ext"), q.ext, q.ext_en)}`;
+    return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl, q.td)}</div><div class="ctx en2" lang="en">${ctxHTML(q.ctx_en, q.v_en, q.hl_en, q.td)}</div>${box(t("note"), q.note, q.note_en)}${box(t("note_ext"), q.ext, q.ext_en)}`;
   const note = q.note ? `<div class="note"><b>說明</b>${esc(q.note)}</div>` : "";
   const ext = q.ext ? `<div class="note"><b>說明（經外／詮釋）</b>${esc(q.ext)}</div>` : "";
-  return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl)}</div>${note}${ext}`;
+  return `<div class="ctx">${ctxHTML(q.ctx, q.v, q.hl, q.td)}</div>${note}${ext}`;
 }
 
 /* ======================= 個人模式：三種遊戲 ======================= */
@@ -649,7 +657,8 @@ function aboutPage(back){
       <p>程式以 MIT 授權公開於 GitHub（github.com/MikeChou/bible-learning-games）；經文、說明文字、音樂與字型依下列各自的授權。</p>
       <ul>
         <li>經文：和合本（繁體）ChiUn，公版（Public Domain），取自 scrollmapper/bible_databases（固定版本 59b18c5）。遊戲中所有經文都由程式從原文檔取出，只移除斷詞空白，不改寫、不摘要。</li>${LANG_ON ? `
-        <li>英文經文：Berean Standard Bible（BSB），CC0（放棄著作權，公眾領域），取自 scrollmapper/bible_databases（固定版本 59b18c5）。英文經文同樣由程式從原文檔取出，不改寫、不摘要；英文說明與介面文字同樣由 AI 撰寫、經獨立 AI 審核。</li>` : ""}
+        <li>英文經文：Berean Standard Bible（BSB），CC0（放棄著作權，公眾領域），取自 scrollmapper/bible_databases（固定版本 59b18c5）。英文經文同樣由程式從原文檔取出，不改寫、不摘要；英文說明與介面文字同樣由 AI 撰寫、經獨立 AI 審核。</li>` : ""}${TD_ON ? `
+        <li>† 記號：經文前標有 †，表示和合本與 BSB 在此處內容不同（例如數字或用詞）。遊戲各依原譯本呈現，不另作調整，也不是題目錯誤。</li>` : ""}
         <li>說明文字與題目設計：由 AI 撰寫、經獨立 AI 審核，非權威解經，僅供參考，以聖經原文為準；依 CC BY 4.0 授權，引用請註明出處。</li>
         <li>背景音樂：聖詩曲調 NEW BRITAIN（1835 年，公版，常配「奇異恩典」歌詞），由程式即時合成，不含錄音。</li>
         <li>字型：網頁文字 Noto Serif TC、App 圖示文字 Noto Serif／Sans CJK TC，皆為 SIL Open Font License 1.1。</li>
@@ -670,7 +679,8 @@ function aboutPageEn(back){
       <h3>Sources and licenses</h3>
       <p>The program is open source under the MIT License on GitHub (github.com/MikeChou/bible-learning-games). Scripture, notes, music and fonts follow their own licenses below.</p>
       <ul>
-        <li>English Scripture: Berean Standard Bible (BSB), CC0 (public domain dedication), from scrollmapper/bible_databases (fixed version 59b18c5). All English Scripture in the game is taken from the source file by the program, never rewritten or summarized.</li>
+        <li>English Scripture: Berean Standard Bible (BSB), CC0 (public domain dedication), from scrollmapper/bible_databases (fixed version 59b18c5). All English Scripture in the game is taken from the source file by the program, never rewritten or summarized.</li>${TD_ON ? `
+        <li>The † mark: a passage marked with † reads differently in the Chinese Union Version and the BSB (for example, a number or a word). Each is shown exactly as in its own translation; this is not an error in the question.</li>` : ""}
         <li>Chinese Scripture: Chinese Union Version (Traditional), ChiUn, public domain, from scrollmapper/bible_databases (fixed version 59b18c5), taken from the source file by the program.</li>
         <li>Notes, interface text and question design: written by AI and reviewed by an independent AI; not authoritative interpretation, for reference only — the Bible text itself is the standard. Licensed CC BY 4.0; please credit the source when quoting.</li>
         <li>Background music: the hymn tune NEW BRITAIN (1835, public domain, usually sung to “Amazing Grace”), synthesized by the program; no recordings.</li>

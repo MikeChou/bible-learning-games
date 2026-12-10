@@ -13,6 +13,7 @@ books/<key>/cuv.json 取出；本程式不含、也不接受任何手打經文�
 英文（BSB，需-003 第一期）：題目有 prompt_en／card_en 時，同樣從 books/<key>/bsb.json 切出並逐筆核對，
 資料加 frag_en、hl_en、ctx_en、note_en、ext_en（排序卡片加 frag_en），另加 name_en、sections_en；
 沒有英文資料的書卷輸出與以前完全相同。介面切換於第二期（dev-plan-en-ui）處理。
+中英譯本有差異（需-005）：題目有 tr_diff 時，經文定位資料與排序卡片加 td: 1（網頁在片段前顯示 †）。
 """
 import hashlib
 import json
@@ -107,6 +108,8 @@ for x in q["locate"]:
                 ctx_en=[{"v": int(n), "t": text_en[ce][n]} for n in ns if n in text_en[ce]],
                 note_en=render_en(x.get("explanation_en", ""), text_en),
                 ext_en=render_en(x.get("explanation_ext_en", ""), text_en) if SHOW_EXT else "")
+    if x.get("tr_diff"):
+        locate[-1]["td"] = 1
 
 order = []
 for o in q["order"]:
@@ -122,6 +125,8 @@ for o in q["order"]:
             if e:
                 cards[-1]["frag_en"] = e[2][e[3]:e[3] + len(it["card_en"])]
                 cards[-1]["v_en"] = int(e[1])
+        if it.get("tr_diff"):
+            cards[-1]["td"] = 1
     order.append({"id": o["qid"], "scope": o["scope"], "cards": cards})
 
 if errors:

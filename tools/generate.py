@@ -5,6 +5,7 @@
 輸出：books/<key>/questions.json
 英文（BSB，需-003）：資料有 fragment_en 時，經文定位題加 prompt_en、ref_en、explanation_en、explanation_ext_en，
 事件排序卡片加 card_en、ref_en；book.json 有 name_en／sections_en 時一併輸出。沒有英文資料時輸出與以前完全相同。
+中英譯本有差異（需-005）：資料有 tr_diff 時，經文定位題與排序卡片加 tr_diff: true。
 """
 import json
 import os
@@ -43,6 +44,8 @@ def order_item(e):
     it = {"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"], "ref": e["fragment_ref"]}
     if e.get("fragment_en_text"):
         it.update(card_en=e["fragment_en_text"], ref_en=e["fragment_en_ref"])
+    if e.get("tr_diff"):
+        it["tr_diff"] = True
     return it
 
 
@@ -138,6 +141,8 @@ def main():
         if r.get("fragment_en_text"):
             locate[-1].update(prompt_en=r["fragment_en_text"], ref_en=r["fragment_en_ref"],
                               explanation_en=r.get("note_en", ""), explanation_ext_en=r.get("note_ext_en", ""))
+        if r.get("tr_diff"):
+            locate[-1]["tr_diff"] = True
 
     # 事件排序：每組 5 個不同章節的事件
     events = [r for r in recs if r["type"] == "event"]

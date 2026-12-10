@@ -9,6 +9,7 @@
    fragment_en（{{qe:…}}）長度 ≤ 20 字、子句邊界、全卷唯一、不得含括號、須在資料範圍內；
    note_en、note_ext_en 不得含手打的雙引號，也不得含與 BSB 連續相同 >= 5 個單字的片段（須用 {{qe:…}}），
    並做仿經文相似度檢查（以單字計）。人名、地名（knowledge.json 的 names_en）除外。
+   tr_diff（選用，只能為 true）：中英譯本在此處內容不同（需-005），須有 fragment_en。
 
 用法：python3 tools/verify.py [--book matthew]
 輸入：books/<key>/cuv.json、books/<key>/knowledge.json
@@ -288,6 +289,11 @@ def main(book):
             for clause, w in fuzzy_hits(plain, list(text[str(ch)].values())):
                 issues.append(f"{f} 疑似仿經文（與原文相似卻不同）：{clause} ≈ {w}")
         issues += check_fragments(r, text)
+        if "tr_diff" in r:   # 中英譯本有差異（需-005，D-087）
+            if r["tr_diff"] is not True:
+                issues.append("tr_diff 只能寫 true（沒有差異就不要寫這個欄位）")
+            if r["type"] not in ("event", "verse") or not r.get("fragment_en"):
+                issues.append("tr_diff 只用於有英文片段 fragment_en 的事件、金句")
         if any(r.get(k) for k in EN_KEYS):
             if shingles is None and text_en is not None:
                 shingles = en_shingles(text_en, EN["editor_min_words_as_quote"])
