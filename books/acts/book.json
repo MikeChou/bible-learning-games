@@ -31,6 +31,8 @@
   ]
  ],
  "prefix": "ac",
+ "stats_code": "acts",
+ "feedback_url": "",
  "out_dir": "web/acts",
  "order": {
   "seed": 20261209,

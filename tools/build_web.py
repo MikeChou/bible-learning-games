@@ -9,6 +9,7 @@ books/<key>/cuv.json 取出；本程式不含、也不接受任何手打經文�
   index.html、sw.js、manifest.webmanifest、icons/*.png
 模板：web/template.html、web/sw.template.js 共用；書卷相關文字以佔位符代入：
   %%BOOK%% 書名｜%%N%% 章數｜%%PFX%% 本機存檔與離線快取的前綴（規格 v2.0 第 5.3 節）
+  %%GC%% 統計事件前綴（book.json stats_code）｜%%FEEDBACK%% 意見回饋表單（book.json feedback_url）
 """
 import hashlib
 import json
@@ -100,11 +101,23 @@ data = {
 }
 
 
+STATS = book.cfg.get("stats_code") or book.key          # 統計事件前綴（共用/上線管理規範 v1.0 第 2 節）
+FEEDBACK = book.cfg.get("feedback_url", "")            # 意見回饋表單（共用規範第 5 節）；空白時關於頁不顯示連結
+if not all(ch.isalnum() and ch.isascii() and not ch.isupper() for ch in STATS):
+    sys.exit(f"stats_code 只能用小寫英文與數字：{STATS!r}")
+if FEEDBACK and not FEEDBACK.startswith("https://forms.gle/"):
+    sys.exit(f"feedback_url 須為 https://forms.gle/ 短網址：{FEEDBACK!r}")
+if not FEEDBACK:
+    print(f"注意：{book.key} 的 book.json 沒有 feedback_url，關於頁不顯示意見回饋連結（不可部署；t_stats 會失敗）")
+
+
 def fill(tpl):
     """代入書卷佔位符；代入後不得殘留任何 %%…%%。"""
     out = (tpl.replace("%%BOOK%%", book.name)
               .replace("%%N%%", str(book.cfg["chapters"]))
-              .replace("%%PFX%%", book.prefix))
+              .replace("%%PFX%%", book.prefix)
+              .replace("%%GC%%", STATS)
+              .replace("%%FEEDBACK%%", FEEDBACK))
     if "%%" in out:
         sys.exit("模板有未代入的佔位符")
     return out

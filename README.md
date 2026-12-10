@@ -3,7 +3,16 @@
 單卷原文小遊戲系列：「這是第幾章？」（經文定位）＋事件排序，每卷一個網頁／App，共用同一套遊戲引擎（規格 v2.0，多卷架構）。
 
 - 馬太福音：https://mikechou.github.io/bible-learning-games/（網頁 v0.7.1）
-- 使徒行傳：製作中（將放在 /acts/）
+- 使徒行傳：https://mikechou.github.io/bible-learning-games/acts/
+
+## 授權
+各部分授權不同，見 `LICENSE`：程式碼 MIT；經文和合本（ChiUn）公版，取自 scrollmapper/bible_databases（MIT）；說明文字與題目設計 CC BY 4.0；背景音樂為公版曲調 NEW BRITAIN（1835）；字型 Noto（OFL，本 repo 不含字型檔）。
+
+## 意見回饋與使用統計（共用/上線管理規範 v1.0）
+- 意見回饋：每卷一份 Google 表單，網址寫在 `books/<key>/book.json` 的 `feedback_url`（關於頁連結）
+- 使用統計：GoatCounter（站名 mikechou，https://mikechou.goatcounter.com）。只在 mikechou.github.io 載入；事件前綴＝`book.json` 的 `stats_code`（馬太福音 `mt`、使徒行傳 `acts`）：
+  `play/locate`、`finish/locate`、`play/order`、`finish/order`、`play/wrong-locate`、`finish/wrong-locate`、`play/wrong-order`、`finish/wrong-order`、`play/leader-locate`、`finish/leader-locate`、`play/leader-order`、`finish/leader-order`、`bgm/on`（finish＝完整一局，中途放棄不計）
+- 測試：`python3 tests/t_stats.py`
 
 ## 目錄
 - `books/<key>/`：每卷一個資料夾（目前 `matthew`、`acts`；使徒行傳題庫 v0.1 草稿，待審核）

@@ -1,0 +1,91 @@
+本專案包含不同授權的內容，請依各部分的授權使用。
+This repository contains material under different licenses. Each part is listed below.
+
+==============================================================================
+1. 程式碼 Code — MIT License
+   範圍：tools/、tests/、web/template.html、web/sw.template.js、books/*/pwa/manifest.webmanifest
+   及各卷輸出網頁（web/index.html、web/acts/index.html 等）中的程式部分（HTML、CSS、JavaScript）
+==============================================================================
+
+MIT License
+
+Copyright (c) 2026 MikeChou
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+==============================================================================
+2. 經文 Scripture text — 和合本（繁體）ChiUn，Public Domain
+   範圍：books/*/cuv.json 及由其取出、內嵌於各卷網頁的經文
+==============================================================================
+
+經文取自 scrollmapper/bible_databases（https://github.com/scrollmapper/bible_databases），
+固定版本 commit 59b18c5af5845728c275d5b7178ad0d024172b1f，檔案 formats/json/ChiUn.json；
+由 tools/extract_book.py 下載、核對 Git blob SHA-1 後取出，只移除斷詞空白。
+該版本中 sources/zh-hant/ChiUn/README.md 標示：「License: Public Domain」。
+
+scrollmapper/bible_databases 本身以 MIT License 釋出，其版權聲明如下：
+
+  MIT License
+
+  Copyright (c) 2024 Scrollmapper
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+==============================================================================
+3. 說明文字與題目設計 Notes and question design — CC BY 4.0
+   範圍：books/*/knowledge.json、books/*/questions.json、books/*/fragment_selection.json
+   中的編者文字（標題、線索、說明、經外／詮釋、分段名稱）與題目選擇；books/*/review/
+==============================================================================
+
+說明文字由 AI（Claude）撰寫，經程式核對與獨立 AI 審核；非權威解經，僅供參考，以聖經原文為準。
+依 Creative Commons Attribution 4.0 International（https://creativecommons.org/licenses/by/4.0/）
+授權；引用時請註明出處（本專案名稱與網址）。其中引用的經文屬第 2 部分（公版）。
+
+==============================================================================
+4. 背景音樂 Background music — 公版曲調 Public Domain tune
+   範圍：web/template.html 中的旋律資料（bgm.MEL、bgm.CHORDS）
+==============================================================================
+
+聖詩曲調 NEW BRITAIN（1835 年出版，公版）。網頁以 Web Audio 即時合成，不含任何錄音；
+伴奏和弦與合成程式屬第 1 部分（MIT）。
+
+==============================================================================
+5. 字型 Fonts — SIL Open Font License 1.1
+==============================================================================
+
+- 網頁文字 Noto Serif TC：執行時由 jsDelivr（@fontsource/noto-serif-tc）載入，本 repo 不含字型檔。
+- App 圖示（books/*/pwa/icons/、web/**/icons/）中的文字以 Noto Serif CJK TC／Noto Sans CJK TC
+  繪製成圖片，由 tools/make_icons.py 產生；本 repo 不含字型檔。
+授權：SIL Open Font License 1.1（https://openfontlicense.org）。

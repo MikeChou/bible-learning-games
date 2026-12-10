@@ -41,6 +41,8 @@
   ]
  ],
  "prefix": "mt",
+ "stats_code": "mt",
+ "feedback_url": "",
  "out_dir": "web",
  "order": {
   "seed": 20261207,
