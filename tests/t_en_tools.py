@@ -2,7 +2,7 @@
 
 1. 子句切分自我一致：馬太福音 BSB 每一節的每個子句，用 span_en 切出後交給 verify 的英文片段檢查，
    都不得有「起點／終點」問題。
-2. 臨時測試卷 zzen（複製馬太福音的 cuv.json、bsb.json、knowledge.json）：
+2. 臨時測試卷 zzen（複製馬太福音的 cuv.json、bsb.json、knowledge.json；先清除複製來的英文欄位，需-004）：
    - 3 筆事件加英文片段（程式從錨點節的子句選出，不手打經文）與英文說明 → verify 通過；
    - 刻意做壞的資料各一筆 → verify 擋下並顯示對應訊息：超過 20 字、起點在句中、不在資料範圍、
      指向 BSB 省略的空節、全卷不唯一、英文說明手打引號、英文說明含 5 字以上 BSB 字句、仿經文；
@@ -29,6 +29,15 @@ import verify  # noqa: E402
 
 ZB, ZW = ROOT / "books/zzen", ROOT / "web/zzen"
 fails = []
+
+
+def strip_en(kb):
+    """清除從馬太福音複製來的英文欄位（*_en、names_en），測試卷只保留本測試自己加的英文（需-004）。"""
+    kb.pop("names_en", None)
+    for r in kb["records"]:
+        for k in [k for k in r if k.endswith("_en")]:
+            del r[k]
+    return kb
 
 
 def check(cond, msg):
@@ -79,7 +88,7 @@ try:
                name_en="Test Book", sections_en=[f"Section {i}" for i in range(1, len(mt.cfg["sections"]) + 1)])
     cfg.pop("review_sheet", None)
     json.dump(cfg, open(ZB / "book.json", "w", encoding="utf-8"), ensure_ascii=False)
-    kb = mt.load("knowledge.json")
+    kb = strip_en(mt.load("knowledge.json"))
     recs = kb["records"]
 
     # 正常資料：前 3 筆有片段的事件

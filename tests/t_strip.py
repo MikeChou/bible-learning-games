@@ -1,7 +1,8 @@
 """章節條版面測試（需-001，D-079）：章數多的書卷改多列，28 章兩卷畫面不變。
 
 建立臨時「50 章測試卷」zz50：第 1–28 章取馬太福音、第 29–50 章取使徒行傳第 1–22 章，
-經文仍全由程式從兩卷 cuv.json 取出（D-011），題目沿用馬太福音 questions.json（只落在 1–28 章，段落改為測試卷的 7 段），
+經文仍全由程式從兩卷 cuv.json 取出（D-011），題目沿用馬太福音 questions.json（只落在 1–28 章，段落改為測試卷的 7 段；
+只測中文版面，複製來的英文欄位先清除，需-004），
 分 7 段、存檔前綴 z5、輸出到 web/zz50/。測試結束後刪除 books/zz50/ 與 web/zz50/。
 
 對馬太福音、使徒行傳、50 章測試卷，在 320／360／390／1200 寬檢查三處章節條：
@@ -30,6 +31,15 @@ OUT = ROOT / "tests/out"
 fails = []
 
 
+def strip_en(x):
+    """遞迴清除 *_en 欄位（book.json 的 name_en、sections_en，questions.json 的英文題目），測試卷只測中文版面（需-004）。"""
+    if isinstance(x, dict):
+        return {k: strip_en(v) for k, v in x.items() if not k.endswith("_en")}
+    if isinstance(x, list):
+        return [strip_en(v) for v in x]
+    return x
+
+
 def check(cond, msg):
     print(("通過 " if cond else "失敗 ") + msg)
     if not cond:
@@ -54,7 +64,8 @@ def make_book():
                sections=[[1, 11, "甲段"], [12, 25, "乙段"], [26, 28, "丙段"], [29, 36, "丁段"],
                          [37, 41, "戊段"], [42, 45, "己段"], [46, 50, "庚段"]])
     cfg.pop("review_sheet", None)
-    q = json.load(open(mt / "questions.json", encoding="utf-8"))
+    cfg = strip_en(cfg)
+    q = strip_en(json.load(open(mt / "questions.json", encoding="utf-8")))
     q["book"] = "測試卷"; q["sections"] = cfg["sections"]   # 網頁的段落取自 questions.json
     json.dump(q, open(ZB / "questions.json", "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(cfg, open(ZB / "book.json", "w", encoding="utf-8"), ensure_ascii=False)

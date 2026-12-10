@@ -1,6 +1,6 @@
 """多卷引擎測試（規格 v2.0 第 5、8 節）：用一卷臨時「測試卷」確認引擎不寫死馬太福音，且兩卷互不干擾。
 
-測試卷 = 馬太福音第 1–9 章（經文仍由程式從 books/matthew/cuv.json 取出，D-011），
+測試卷 = 馬太福音第 1–9 章（經文仍由程式從 books/matthew/cuv.json 取出，D-011；只測中文，複製來的英文欄位先清除，需-004），
 分 3 段、存檔前綴 zz、輸出到 web/zz/。測試結束後刪除 books/zz/ 與 web/zz/。
 
 檢查：
@@ -29,6 +29,15 @@ ZB, ZW = ROOT / "books/zz", ROOT / "web/zz"
 fails = []
 
 
+def strip_en(kb):
+    """清除從馬太福音複製來的英文欄位（*_en、names_en），測試卷只保留本測試自己加的英文（需-004）。"""
+    kb.pop("names_en", None)
+    for r in kb["records"]:
+        for k in [k for k in r if k.endswith("_en")]:
+            del r[k]
+    return kb
+
+
 def check(cond, msg):
     print(("通過 " if cond else "失敗 ") + msg)
     if not cond:
@@ -50,6 +59,7 @@ def make_test_book():
     kb = json.load(open(mt / "knowledge.json", encoding="utf-8"))
     kb["book"] = "測試卷"
     kb["records"] = [r for r in kb["records"] if r["ref"][0] <= 9 and r["type"] in ("event", "verse")]
+    strip_en(kb)
     json.dump(kb, open(ZB / "knowledge.json", "w", encoding="utf-8"), ensure_ascii=False)
     shutil.copytree(mt / "pwa", ZB / "pwa", dirs_exist_ok=True)
     man = json.load(open(ZB / "pwa/manifest.webmanifest", encoding="utf-8"))

@@ -1,7 +1,8 @@
 """顯示語言切換（需-003 第二期，D-081；無參數）。
 
-1. 沒有英文資料的書卷（馬太福音、使徒行傳目前的題庫）不顯示語言切換。
-2. 臨時測試卷 zzbi：複製馬太福音，事件、金句由程式從所在章的 BSB 子句選英文片段（不手打經文；選不到唯一片段的不加），
+1. 各實際書卷（馬太福音、使徒行傳）依自己的資料判斷：有 name_en 且至少一題有 fragment_en 才顯示語言切換
+   （個人首頁與帶領者設定頁）；沒有英文資料的不顯示（需-004：馬太福音已有英文題庫後仍適用）。
+2. 臨時測試卷 zzbi：複製馬太福音（先清除複製來的英文欄位），事件、金句由程式從所在章的 BSB 子句選英文片段（不手打經文；選不到唯一片段的不加），
    英文說明為測試用的非經文句子，name_en、sections_en 設定；經 verify、generate、audit、build_web。
 3. 對 zh／bi／en 三種模式，在 320／360／1200 寬走過主要畫面（首頁、範圍、作答與揭曉、結果、事件排序與檢查、錯題本、
    關於、帶領者設定與作答、公布）：
@@ -36,6 +37,21 @@ CJK = re.compile(r"[㐀-鿿　-〿＀-￯]")
 fails = []
 
 
+def strip_en(kb):
+    """清除從馬太福音複製來的英文欄位（*_en、names_en），測試卷只保留本測試自己加的英文（需-004）。"""
+    kb.pop("names_en", None)
+    for r in kb["records"]:
+        for k in [k for k in r if k.endswith("_en")]:
+            del r[k]
+    return kb
+
+
+def has_en(key):
+    """書卷資料是否應顯示語言切換：book.json 有 name_en，且 knowledge.json 至少一筆有 fragment_en。"""
+    bk = Book(key)
+    return bool(bk.cfg.get("name_en")) and any(r.get("fragment_en") for r in bk.load("knowledge.json")["records"])
+
+
 def check(cond, msg):
     print(("通過 " if cond else "失敗 ") + msg)
     if not cond:
@@ -60,7 +76,7 @@ def make_book():
                sections_en=[f"Part {i}" for i in range(1, len(mt.cfg["sections"]) + 1)])
     cfg.pop("review_sheet", None)
     json.dump(cfg, open(ZB / "book.json", "w", encoding="utf-8"), ensure_ascii=False)
-    kb = mt.load("knowledge.json")
+    kb = strip_en(mt.load("knowledge.json"))
     used, n = set(), 0
     for r in kb["records"]:
         if r["type"] not in ("event", "verse"):
@@ -137,13 +153,16 @@ try:
         check(rc == 0, f"zzbi {tool}：{last}")
     with sync_playwright() as p:
         b = p.chromium.launch()
-        # 1. 沒有英文資料的書卷不顯示切換
-        for key, path in (("mt", ROOT / "web/index.html"), ("acts", ROOT / "web/acts/index.html")):
+        # 1. 實際書卷：依資料決定是否顯示切換
+        for key, path in (("matthew", ROOT / "web/index.html"), ("acts", ROOT / "web/acts/index.html")):
+            want = has_en(key)
+            show = "顯示" if want else "不顯示"
+            say = ("有英文資料，" if want else "沒有英文資料，") + show
             pg = b.new_page()
             pg.goto("file://" + str(path)); pg.wait_for_timeout(150)
-            check(pg.locator(".langs").count() == 0, f"{key}：沒有英文資料，不顯示語言切換")
+            check((pg.locator(".langs").count() > 0) == want, f"{key}：{say}語言切換")
             pg.click('.modes button[data-mode="leader"]')
-            check(pg.locator(".langs").count() == 0, f"{key}：帶領者設定頁也不顯示")
+            check((pg.locator(".langs").count() > 0) == want, f"{key}：帶領者設定頁也{show}")
             pg.close()
         url = "file://" + str(ZW / "index.html")
         # 2. 三種模式走過主要畫面
