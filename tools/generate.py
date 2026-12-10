@@ -3,6 +3,8 @@
 用法：python3 tools/generate.py [--book matthew]
 輸入：books/<key>/knowledge.json、verify_report.json、book.json（分段、事件排序參數）
 輸出：books/<key>/questions.json
+英文（BSB，需-003）：資料有 fragment_en 時，經文定位題加 prompt_en、ref_en、explanation_en、explanation_ext_en，
+事件排序卡片加 card_en、ref_en；book.json 有 name_en／sections_en 時一併輸出。沒有英文資料時輸出與以前完全相同。
 """
 import json
 import os
@@ -10,7 +12,7 @@ import random
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from scripture import render  # noqa: E402
+from scripture import render, render_en  # noqa: E402
 from books import get_book  # noqa: E402
 
 BOOK = None      # 由 main() 依 --book 設定
@@ -37,13 +39,24 @@ def section_of(ch):
     raise ValueError(ch)
 
 
+def order_item(e):
+    it = {"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"], "ref": e["fragment_ref"]}
+    if e.get("fragment_en_text"):
+        it.update(card_en=e["fragment_en_text"], ref_en=e["fragment_en_ref"])
+    return it
+
+
 def order_group(qid, scope, pick):
     return {
         "qid": qid, "game": "order", "scope": scope,
-        "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
-                   "ref": e["fragment_ref"]} for e in pick],
+        "items": [order_item(e) for e in pick],
         "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
     }
+
+
+def tmpl_ref(t):
+    """{{q:章:節:起:迄}} 或 {{qe:…}} → "章:節"。"""
+    return "{}:{}".format(*t.strip("{}").split(":")[1:3])
 
 
 def section_groups_multi(by_sec, oc):
@@ -90,6 +103,7 @@ def main():
     ok = {x["id"]: x for x in rep["results"] if x["passed"]}
     recs = [r for r in kb["records"] if r["id"] in ok]
     text = BOOK.text()
+    text_en = BOOK.text_en()
     # 所有經文字句由程式從原文取出：模板一律在此展開
     for r in recs:
         for f in ("title", "note", "note_ext"):
@@ -98,6 +112,12 @@ def main():
         if r.get("fragment"):
             r["fragment_text"] = render(r["fragment"], text, brackets=False)
             r["fragment_ref"] = "{}:{}".format(*r["fragment"][4:-2].split(":")[0:2])
+        if r.get("fragment_en") and text_en is not None:   # 英文（BSB）：同樣由程式從 bsb.json 取出
+            r["fragment_en_text"] = render_en(r["fragment_en"], text_en, brackets=False)
+            r["fragment_en_ref"] = tmpl_ref(r["fragment_en"])
+            for f in ("note_en", "note_ext_en"):
+                if r.get(f):
+                    r[f] = render_en(r[f], text_en)
 
     locate = []
     for r in recs:
@@ -115,6 +135,9 @@ def main():
             "explanation_ext": r.get("note_ext", ""),
             "confusable": r.get("confusable", []),
         })
+        if r.get("fragment_en_text"):
+            locate[-1].update(prompt_en=r["fragment_en_text"], ref_en=r["fragment_en_ref"],
+                              explanation_en=r.get("note_en", ""), explanation_ext_en=r.get("note_ext_en", ""))
 
     # 事件排序：每組 5 個不同章節的事件
     events = [r for r in recs if r["type"] == "event"]
@@ -135,8 +158,7 @@ def main():
         pick.sort(key=lambda e: (e["ref"][0], e["ref"][1]))
         order.append({
             "qid": f"ORD-{n + 1:02d}", "game": "order", "scope": "全書",
-            "items": [{"source": e["id"], "card": e["fragment_text"], "internal_title": e["title"],
-                       "ref": e["fragment_ref"]} for e in pick],
+            "items": [order_item(e) for e in pick],
             "note": "items 已依正確順序排列；遊戲中會打亂顯示。",
         })
     if "section_groups" in oc:
@@ -166,6 +188,9 @@ def main():
            "locate_scoring": LOCATE_SCORING, "sections": SECTIONS,
            "locate": locate, "order": order, "who": who,
            "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"}
+    for k in ("name_en", "sections_en"):     # 英文書名、段名（需-003；book.json 有才輸出）
+        if k in BOOK.cfg:
+            out[k] = BOOK.cfg[k]
     json.dump(out, open(BOOK.path("questions.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"經文定位 {len(locate)} 題；事件排序 {len(order)} 組；猜人物 {len(who)} 題（第二階段用）")

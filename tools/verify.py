@@ -5,6 +5,10 @@
 2. 引文模板 {{q:章:節:起:迄}} 指向存在的經文且範圍有效。
 3. 編者文字（標題、線索、解說、自訂題目）不得含手打的「」，
    也不得含與經文逐字相同 >= 6 字的片段（必須改用引文模板）；人物、地點名稱除外。
+4. 英文（BSB，需-003；只檢查有英文欄位的資料，沒有英文欄位的書卷結果不變）：
+   fragment_en（{{qe:…}}）長度 ≤ 20 字、子句邊界、全卷唯一、不得含括號、須在資料範圍內；
+   note_en、note_ext_en 不得含手打的雙引號，也不得含與 BSB 連續相同 >= 5 個單字的片段（須用 {{qe:…}}），
+   並做仿經文相似度檢查（以單字計）。人名、地名（knowledge.json 的 names_en）除外。
 
 用法：python3 tools/verify.py [--book matthew]
 輸入：books/<key>/cuv.json、books/<key>/knowledge.json
@@ -17,7 +21,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from scripture import Q_RE, find_runs, render  # noqa: E402
+from scripture import Q_RE, QE_RE, find_runs, render, en_words, en_word_count, en_shingles, find_word_runs  # noqa: E402
 from books import get_book  # noqa: E402
 
 EDITOR_FIELDS = ("title", "note", "note_ext", "prompt")
@@ -130,8 +134,110 @@ def check_fragments(r, text):
     return issues
 
 
+# ---------- 英文（BSB） ----------
+EN = RULES["en"]
+EN_KEYS = ("fragment_en", "note_en", "note_ext_en")
+EN_EDITOR_FIELDS = ("note_en", "note_ext_en")
+EN_CLOSE, EN_OPEN = "”’)", "“‘("
+
+
+def check_one_fragment_en(tmpl, text_en, label, ref=None):
+    m = QE_RE.fullmatch(tmpl or "")
+    if not m:
+        return "", [f"{label} 不是單一英文引文模板 {{{{qe:章:節:起:迄}}}}"]
+    ch, v, a, b = map(int, m.groups())
+    t = text_en.get(str(ch), {}).get(str(v))
+    if not t or not (0 <= a < b <= len(t)):
+        return "", [f"{label} 模板指向無效位置（或 BSB 省略的空節）"]
+    frag, out, bc = t[a:b], [], EN["clause_boundary_chars"]
+    k = a - 1
+    while k >= 0 and t[k] in " " + EN_OPEN:
+        k -= 1
+    while k >= 0 and t[k] in EN_CLOSE:
+        k -= 1
+    if k >= 0 and t[k] not in bc:
+        out.append(f"{label} 起點不在子句開頭：…{t[max(0, a - 12):a]}｜{frag[:20]}")
+    if frag != frag.strip():
+        out.append(f"{label} 頭尾含空白")
+    tail = frag.rstrip(EN_CLOSE)
+    rest = t[b:].lstrip(EN_CLOSE)
+    if not (tail and tail[-1] in bc) and rest and rest[0] not in bc:
+        out.append(f"{label} 終點斷在半句：{frag[-20:]}｜{t[b:b + 12]}…")
+    n = en_word_count(frag)
+    if n > EN["max_words_per_fragment"]:
+        out.append(f"{label} 超過 {EN['max_words_per_fragment']} 個單字（{n} 字）")
+    for c in EN["forbid_in_fragment"]:
+        if c in frag:
+            out.append(f"{label} 含禁用字元「{c}」")
+    if ref is not None:
+        rc, rs, re_ = ref
+        if ch != rc or not (rs <= v <= re_):
+            out.append(f"{label} 的經文 {ch}:{v} 不在資料範圍 {rc}:{rs}-{re_} 內")
+    return frag, out
+
+
+def fuzzy_hits_en(s, verses):
+    """仿經文偵測（英文）：編者文字的子句（>= fuzzy_min_words 字）與本章某節相似度 >= fuzzy_ratio，卻不是原文。"""
+    out = []
+    for clause in re.split(r"[.,;:!?—]", s):
+        c = en_words(clause)
+        if len(c) < EN["fuzzy_min_words"]:
+            continue
+        for vt in verses:
+            w = en_words(vt)
+            if any(w[k:k + len(c)] == c for k in range(len(w))):
+                continue
+            hit = next((w[k:k + len(c) + 2] for k in range(0, max(1, len(w) - len(c) + 1))
+                        if difflib.SequenceMatcher(None, c, w[k:k + len(c) + 2]).ratio() >= EN["fuzzy_ratio"]), None)
+            if hit:
+                out.append((clause.strip(), " ".join(hit)))
+                break
+    return out
+
+
+def check_english(r, text_en, book_en, shingles, names_en):
+    """有英文欄位的資料才呼叫。"""
+    if text_en is None:
+        return ["有英文欄位，但本卷沒有 bsb.json（先執行 extract_book.py --translation bsb）"]
+    issues, ch = [], r["ref"][0]
+    if r.get("fragment_en"):
+        if r["type"] not in ("event", "verse"):
+            issues.append("fragment_en 只用於事件、金句")
+        frag, iss = check_one_fragment_en(r["fragment_en"], text_en, "英文片段", r["ref"])
+        issues += iss
+        if frag and EN["locate_fragment_must_be_unique_in_book"] and book_en.count(frag) > 1:
+            issues.append(f"英文片段在本卷出現 {book_en.count(frag)} 次，經文定位答案會有爭議")
+    elif r["type"] in ("event", "verse") and (r.get("note_en") or r.get("note_ext_en")):
+        issues.append("有英文說明但缺少英文片段 fragment_en")
+    for f in EN_EDITOR_FIELDS:
+        s = r.get(f)
+        if not s:
+            continue
+        for m in QE_RE.finditer(s):
+            qc, qv, a, b = map(int, m.groups())
+            t = text_en.get(str(qc), {}).get(str(qv))
+            if not t or not (0 <= a < b <= len(t)):
+                issues.append(f"{f} 的英文引文模板無效：{m.group(0)}")
+        if Q_RE.search(s):
+            issues.append(f"{f} 含中文引文模板（英文欄位只能用 {{{{qe:…}}}}）")
+        bare = QE_RE.sub("", s)
+        if any(c in bare for c in "“”\""):
+            issues.append(f"{f} 含手打的雙引號（引文必須用 {{{{qe:…}}}}）")
+        masked = bare
+        for n in sorted(names_en, key=len, reverse=True):
+            masked = re.sub(rf"\b{re.escape(n)}\b", "·", masked)
+        for run, rc, rv in find_word_runs(masked, text_en, shingles, EN["editor_min_words_as_quote"]):
+            issues.append(f"{f} 含未經模板的 BSB 字句（{rc}:{rv}）：{run}")
+        for clause, w in fuzzy_hits_en(masked, list(text_en.get(str(ch), {}).values())):
+            issues.append(f"{f} 疑似仿經文（與 BSB 相似卻不同）：{clause} ≈ {w}")
+    return issues
+
+
 def main(book):
     text = book.text()
+    text_en = book.text_en()
+    book_en = "\n".join(vv for c in (text_en or {}).values() for vv in c.values())
+    shingles = None
     kb = book.load("knowledge.json")
     out_path = book.path("verify_report.json")
     names = {r["title"] for r in kb["records"] if r["type"] in ("person", "place")}
@@ -182,6 +288,10 @@ def main(book):
             for clause, w in fuzzy_hits(plain, list(text[str(ch)].values())):
                 issues.append(f"{f} 疑似仿經文（與原文相似卻不同）：{clause} ≈ {w}")
         issues += check_fragments(r, text)
+        if any(r.get(k) for k in EN_KEYS):
+            if shingles is None and text_en is not None:
+                shingles = en_shingles(text_en, EN["editor_min_words_as_quote"])
+            issues += check_english(r, text_en, book_en, shingles, kb.get("names_en", []))
         results.append({
             "id": r["id"], "type": r["type"],
             "title": render(r["title"], text), "ref": f"{ch}:{vs}" + ("" if vs == ve else f"-{ve}"),

@@ -9,5 +9,15 @@
   "forbid_in_fragment": [
     "（",
     "）"
-  ]
+  ],
+  "en": {
+    "note": "英文 BSB 片段規則（需-003、D-081；聖Q94-a）。以英文單字計（所有格、縮寫算一個字）；片段起訖須在子句邊界；全卷唯一；不得含括號類字元。",
+    "max_words_per_fragment": 20,
+    "clause_boundary_chars": ".,;:!?—",
+    "locate_fragment_must_be_unique_in_book": true,
+    "forbid_in_fragment": ["(", ")", "[", "]", "{", "}"],
+    "editor_min_words_as_quote": 5,
+    "fuzzy_min_words": 6,
+    "fuzzy_ratio": 0.75
+  }
 }

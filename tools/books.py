@@ -3,6 +3,7 @@
 每卷一個資料夾 books/<key>/：
   book.json            書名、章數、分段、存檔前綴、輸出位置、事件排序參數
   cuv.json             和合本原文（只能由程式取出，D-011）
+  bsb.json             英文 BSB 原文（選用；只能由程式取出，D-081）
   knowledge.json       知識資料庫
   verify_report.json   驗證結果
   questions.json       自動產生的題目
@@ -39,6 +40,13 @@ class Book:
     def text(self):
         """經文原文（章 → 節 → 文字）。"""
         return self.load("cuv.json")["chapters"]
+
+    def has_en(self):
+        return self.path("bsb.json").exists()
+
+    def text_en(self):
+        """英文 BSB 原文（章 → 節 → 文字）；沒有 bsb.json 時回傳 None。"""
+        return self.load("bsb.json")["chapters"] if self.has_en() else None
 
 
 def get_book(argv=None, description=None):
