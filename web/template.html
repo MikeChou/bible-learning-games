@@ -48,10 +48,22 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .cell.picked{box-shadow:0 0 0 3px var(--ink) inset;background:color-mix(in srgb,var(--c) 40%,#fff)}
 .cell.picked.correct{box-shadow:0 0 0 3px #fff inset;background:var(--hit)}
 .cell .m{position:absolute;left:3px;right:3px;bottom:3px;height:4px;border-radius:2px;background:var(--c);opacity:var(--o,0)}
+/* 章數多（超過 STRIP_ONE_ROW 章，例：創世記 50 章）：每列 10 章、多列，段名改為圖例（需-001，D-079） */
+.strip.multi{grid-template-columns:repeat(10,minmax(0,1fr));max-width:640px}
+.strip.multi .cell{grid-row:auto;aspect-ratio:auto;min-height:0;height:46px;font-size:1rem}
+.strip-legend{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.strip-legend .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.strip-legend .lg::before{content:"";width:12px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--c) 45%,#fff);border:1px solid var(--c)}
+body.leader .strip.multi{max-width:920px;gap:5px}
+body.leader .strip.multi .cell{height:62px;font-size:1.35rem}
+body.leader .strip-legend{font-size:1rem}
 @media (max-width:640px){
-  .strip{grid-template-columns:repeat(14,1fr)}
+  .strip{grid-template-columns:repeat(14,minmax(0,1fr))} /* minmax：320px 寬不橫向溢出（需-001） */
   .strip .sec-label{display:none}
   .cell{grid-row:auto;aspect-ratio:auto;min-height:0;height:40px;font-size:.85rem}
+  .strip.multi{grid-template-columns:repeat(10,minmax(0,1fr))}
+  .strip.multi .cell{height:42px;font-size:.95rem}
+  body.leader .strip.multi .cell{height:48px;font-size:1.1rem}
   .brand small{display:none}
   header.top{padding:14px 16px}
   .wrap{padding:0 16px 48px}
@@ -355,11 +367,20 @@ function resetWrong(game, scKey){
 }
 
 /* ---------- 章節條 ---------- */
+const STRIP_ONE_ROW = 30;   // 超過此章數改為每列 10 章（需-001）；28 章的兩卷維持原樣
 function strip({onPick, mastery=false, range=[1,N]}={}){
   const el = document.createElement("div");
-  el.className = "strip";
+  const multi = N > STRIP_ONE_ROW;
+  el.className = multi ? "strip multi" : "strip";
   el.setAttribute("role","group"); el.setAttribute("aria-label","第 1 到 %%N%% 章");
-  DATA.sections.forEach(([a,b,name],i) => {
+  if (multi){
+    const lg = document.createElement("div"); lg.className = "strip-legend";
+    DATA.sections.forEach(([a,b,name],i) => {
+      const t = document.createElement("span"); t.className = "lg"; t.style.setProperty("--c", secColor(i+1));
+      t.textContent = `${name} ${a}–${b}`; lg.append(t);
+    });
+    el.append(lg);
+  } else DATA.sections.forEach(([a,b,name],i) => {
     const l = document.createElement("div");
     l.className = "sec-label"; l.textContent = name;
     l.style.gridColumn = `${a} / ${b+1}`; l.style.setProperty("--c", secColor(i+1));
