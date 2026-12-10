@@ -1,0 +1,91 @@
+{
+ "reviewer": "independent-agent",
+ "model": "Claude Opus 5.5 (claude-opus-5-5)",
+ "kb_version": "1.0+en",
+ "reviewed": "2026-12-10",
+ "prompt_file": "books/matthew/review/ai_review_en_v02_prompt.md",
+ "summary": "第二輪只審第一輪後修改的 9 項。E04、E07、E38 的新英文片段切點正確、與中文題同一事件且同章，句首連接詞或缺主詞問題已解決，辨識度提高（E38 有燈與油，不再可能與 7 章混淆；E07 不含天上聲音，不會與 17:5 混淆）。E21 英文說明已改為「集中收錄許多」的意思，與中文一致；第3段英文段名具體準確。三組排序卡片順序正確。唯一 flag 為 E09（low）：BSB 4:18 的人名字句與 10:2 使徒名單開頭幾乎相同，建議在英文說明加 Careful 提醒；此混淆不影響 ORD-04 排序。",
+ "items": [
+  {
+   "id": "LOC-E04",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "新片段為 2:14 整節（去掉節末逗號，16 字），從節首含主詞切到節尾，切點與 knowledge.json 的 {{qe:2:14:0:75}} 相符，第一輪「無主詞、像半句」的問題已解決。與中文題同節，ref_en 與 answer_chapter 同為第2章。片段前半與 2:21 開頭幾乎相同，但兩者同在第2章，且「夜間」「埃及」只有本節同時出現（by night 另見 28:13，Egypt 見 2:13–19），不影響答案；2:13 是天使的吩咐，與本節同章。片段以 he 指約瑟，單獨看仍可辨識為逃往埃及。",
+   "evidence": "2:14; 2:13; 2:15; 2:19; 2:21; 28:13",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E07",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "新片段為 3:16 後兩個子句（20 字，在上限），以 Suddenly 起頭，切點與 {{qe:3:16:60:165}} 相符，第一輪「以小寫 and 起頭」的問題已解決。天開了一語全卷只在 3:16，鴿子意象只在 3:16（10:16、21:12 的鴿子無關受洗），辨識度更好。片段不含天上的聲音與雲彩，不會與 17:5 變像混淆；12:28 雖有神的靈字樣，但無天開、鴿子。說明（3:17 與 17:5 聲音的話相同）未改，第一輪已核對無誤。",
+   "evidence": "3:16; 3:17; 17:5; 10:16; 21:12; 12:28",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E09",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "新片段改用 4:18（11 字），在事件範圍 4:18–20 內，ref_en 與 answer_chapter 同為第4章，切點與 {{qe:4:18:48:111}} 相符；以大寫 He 起頭，第一輪連接詞問題已解決。但 BSB 10:2 十二使徒名單開頭的人名順序與本片段幾乎逐字相同（西門稱為彼得、他兄弟安得烈），這是和合本中文題（4:19）沒有的混淆；只靠 He saw two brothers 這個敘事動作分辨，對不熟的英語讀者可能誤選第10章。另 4:21 也有「看見另外兄弟二人」，但同在第4章不影響答案；20:24 的 two brothers 是雅各約翰，語境不同。中英模式中文顯示 4:19、英文顯示 4:18，屬同一事件，可接受。",
+   "evidence": "4:18; 4:19; 4:21; 10:2; 20:24",
+   "suggestion": "可接受現狀；建議在 explanation_en 補一句 Careful: 提醒同樣兩個名字也出現在 10:2 十二使徒名單開頭（中文 explanation 可同步加對應的注意句，或只加英文）。若不想加說明，可改用 4:18 後句（撒網、他們本是打魚的），惟該句不含人名。"
+  },
+  {
+   "id": "LOC-E21",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "explanation_en 改為 brings together many of the parables about the kingdom of heaven，已不再暗示收錄「全部」天國比喻（18、20、22、25 章另有），與中文「集中記載天國的比喻」意思一致，英文自然。程式比對與 BSB 無 5 字以上連續相同字句；無手打雙引號。片段與延伸說明未改。",
+   "evidence": "13:3; 13:24; 13:31; 13:33; 13:44; 13:45; 13:47; 18:23; 20:1; 22:2; 25:1",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E38",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "新片段改用 25:3（14 字），在事件範圍 25:1–13 內，ref_en 與 answer_chapter 同為第25章，切點與 {{qe:25:3:0:71}} 相符。片段同時有愚拙、燈、油，全卷中燈與油並見只在 25 章（5:15、6:22 的燈無油；13 章的 soil 不是油），不會與 7:24–27 聰明人／愚拙人蓋房子或其他比喻混淆，辨識度比第一輪的 25:2 明顯提高。與中文題 25:1 為同一比喻。",
+   "evidence": "25:1; 25:3; 25:4; 25:8; 7:26; 5:15; 6:22",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-02",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "卡片順序 2:14 → 13:3 → 18:22 → 22:21 → 26:26 正確。2:14 卡片改為含主詞的整節（16 字），與中文卡片同節，單獨可辨識，中英模式長度可接受。18:22 譯本差異依本輪指令已另案處理，不再審。",
+   "evidence": "2:14; 13:3; 18:22; 22:21; 26:26",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-04",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "卡片順序 4 → 6:10 → 15:38 → 23:24 → 27:35 正確。E09 卡片改為 4:18（中文卡片仍為 4:19，同一事件），11 字，以大寫起頭。即使玩家把此卡誤認為 10:2 使徒名單，第10章仍落在 6:10 與 15:38 之間，排序結果不受影響。",
+   "evidence": "4:18; 4:19; 10:2; 6:10; 15:38; 23:24; 27:35",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-05",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "卡片順序 3:16 → 7:25 → 9:21 → 13:31 → 27:51 正確。3:16 卡片改為 20 字（天開了＋鴿子），辨識度更好；但本組 3:16 與 7:25 兩張都是 20 字，中英模式並列時本組卡片偏長，仍在規則上限內，且依本輪指令長卡片維持現狀，故不列為問題。",
+   "evidence": "3:16; 7:25; 9:21; 13:31; 27:51",
+   "suggestion": ""
+  },
+  {
+   "id": "BOOK-EN",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "第3段改為 Miracles and the Sending of the Twelve，準確對應中文「神蹟與差遣」與第8–10章內容（第10章呼召並差遣十二使徒），比第一輪的 the Mission 具體。the Twelve 作為十二使徒的稱呼在英語常見，BSB 本身亦有此用法。此段名比其他段名略長，句型與其他段名不完全一致，但可接受。name_en 與其餘六段未改。",
+   "evidence": "book.json sections 8–10; 10:1; 10:2; 10:5; 26:14",
+   "suggestion": ""
+  }
+ ]
+}

@@ -1,0 +1,694 @@
+{
+ "reviewer": "independent-agent",
+ "model": "Claude Opus 5.5 (claude-opus-5-5)",
+ "kb_version": "1.0+en",
+ "reviewed": "2026-12-10",
+ "prompt_file": "books/matthew/review/ai_review_en_v01_prompt.md",
+ "summary": "馬太福音英文題庫整體品質良好：63 題經文定位的英文片段全部與中文題同節或同一事件範圍（E38 已知改為 25:2），ref_en 與 answer_chapter 同章，11 組事件排序卡片順序正確。英文說明的事實與出處經 bsb.json 逐項核對無誤，與中文說明意思一致，英文自然持平；延伸說明（五大講論、申命記出處、轉折點等）屬常見看法，仍請人工確認。沒有 high 等級問題；主要須處理的是 18:22 中英譯本數字不同（77 次與 70×7 次）在中英模式並列卻無說明，以及介面 how_pc 的書名與實際安裝名稱不符。其餘多為片段以小寫連接詞或動詞起頭、長卡片、措辭一致性等 low 等級建議。",
+ "items": [
+  {
+   "id": "LOC-E01",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節（家譜開頭）；說明「三段各十四代」與 1:17 相符，中英意思一致。",
+   "evidence": "1:2; 1:17",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E02",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節，指約瑟受命娶馬利亞；以小寫 do 起頭但語意完整。「Careful:」說明所列 2:13、2:19 兩次夢中顯現經核對正確，與中文一致。英文他章雖常見同一勸慰語（10:26、14:27、28:5 等），但片段後半點名馬利亞，不致混淆。",
+   "evidence": "1:20; 1:21; 2:13; 2:19",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E03",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節；東方之星只見於第2章（2:9 同章），辨識度足。",
+   "evidence": "2:2; 2:9",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E04",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節、事件正確，辨識無虞（2:13、2:21 類似字句皆在同章）。但片段以動詞起頭、沒有主詞，單獨作為題目或排序卡片（ORD-02）讀來像半句，略不自然。",
+   "evidence": "2:14; 2:13; 2:21",
+   "suggestion": "可接受；若片段工具日後允許，可考慮改從同節開頭切（含主詞的子句），但需注意 20 字上限。"
+  },
+  {
+   "id": "LOC-E05",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節，點出伯利恆與兩歲以下男孩，辨識度高；19 字，長度在上限內。以小寫 he 起頭但語意完整。",
+   "evidence": "2:16",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E06",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "英文片段與中文同節（以賽亞書預言、施洗約翰）。11:10 也有預備道路的引文，但用字不同，不致混淆。",
+   "evidence": "3:3; 11:10",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E07",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "對應正確（同節）；說明所述 3:17 與 17:5 天上聲音的話相同，經 bsb.json 核對正確，中英意思一致。片段以小寫連接詞 and 起頭，單獨顯示（及 ORD-05 卡片）略顯突兀。12:28 雖也出現「神的靈」字樣，但片段有鴿子意象，辨識度足。",
+   "evidence": "3:16; 3:17; 17:5; 12:28",
+   "suggestion": "可接受；若片段規則日後允許去掉開頭連接詞，可從其後的子句起切。"
+  },
+  {
+   "id": "LOC-E08",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；說明「三次都引經回答」與 4:4、4:7、4:10 相符。延伸說明所列申命記出處（8:3、6:16、6:13）與三次回答的順序對應，屬常見說法，但申命記不在本卷檔案內，請人工確認。",
+   "evidence": "4:2; 4:4; 4:7; 4:10",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E09",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "對應正確（同節）。片段以小寫 and 起頭，前面切掉了呼召的話，單獨讀起來像接續句；熟悉的讀者仍可辨識，辨識度足。",
+   "evidence": "4:19",
+   "suggestion": "可接受；若片段工具允許，可考慮去掉開頭連接詞。"
+  },
+  {
+   "id": "LOC-E10",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明引用的 {{qe:7:28}} 切在子句結尾（逗號前），位置恰當；同一套語亦見於 19:1，但說明已註明 7:28，不致誤導。延伸說明「五大講論（5–7、10、13、18、24–25章）」是常見學術分法，持平；請人工確認。",
+   "evidence": "5:4; 7:28; 19:1",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E11",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（主禱文）。26:42 客西馬尼禱告也有「願你的旨意成就」的相近語，但片段前半屬主禱文特有，辨識度足。",
+   "evidence": "6:10; 26:42",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E12",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；7:27 有平行句但同在第7章，不影響答案。說明「登山寶訓的結尾比喻」正確。片段 20 字，在上限內。",
+   "evidence": "7:25; 7:27",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E13",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明所列 10:8（差遣十二門徒的吩咐）、11:5（回答約翰門徒）經核對正確，與中文一致。",
+   "evidence": "8:2; 10:8; 11:5; 11:14",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E14",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（百夫長的僕人），英文自然，辨識度足。",
+   "evidence": "8:6",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E15",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；14:32 風停的記載用字不同，不致混淆。",
+   "evidence": "8:27; 14:32",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E16",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；說明「10:3 稱他為稅吏馬太」經核對正確。延伸說明「傳統上以馬太命名」持平。",
+   "evidence": "9:9; 10:3",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E17",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明提到 14:36 病人求摸衣裳，經核對正確（BSB 該節用 fringe，說明未提但不影響正確性），中英意思一致。",
+   "evidence": "9:21; 14:36",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E18",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。4:23、9:35 也有「各樣疾病」的同一組英文詞，但片段前半「賜權柄制伏污鬼」只見於第10章，辨識度足。片段 20 字，作排序卡片（ORD-08）時偏長。延伸說明「第二段講論」持平。",
+   "evidence": "10:1; 4:23; 9:35",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E19",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（約翰差人問耶穌），英文自然。",
+   "evidence": "11:3",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E20",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（安息日掐麥穗），辨識度足。",
+   "evidence": "12:1",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E21",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "對應正確。英文說明說第13章 collects the kingdom parables，語氣像是「收錄所有天國比喻」，但 18、20、22、25 章另有天國比喻；中文「集中記載」意思較準。延伸說明「第三段講論」持平。",
+   "evidence": "13:3; 18:23; 20:1; 22:2; 25:1",
+   "suggestion": "把 explanation_en 改為「第13章集中收錄了多則天國比喻」的意思，例如：Chapter 13 brings together many of Jesus’ parables about the kingdom of heaven."
+  },
+  {
+   "id": "LOC-E22",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明所述 17:20 以芥菜種比喻信心，經核對正確，與中文一致。「天國好像…」的開頭句型在 18:23、20:1、22:2 等多處出現，但片段有芥菜種，辨識度足。",
+   "evidence": "13:31; 17:20",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E23",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（施洗約翰被斬），辨識度高。",
+   "evidence": "14:11",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E24",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。與 15:38 英文句型幾乎相同，只差數字與一兩字（已列 confusable E27）；數字可區分，屬刻意設計的易混題。說明所述第15章七個餅、四千人及 16:9 回顧，經核對正確。",
+   "evidence": "14:21; 15:38; 16:9; 15:34",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E25",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（海面行走），辨識度足。",
+   "evidence": "14:26",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E26",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。片段前半與 9:27、20:30–31 瞎子的呼求用字相近，但後半「女兒被鬼附」只見於第15章，辨識度足。",
+   "evidence": "15:22; 9:27; 20:30; 20:31",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E27",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。與 14:21 句型幾乎相同（已列 confusable E24），靠數字區分。說明所述第14章五餅二魚、16:10 回顧，經核對正確。",
+   "evidence": "15:38; 14:21; 16:10; 14:17",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E28",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。26:63 大祭司的質問同節含「永生神」與「基督、神的兒子」字樣，略有相近，但和合本同樣如此，並非英文新增的混淆；說明 16:21 起預言受難經核對正確。延伸說明「全書轉折點」為常見看法，持平。",
+   "evidence": "16:16; 16:21; 26:63; 14:33",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E29",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（登山變像），辨識度高。",
+   "evidence": "17:2",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E30",
+   "verdict": "flag",
+   "severity": "medium",
+   "clue_sufficient": true,
+   "issue": "對應正確（同節）。BSB 此處譯為 77 次，和合本為 70×7（490）次，兩譯本數字不同。中英模式中英文並列時玩家會看到明顯不一致，且本題目前沒有任何說明，可能引起疑問或誤以為出錯；同一卡片也出現在 ORD-02、ORD-S5。",
+   "evidence": "18:22",
+   "suggestion": "為本題加中英說明，簡述原文數字可解作「七十七次」或「七十個七次」，不同譯本譯法不同，重點都是要不斷饒恕（屬譯本差異說明，請人工確認措辭）；英文說明不要照抄 BSB 句子。"
+  },
+  {
+   "id": "LOC-E31",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（少年財主），英文片段切在子句結尾，語意完整。",
+   "evidence": "19:22",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E32",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。denarius 也見於 18:28、22:19，葡萄園也見於 21 章兩個比喻，但「一天一錢銀子」的組合只見於第20章，辨識度足（難度 3 合理）。",
+   "evidence": "20:2; 18:28; 22:19; 21:28; 21:33",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E33",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（凱旋進城），辨識度高。",
+   "evidence": "21:8",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E34",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（潔淨聖殿）。片段保留內層單引號，網頁再加外層雙引號，顯示上合理。",
+   "evidence": "21:13",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E35",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（納稅給凱撒），英文自然。",
+   "evidence": "22:21",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E36",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（最大的誡命）；「主你的神」字樣在 4:7、4:10 亦有，但全句只見於第22章。",
+   "evidence": "22:37; 4:7; 4:10",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E37",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明「BSB 無 23:14，僅見於部分較晚抄本」與 bsb.json 的 empty_verses 相符；「較晚抄本」屬經文鑑別的一般說法，大致持平，但 bsb.json 無法驗證，請人工確認。中文說明著重和合本標為異文，英文著重 BSB 省略，兩者並列時意思相容。",
+   "evidence": "23:24; 23:14",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E38",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "已知改節（中文 25:1，英文 25:2），同一比喻範圍，對應正確。但英文片段沒有童女、燈、新郎等關鍵詞，只靠「五個愚拙、五個聰明」辨識；熟悉的讀者可以認出，但 7:24–27 也有聰明人／愚拙人的對比，較不熟的英語讀者可能誤選第7章。",
+   "evidence": "25:1; 25:2; 7:24; 7:26",
+   "suggestion": "可接受；若要提高辨識度，可在說明中補一句「十個童女的比喻（25:1–13）」，或日後在 25:1–13 範圍內另找含燈或新郎字樣的合格子句。"
+  },
+  {
+   "id": "LOC-E39",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（才幹的比喻）。25:22 同章有兩千的平行句；18:24 也提到 talents，但片段的 five talents 指向第25章，辨識度足。",
+   "evidence": "25:20; 25:22; 18:24",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E40",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（綿羊山羊的審判）。5:19 有 least of 字樣，但全句不同，不致混淆。",
+   "evidence": "25:40; 5:19",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E41",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（伯大尼女人以香膏澆耶穌），辨識度足。",
+   "evidence": "26:7",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E42",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（猶大出賣耶穌）。",
+   "evidence": "26:15",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E43",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（設立聖餐）。",
+   "evidence": "26:26",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E44",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（客西馬尼）。",
+   "evidence": "26:36",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E45",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（彼得三次不認主後雞叫）；26:34、26:75 相近字句同在第26章，不影響答案。",
+   "evidence": "26:74; 26:34; 26:75",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E46",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（猶大丟銀錢、吊死），17 字，英文完整。",
+   "evidence": "27:5",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E47",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "同節但不同子句：中文片段是彼拉多的宣告，英文片段是洗手的動作（引語被 he said 隔開，難切出合格片段）。同一事件、同一節，對應正確，洗手的意象辨識度高。27:4 猶大的話雖有相近字詞，但英文片段不涉及。",
+   "evidence": "27:24; 27:4",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E48",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（拈鬮分衣），辨識度高。",
+   "evidence": "27:35",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E49",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（幔子裂開），辨識度高。",
+   "evidence": "27:51",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E50",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（空墳墓），辨識度高。",
+   "evidence": "28:6",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E51",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；說明「以大使命作結」持平，中英一致。",
+   "evidence": "28:19; 28:18; 28:20",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V01",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（八福第一福）。「天國」字樣全書多處出現，但全句只見於第5章。",
+   "evidence": "5:3",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V02",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確，辨識度高。",
+   "evidence": "5:14",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V03",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（愛仇敵），以小寫 love 起頭但為命令句，自然。",
+   "evidence": "5:44",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V04",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確，辨識度高。BSB 本節用了 unto，屬原文用字，非錯誤。",
+   "evidence": "6:33; 12:28; 23:36",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V05",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；英文因 20 字上限只取前兩個子句（中文含叩門），仍足以辨識。",
+   "evidence": "7:7; 11:29",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V06",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確；延伸說明「常被稱為金律」為常見說法，持平。",
+   "evidence": "7:12",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V07",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確，辨識度高。",
+   "evidence": "11:28",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V08",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。說明所述 10:38 也講背十字架，經核對正確，與中文一致。",
+   "evidence": "16:24; 10:38",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V09",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確，辨識度高。",
+   "evidence": "18:20",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V11",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確。「世代的終結」字樣在 13、24 章多次出現，但「我常與你們同在」只見於第28章。",
+   "evidence": "28:20; 13:39; 13:40; 13:49; 24:3",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V12",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（第一次試探的回答），辨識度足。",
+   "evidence": "4:4",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-V13",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "對應正確（以馬內利預言）；片段切在子句結尾，未含括號，符合規則。",
+   "evidence": "1:23",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-01",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "卡片依章節先後排列，順序正確；五張英文卡片皆與中文同節，單獨看可辨識。",
+   "evidence": "1:2; 6:10; 8:6; 14:26; 19:22",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-02",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "順序正確。2:14 卡片以動詞起頭、無主詞，單獨作卡片略像半句；18:22 卡片在中英模式會並列 77 次與 70×7 次，可能引起疑問（見 LOC-E30）。",
+   "evidence": "2:14; 13:3; 18:22; 22:21; 26:26",
+   "suggestion": "處理方式同 LOC-E30（加說明）；2:14 可接受。"
+  },
+  {
+   "id": "ORD-03",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確。2:16 卡片 19 字、27:5 卡片 17 字，中英模式較長但辨識度高。",
+   "evidence": "2:16; 9:9; 11:3; 14:11; 27:5",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-04",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確。15:38 卡片沒有 14:21 同時出現，數字可辨；4:19 卡片以小寫 and 起頭，可接受。",
+   "evidence": "4:19; 6:10; 15:38; 23:24; 27:35",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-05",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確。7:25 卡片 20 字，中英模式偏長但可辨識；3:16 以 and 起頭，可接受。",
+   "evidence": "3:16; 7:25; 9:21; 13:31; 27:51",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-06",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確，各卡片簡短、辨識度高。",
+   "evidence": "4:2; 8:2; 13:3; 14:21; 28:6",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-07",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確。27:24 卡片沒點名彼拉多，但洗手的意象足以辨識。",
+   "evidence": "3:3; 6:10; 8:6; 15:22; 27:24",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-08",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "順序正確。本組有兩張 20 字的長卡片（7:25、10:1），中英模式卡片會很長，在手機上可能需要捲動才能排序。",
+   "evidence": "1:20; 7:25; 10:1; 12:1; 26:15",
+   "suggestion": "可接受；若版面擁擠，可考慮換用同組其他較短的英文片段，或在 UI 上縮小中英模式卡片中英文字級。"
+  },
+  {
+   "id": "ORD-S1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確，英文卡片皆可辨識。本組只有 4 張卡片（中文同），非英文問題。",
+   "evidence": "1:2; 2:2; 3:3; 4:2",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S5",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "順序正確。18:22 卡片在中英模式並列 77 次與 70×7 次的譯本差異（見 LOC-E30）。",
+   "evidence": "14:11; 15:22; 16:16; 17:2; 18:22",
+   "suggestion": "同 LOC-E30。"
+  },
+  {
+   "id": "ORD-S6",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序正確，各卡片可辨識。",
+   "evidence": "19:22; 20:2; 21:8; 22:21; 23:24",
+   "suggestion": ""
+  },
+  {
+   "id": "BOOK-EN",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "name_en「Matthew」正確；七個段名與中文段名、章數範圍一一相符，意思準確。小問題：Miracles and the Mission 的 the Mission 較籠統，中文「差遣」指第10章差派十二門徒；各段名句型不一（名詞片語、動名詞 Training…、介系詞片語 On the Way…），但中文原本也不一致，可接受。19–25 章後半已在耶路撒冷，On the Way to Jerusalem 與中文「往耶路撒冷」一致。",
+   "evidence": "book.json sections 1–4, 5–7, 8–10, 11–13, 14–18, 19–25, 26–28",
+   "suggestion": "可考慮把第3段改為 Miracles and the Sending of the Twelve（或 Miracles and Mission），其餘維持。"
+  },
+  {
+   "id": "UI-EN",
+   "verdict": "flag",
+   "severity": "medium",
+   "clue_sufficient": null,
+   "issue": "how_pc：英文說「選單中選 Install Matthew」，但 manifest 的 name／short_name 是中文書名，瀏覽器選單實際顯示中文，英文使用者會找不到該項（中文版用 %%BOOK%% 才一致）；note_ext：Note (beyond the text / interpretation) 不自然；chapter 縮寫不一致：opt_range、l_head 用 Ch.，mark 用 ch.，其他用 chapter／Chapters（句中小寫本身正確）；prog_loc：只寫 3 / 10，沒有 Question 或 Q，與 prog_ord 的 set 3 / 10 不對稱；avail_half：括號內數字無單位（中文有「題」）；g_wrong／back_wrong／wb_*：Review 與 Reveal 字形相近，且不如中文「錯題本」明確；brand_small、hero_p 用 scripture 小寫，英文說明（LOC-E08）與關於頁用 Scripture 大寫，大小寫不一致；tie：多組同分時以逗號連接（Team 1, Team 2 tie…），兩組時宜用 and；語言切換鈕（langBar）在英文模式仍只顯示「中」「中英」，不懂中文者不易理解；mastery_h：My mastery 略生硬；aboutPageEn 稱回饋表單 is in Chinese and English，請人工確認表單確有英文。其餘 Solo／Leader 用詞前後一致，無漏翻或殘留中文（靜態 HTML 中文會由 applyStatic 換掉），與 T.zh 意思一致，語氣適合教會小組與個人。",
+   "evidence": "web/template.html T.en；books/matthew/pwa/manifest.webmanifest",
+   "suggestion": "how_pc 改為不寫書名，例如 choose “Install app” in the menu（或改用 manifest 的中文名）；note_ext 改為 Note (background / interpretation) 或 Background & interpretation；統一縮寫為 Ch.（或全部用 chapter）；prog_loc 改為 Q ${i} / ${n}；avail_half 括號內加 questions；g_wrong 改為 Missed Questions（back_wrong 對應改為 Back to Missed Questions）；統一 Scripture 大寫；tie 兩組時用 and 連接；語言鈕加 title／aria-label（Chinese、Chinese + English、English）；mastery_h 可改 My progress。以上轉總規劃線。"
+  }
+ ]
+}

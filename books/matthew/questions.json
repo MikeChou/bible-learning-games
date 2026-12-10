@@ -56,7 +56,11 @@
    "difficulty": 1,
    "explanation": "家譜分成三段，每段十四代（1:17）。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Abraham was the father of Isaac, Isaac the father of Jacob",
+   "ref_en": "1:2",
+   "explanation_en": "The genealogy is arranged in three sets of fourteen generations (1:17).",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E02",
@@ -71,7 +75,11 @@
    "difficulty": 2,
    "explanation": "注意：2:13、2:19 天使又兩次在夢中向約瑟顯現；本題指的是第一次（1:20-21）。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "do not be afraid to embrace Mary as your wife",
+   "ref_en": "1:20",
+   "explanation_en": "Careful: an angel appears to Joseph in a dream two more times (2:13, 2:19). This question is about the first time (1:20–21).",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E03",
@@ -86,7 +94,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "We saw His star in the east and have come to worship Him.",
+   "ref_en": "2:2",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E04",
@@ -101,7 +113,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
+   "ref_en": "2:14",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E05",
@@ -116,7 +132,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "he put to death all the boys in Bethlehem and its vicinity who were two years old and under",
+   "ref_en": "2:16",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E06",
@@ -131,7 +151,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Prepare the way for the Lord, make straight paths for Him.",
+   "ref_en": "3:3",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E07",
@@ -146,7 +170,11 @@
    "difficulty": 1,
    "explanation": "注意：3:17 天上的聲音所說的話，在 17:5 耶穌變像時也再次出現。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him.",
+   "ref_en": "3:16",
+   "explanation_en": "Careful: the words spoken from heaven in 3:17 are heard again when Jesus is transfigured (17:5).",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E08",
@@ -161,7 +189,11 @@
    "difficulty": 1,
    "explanation": "耶穌三次都引用經上所記的話回答（4:4、4:7、4:10）。",
    "explanation_ext": "所引經文出自申命記（申8:3、6:16、6:13）。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "After fasting forty days and forty nights, He was hungry.",
+   "ref_en": "4:2",
+   "explanation_en": "Each of the three times, Jesus replies by citing Scripture (4:4, 4:7, 4:10).",
+   "explanation_ext_en": "The passages He cites are from Deuteronomy (Deut 8:3, 6:16, 6:13)."
   },
   {
    "qid": "LOC-E09",
@@ -176,7 +208,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "He saw two brothers, Simon called Peter and his brother Andrew.",
+   "ref_en": "4:18",
+   "explanation_en": "Careful: 10:2–4 lists these brothers again among the Twelve, but here Jesus first calls them at the lakeshore (4:18–20).",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E10",
@@ -191,7 +227,11 @@
    "difficulty": 1,
    "explanation": "7:28 以「耶穌講完了這些話」作結，登山寶訓到此結束。",
    "explanation_ext": "學者常把馬太福音的講論分為五大段（5–7、10、13、18、24–25章），登山寶訓是第一段。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Blessed are those who mourn, for they will be comforted.",
+   "ref_en": "5:4",
+   "explanation_en": "The Sermon on the Mount closes at 7:28: “When Jesus had finished saying these things”.",
+   "explanation_ext_en": "Scholars often divide Matthew’s teaching into five major discourses (chapters 5–7, 10, 13, 18, 24–25). The Sermon on the Mount is the first."
   },
   {
    "qid": "LOC-E11",
@@ -206,7 +246,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
+   "ref_en": "6:10",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E12",
@@ -221,7 +265,11 @@
    "difficulty": 2,
    "explanation": "登山寶訓以這個比喻作結尾。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
+   "ref_en": "7:25",
+   "explanation_en": "This parable is the closing illustration of the Sermon on the Mount.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E13",
@@ -236,7 +284,11 @@
    "difficulty": 2,
    "explanation": "注意：10:8、11:5 也提到長大痲瘋的得潔淨，但那是差遣的吩咐與對約翰的回答；這件事本身在第8章。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Lord, if You are willing, You can make me clean.",
+   "ref_en": "8:2",
+   "explanation_en": "Careful: 10:8 and 11:5 also mention lepers being cleansed, but those are Jesus’ instructions to the Twelve and His reply to John. This healing itself is in chapter 8.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E14",
@@ -251,7 +303,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
+   "ref_en": "8:6",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E15",
@@ -266,7 +322,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "What kind of man is this? Even the winds and the sea obey Him!",
+   "ref_en": "8:27",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E16",
@@ -281,7 +341,11 @@
    "difficulty": 2,
    "explanation": "10:3 的使徒名單稱他為稅吏馬太。",
    "explanation_ext": "傳統上本書以馬太命名。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "He saw a man named Matthew sitting at the tax booth.",
+   "ref_en": "9:9",
+   "explanation_en": "The list of apostles in 10:3 calls him Matthew the tax collector.",
+   "explanation_ext_en": "By tradition, this Gospel bears Matthew’s name."
   },
   {
    "qid": "LOC-E17",
@@ -296,7 +360,11 @@
    "difficulty": 2,
    "explanation": "注意：14:36 也有許多病人摸耶穌的衣裳繸子，但這位婦人的事在第9章。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "If only I touch His cloak, I will be healed.",
+   "ref_en": "9:21",
+   "explanation_en": "Careful: in 14:36 many sick people also reach for Jesus’ cloak, but this woman’s story is in chapter 9.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E18",
@@ -311,7 +379,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "五大講論的第二段。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Jesus gave them authority over unclean spirits, so that they could drive them out and heal every disease and sickness.",
+   "ref_en": "10:1",
+   "explanation_en": "",
+   "explanation_ext_en": "The second of the five major discourses."
   },
   {
    "qid": "LOC-E19",
@@ -326,7 +398,11 @@
    "difficulty": 3,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Are You the One who was to come, or should we look for someone else?",
+   "ref_en": "11:3",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E20",
@@ -341,7 +417,11 @@
    "difficulty": 3,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "His disciples were hungry and began to pick the heads of grain and eat them.",
+   "ref_en": "12:1",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E21",
@@ -356,7 +436,11 @@
    "difficulty": 1,
    "explanation": "第13章集中記載天國的比喻。",
    "explanation_ext": "五大講論的第三段。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "A farmer went out to sow his seed.",
+   "ref_en": "13:3",
+   "explanation_en": "Chapter 13 brings together many of the parables about the kingdom of heaven.",
+   "explanation_ext_en": "The third of the five major discourses."
   },
   {
    "qid": "LOC-E22",
@@ -371,7 +455,11 @@
    "difficulty": 2,
    "explanation": "注意：17:20 耶穌也以芥菜種比喻信心，但天國比喻在第13章。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "The kingdom of heaven is like a mustard seed that a man planted in his field.",
+   "ref_en": "13:31",
+   "explanation_en": "Careful: in 17:20 Jesus also uses a mustard seed as a picture of faith, but the kingdom parable is in chapter 13.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E23",
@@ -386,7 +474,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "John’s head was brought in on a platter and presented to the girl",
+   "ref_en": "14:11",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E24",
@@ -403,7 +495,11 @@
    "explanation_ext": "",
    "confusable": [
     "E27"
-   ]
+   ],
+   "prompt_en": "About five thousand men were fed, in addition to women and children.",
+   "ref_en": "14:21",
+   "explanation_en": "Careful: chapter 15 has a second feeding, with seven loaves and four thousand men. Jesus recalls this miracle in 16:9, but the event itself is in chapter 14.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E25",
@@ -418,7 +514,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "When the disciples saw Him walking on the sea, they were terrified.",
+   "ref_en": "14:26",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E26",
@@ -433,7 +533,11 @@
    "difficulty": 3,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Lord, Son of David, have mercy on me! My daughter is miserably possessed by a demon.",
+   "ref_en": "15:22",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E27",
@@ -450,7 +554,11 @@
    "explanation_ext": "",
    "confusable": [
     "E24"
-   ]
+   ],
+   "prompt_en": "A total of four thousand men were fed, in addition to women and children.",
+   "ref_en": "15:38",
+   "explanation_en": "Careful: chapter 14 has the feeding of five thousand with five loaves and two fish. Jesus recalls this miracle in 16:10, but the event itself is in chapter 15.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E28",
@@ -465,7 +573,11 @@
    "difficulty": 2,
    "explanation": "16:21 起，耶穌開始向門徒說明自己將要受苦、被殺並復活。",
    "explanation_ext": "常被視為全書的轉折點。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "You are the Christ, the Son of the living God.",
+   "ref_en": "16:16",
+   "explanation_en": "Starting at 16:21, Jesus tells His disciples openly about His coming suffering, death, and resurrection.",
+   "explanation_ext_en": "Often seen as the turning point of the whole book."
   },
   {
    "qid": "LOC-E29",
@@ -480,7 +592,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "His face shone like the sun, and His clothes became as white as the light.",
+   "ref_en": "17:2",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E30",
@@ -495,7 +611,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "五大講論的第四段。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "not just seven times, but seventy-seven times!",
+   "ref_en": "18:22",
+   "explanation_en": "",
+   "explanation_ext_en": "The fourth of the five major discourses."
   },
   {
    "qid": "LOC-E31",
@@ -510,7 +630,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "When the young man heard this, he went away in sorrow",
+   "ref_en": "19:22",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E32",
@@ -525,7 +649,11 @@
    "difficulty": 3,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "He agreed to pay them a denarius for the day and sent them into his vineyard.",
+   "ref_en": "20:2",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E33",
@@ -540,7 +668,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "A massive crowd spread their cloaks on the road",
+   "ref_en": "21:8",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E34",
@@ -555,7 +687,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "‘My house will be called a house of prayer.’ But you are making it ‘a den of robbers.’",
+   "ref_en": "21:13",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E35",
@@ -570,7 +706,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Give to Caesar what is Caesar’s, and to God what is God’s.",
+   "ref_en": "22:21",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E36",
@@ -585,7 +725,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Love the Lord your God with all your heart and with all your soul and with all your mind.",
+   "ref_en": "22:37",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E37",
@@ -600,7 +744,11 @@
    "difficulty": 2,
    "explanation": "23:14 在和合本中是有古卷加的異文。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "You strain out a gnat but swallow a camel.",
+   "ref_en": "23:24",
+   "explanation_en": "Verse 23:14 is not in the BSB text; it appears only in some manuscripts.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E38",
@@ -615,7 +763,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "24–25章是五大講論的第五段，講末世與預備。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "The foolish ones took their lamps but did not take along any extra oil.",
+   "ref_en": "25:3",
+   "explanation_en": "",
+   "explanation_ext_en": "Chapters 24–25 form the fifth major discourse, on the last days and being prepared."
   },
   {
    "qid": "LOC-E39",
@@ -630,7 +782,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "you entrusted me with five talents.",
+   "ref_en": "25:20",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E40",
@@ -645,7 +801,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "whatever you did for one of the least of these brothers of Mine, you did for Me.",
+   "ref_en": "25:40",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E41",
@@ -660,7 +820,11 @@
    "difficulty": 3,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "a woman came to Him with an alabaster jar of expensive perfume",
+   "ref_en": "26:7",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E42",
@@ -675,7 +839,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "What are you willing to give me if I hand Him over to you?",
+   "ref_en": "26:15",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E43",
@@ -690,7 +858,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Take and eat; this is My body.",
+   "ref_en": "26:26",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E44",
@@ -705,7 +877,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Sit here while I go over there and pray.",
+   "ref_en": "26:36",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E45",
@@ -720,7 +896,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "And immediately a rooster crowed.",
+   "ref_en": "26:74",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E46",
@@ -735,7 +915,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "So Judas threw the silver into the temple and left. Then he went away and hanged himself.",
+   "ref_en": "27:5",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E47",
@@ -750,7 +934,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "he took water and washed his hands before the crowd.",
+   "ref_en": "27:24",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E48",
@@ -765,7 +953,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "When they had crucified Him, they divided up His garments by casting lots.",
+   "ref_en": "27:35",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E49",
@@ -780,7 +972,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "At that moment the veil of the temple was torn in two from top to bottom.",
+   "ref_en": "27:51",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E50",
@@ -795,7 +991,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "He is not here; He has risen, just as He said!",
+   "ref_en": "28:6",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-E51",
@@ -810,7 +1010,11 @@
    "difficulty": 1,
    "explanation": "全書以大使命結束。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Therefore go and make disciples of all nations",
+   "ref_en": "28:19",
+   "explanation_en": "The book closes with the Great Commission.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V01",
@@ -825,7 +1029,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Blessed are the poor in spirit, for theirs is the kingdom of heaven.",
+   "ref_en": "5:3",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V02",
@@ -840,7 +1048,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "You are the light of the world.",
+   "ref_en": "5:14",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V03",
@@ -855,7 +1067,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "love your enemies and pray for those who persecute you",
+   "ref_en": "5:44",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V04",
@@ -870,7 +1086,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "But seek first the kingdom of God and His righteousness, and all these things will be added unto you.",
+   "ref_en": "6:33",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V05",
@@ -885,7 +1105,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Ask, and it will be given to you; seek, and you will find",
+   "ref_en": "7:7",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V06",
@@ -900,7 +1124,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "常被稱為金律。",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "In everything, then, do to others as you would have them do to you.",
+   "ref_en": "7:12",
+   "explanation_en": "",
+   "explanation_ext_en": "Often called the Golden Rule."
   },
   {
    "qid": "LOC-V07",
@@ -915,7 +1143,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Come to Me, all you who are weary and burdened, and I will give you rest.",
+   "ref_en": "11:28",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V08",
@@ -930,7 +1162,11 @@
    "difficulty": 2,
    "explanation": "注意：10:38 也提到背十字架跟從主，但講到捨己的這句在第16章。",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "If anyone wants to come after Me, he must deny himself and take up his cross and follow Me.",
+   "ref_en": "16:24",
+   "explanation_en": "Careful: 10:38 also speaks of carrying one’s cross, but the saying about denying oneself is in chapter 16.",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V09",
@@ -945,7 +1181,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "For where two or three gather together in My name, there am I with them.",
+   "ref_en": "18:20",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V11",
@@ -960,7 +1200,11 @@
    "difficulty": 1,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "And surely I am with you always, even to the end of the age.",
+   "ref_en": "28:20",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V12",
@@ -975,7 +1219,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Man shall not live on bread alone, but on every word that comes from the mouth of God.",
+   "ref_en": "4:4",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   },
   {
    "qid": "LOC-V13",
@@ -990,7 +1238,11 @@
    "difficulty": 2,
    "explanation": "",
    "explanation_ext": "",
-   "confusable": []
+   "confusable": [],
+   "prompt_en": "Behold, the virgin will be with child and will give birth to a son",
+   "ref_en": "1:23",
+   "explanation_en": "",
+   "explanation_ext_en": ""
   }
  ],
  "order": [
@@ -1003,31 +1255,41 @@
      "source": "E01",
      "card": "亞伯拉罕生以撒；以撒生雅各",
      "internal_title": "全書開頭：耶穌的家譜，三組各十四代",
-     "ref": "1:2"
+     "ref": "1:2",
+     "card_en": "Abraham was the father of Isaac, Isaac the father of Jacob",
+     "ref_en": "1:2"
     },
     {
      "source": "E11",
      "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
      "internal_title": "耶穌教導門徒主禱文",
-     "ref": "6:10"
+     "ref": "6:10",
+     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
+     "ref_en": "6:10"
     },
     {
      "source": "E14",
      "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
      "internal_title": "百夫長的僕人得醫治",
-     "ref": "8:6"
+     "ref": "8:6",
+     "card_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
+     "ref_en": "8:6"
     },
     {
      "source": "E25",
      "card": "門徒看見他在海面上走，就驚慌了",
      "internal_title": "耶穌夜裡步行海上，彼得也下船走向他",
-     "ref": "14:26"
+     "ref": "14:26",
+     "card_en": "When the disciples saw Him walking on the sea, they were terrified.",
+     "ref_en": "14:26"
     },
     {
      "source": "E31",
      "card": "那少年人聽見這話，就憂憂愁愁地走了",
      "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:22"
+     "ref": "19:22",
+     "card_en": "When the young man heard this, he went away in sorrow",
+     "ref_en": "19:22"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1041,31 +1303,41 @@
      "source": "E04",
      "card": "夜間帶著小孩子和他母親往埃及去",
      "internal_title": "約瑟連夜帶全家逃到埃及",
-     "ref": "2:14"
+     "ref": "2:14",
+     "card_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
+     "ref_en": "2:14"
     },
     {
      "source": "E21",
      "card": "有一個撒種的出去撒種",
      "internal_title": "撒種的比喻",
-     "ref": "13:3"
+     "ref": "13:3",
+     "card_en": "A farmer went out to sow his seed.",
+     "ref_en": "13:3"
     },
     {
      "source": "E30",
      "card": "不是到七次，乃是到七十個七次",
      "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
-     "ref": "18:22"
+     "ref": "18:22",
+     "card_en": "not just seven times, but seventy-seven times!",
+     "ref_en": "18:22"
     },
     {
      "source": "E35",
      "card": "凱撒的物當歸給凱撒；神的物當歸給神",
      "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
-     "ref": "22:21"
+     "ref": "22:21",
+     "card_en": "Give to Caesar what is Caesar’s, and to God what is God’s.",
+     "ref_en": "22:21"
     },
     {
      "source": "E43",
      "card": "你們拿著吃，這是我的身體",
      "internal_title": "最後的晚餐：耶穌擘餅說「這是我的身體」",
-     "ref": "26:26"
+     "ref": "26:26",
+     "card_en": "Take and eat; this is My body.",
+     "ref_en": "26:26"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1079,31 +1351,41 @@
      "source": "E05",
      "card": "凡兩歲以裡的，都殺盡了",
      "internal_title": "希律殺伯利恆兩歲以裡的男孩",
-     "ref": "2:16"
+     "ref": "2:16",
+     "card_en": "he put to death all the boys in Bethlehem and its vicinity who were two years old and under",
+     "ref_en": "2:16"
     },
     {
      "source": "E16",
      "card": "看見一個人名叫馬太，坐在稅關上",
      "internal_title": "耶穌呼召稅吏馬太",
-     "ref": "9:9"
+     "ref": "9:9",
+     "card_en": "He saw a man named Matthew sitting at the tax booth.",
+     "ref_en": "9:9"
     },
     {
      "source": "E19",
      "card": "那將要來的是你嗎？還是我們等候別人呢",
      "internal_title": "施洗約翰在監裡差門徒問耶穌",
-     "ref": "11:3"
+     "ref": "11:3",
+     "card_en": "Are You the One who was to come, or should we look for someone else?",
+     "ref_en": "11:3"
     },
     {
      "source": "E23",
      "card": "把頭放在盤子裡，拿來給了女子",
      "internal_title": "施洗約翰被希律斬首",
-     "ref": "14:11"
+     "ref": "14:11",
+     "card_en": "John’s head was brought in on a platter and presented to the girl",
+     "ref_en": "14:11"
     },
     {
      "source": "E46",
      "card": "猶大就把那銀錢丟在殿裡，出去吊死了",
      "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
-     "ref": "27:5"
+     "ref": "27:5",
+     "card_en": "So Judas threw the silver into the temple and left. Then he went away and hanged himself.",
+     "ref_en": "27:5"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1117,31 +1399,41 @@
      "source": "E09",
      "card": "我要叫你們得人如得魚一樣",
      "internal_title": "呼召彼得和安得烈：得人如得魚",
-     "ref": "4:19"
+     "ref": "4:19",
+     "card_en": "He saw two brothers, Simon called Peter and his brother Andrew.",
+     "ref_en": "4:18"
     },
     {
      "source": "E11",
      "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
      "internal_title": "耶穌教導門徒主禱文",
-     "ref": "6:10"
+     "ref": "6:10",
+     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
+     "ref_en": "6:10"
     },
     {
      "source": "E27",
      "card": "吃的人，除了婦女孩子，共有四千",
      "internal_title": "七個餅，餵飽四千人",
-     "ref": "15:38"
+     "ref": "15:38",
+     "card_en": "A total of four thousand men were fed, in addition to women and children.",
+     "ref_en": "15:38"
     },
     {
      "source": "E37",
      "card": "蠓蟲你們就濾出來，駱駝你們倒吞下去",
      "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
-     "ref": "23:24"
+     "ref": "23:24",
+     "card_en": "You strain out a gnat but swallow a camel.",
+     "ref_en": "23:24"
     },
     {
      "source": "E48",
      "card": "他們既將他釘在十字架上，就拈鬮分他的衣服",
      "internal_title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
-     "ref": "27:35"
+     "ref": "27:35",
+     "card_en": "When they had crucified Him, they divided up His garments by casting lots.",
+     "ref_en": "27:35"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1155,31 +1447,41 @@
      "source": "E07",
      "card": "他就看見神的靈彷彿鴿子降下",
      "internal_title": "耶穌受洗，天上有聲音稱他為愛子",
-     "ref": "3:16"
+     "ref": "3:16",
+     "card_en": "Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him.",
+     "ref_en": "3:16"
     },
     {
      "source": "E12",
      "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
      "internal_title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:25"
+     "ref": "7:25",
+     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
+     "ref_en": "7:25"
     },
     {
      "source": "E17",
      "card": "我只摸他的衣裳，就必痊癒",
      "internal_title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
-     "ref": "9:21"
+     "ref": "9:21",
+     "card_en": "If only I touch His cloak, I will be healed.",
+     "ref_en": "9:21"
     },
     {
      "source": "E22",
      "card": "天國好像一粒芥菜種",
      "internal_title": "芥菜種的天國比喻",
-     "ref": "13:31"
+     "ref": "13:31",
+     "card_en": "The kingdom of heaven is like a mustard seed that a man planted in his field.",
+     "ref_en": "13:31"
     },
     {
      "source": "E49",
      "card": "忽然，殿裡的幔子從上到下裂為兩半",
      "internal_title": "耶穌斷氣時，聖殿的幔子裂為兩半",
-     "ref": "27:51"
+     "ref": "27:51",
+     "card_en": "At that moment the veil of the temple was torn in two from top to bottom.",
+     "ref_en": "27:51"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1193,31 +1495,41 @@
      "source": "E08",
      "card": "他禁食四十晝夜，後來就餓了",
      "internal_title": "耶穌在曠野受魔鬼試探",
-     "ref": "4:2"
+     "ref": "4:2",
+     "card_en": "After fasting forty days and forty nights, He was hungry.",
+     "ref_en": "4:2"
     },
     {
      "source": "E13",
      "card": "主若肯，必能叫我潔淨了",
      "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
-     "ref": "8:2"
+     "ref": "8:2",
+     "card_en": "Lord, if You are willing, You can make me clean.",
+     "ref_en": "8:2"
     },
     {
      "source": "E21",
      "card": "有一個撒種的出去撒種",
      "internal_title": "撒種的比喻",
-     "ref": "13:3"
+     "ref": "13:3",
+     "card_en": "A farmer went out to sow his seed.",
+     "ref_en": "13:3"
     },
     {
      "source": "E24",
      "card": "吃的人，除了婦女孩子，約有五千",
      "internal_title": "五餅二魚，餵飽五千人",
-     "ref": "14:21"
+     "ref": "14:21",
+     "card_en": "About five thousand men were fed, in addition to women and children.",
+     "ref_en": "14:21"
     },
     {
      "source": "E50",
      "card": "他不在這裡，照他所說的，已經復活了",
      "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
-     "ref": "28:6"
+     "ref": "28:6",
+     "card_en": "He is not here; He has risen, just as He said!",
+     "ref_en": "28:6"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1231,31 +1543,41 @@
      "source": "E06",
      "card": "預備主的道，修直他的路！",
      "internal_title": "施洗約翰在曠野傳悔改的道",
-     "ref": "3:3"
+     "ref": "3:3",
+     "card_en": "Prepare the way for the Lord, make straight paths for Him.",
+     "ref_en": "3:3"
     },
     {
      "source": "E11",
      "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
      "internal_title": "耶穌教導門徒主禱文",
-     "ref": "6:10"
+     "ref": "6:10",
+     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
+     "ref_en": "6:10"
     },
     {
      "source": "E14",
      "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
      "internal_title": "百夫長的僕人得醫治",
-     "ref": "8:6"
+     "ref": "8:6",
+     "card_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
+     "ref_en": "8:6"
     },
     {
      "source": "E26",
      "card": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
      "internal_title": "迦南婦人的信心",
-     "ref": "15:22"
+     "ref": "15:22",
+     "card_en": "Lord, Son of David, have mercy on me! My daughter is miserably possessed by a demon.",
+     "ref_en": "15:22"
     },
     {
      "source": "E47",
      "card": "流這義人的血，罪不在我，你們承當吧",
      "internal_title": "彼拉多當眾洗手",
-     "ref": "27:24"
+     "ref": "27:24",
+     "card_en": "he took water and washed his hands before the crowd.",
+     "ref_en": "27:24"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1269,31 +1591,41 @@
      "source": "E02",
      "card": "只管娶過你的妻子馬利亞來",
      "internal_title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
-     "ref": "1:20"
+     "ref": "1:20",
+     "card_en": "do not be afraid to embrace Mary as your wife",
+     "ref_en": "1:20"
     },
     {
      "source": "E12",
      "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
      "internal_title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:25"
+     "ref": "7:25",
+     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
+     "ref_en": "7:25"
     },
     {
      "source": "E18",
      "card": "給他們權柄，能趕逐污鬼，並醫治各樣的病症",
      "internal_title": "耶穌差遣十二使徒",
-     "ref": "10:1"
+     "ref": "10:1",
+     "card_en": "Jesus gave them authority over unclean spirits, so that they could drive them out and heal every disease and sickness.",
+     "ref_en": "10:1"
     },
     {
      "source": "E20",
      "card": "他的門徒餓了，就掐起麥穗來吃",
      "internal_title": "門徒在安息日掐麥穗",
-     "ref": "12:1"
+     "ref": "12:1",
+     "card_en": "His disciples were hungry and began to pick the heads of grain and eat them.",
+     "ref_en": "12:1"
     },
     {
      "source": "E42",
      "card": "我把他交給你們，你們願意給我多少錢",
      "internal_title": "猶大向祭司長出賣耶穌，收了銀錢",
-     "ref": "26:15"
+     "ref": "26:15",
+     "card_en": "What are you willing to give me if I hand Him over to you?",
+     "ref_en": "26:15"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1307,25 +1639,33 @@
      "source": "E01",
      "card": "亞伯拉罕生以撒；以撒生雅各",
      "internal_title": "全書開頭：耶穌的家譜，三組各十四代",
-     "ref": "1:2"
+     "ref": "1:2",
+     "card_en": "Abraham was the father of Isaac, Isaac the father of Jacob",
+     "ref_en": "1:2"
     },
     {
      "source": "E03",
      "card": "我們在東方看見他的星，特來拜他",
      "internal_title": "東方的博士來朝拜新生的王",
-     "ref": "2:2"
+     "ref": "2:2",
+     "card_en": "We saw His star in the east and have come to worship Him.",
+     "ref_en": "2:2"
     },
     {
      "source": "E06",
      "card": "預備主的道，修直他的路！",
      "internal_title": "施洗約翰在曠野傳悔改的道",
-     "ref": "3:3"
+     "ref": "3:3",
+     "card_en": "Prepare the way for the Lord, make straight paths for Him.",
+     "ref_en": "3:3"
     },
     {
      "source": "E08",
      "card": "他禁食四十晝夜，後來就餓了",
      "internal_title": "耶穌在曠野受魔鬼試探",
-     "ref": "4:2"
+     "ref": "4:2",
+     "card_en": "After fasting forty days and forty nights, He was hungry.",
+     "ref_en": "4:2"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1339,31 +1679,41 @@
      "source": "E23",
      "card": "把頭放在盤子裡，拿來給了女子",
      "internal_title": "施洗約翰被希律斬首",
-     "ref": "14:11"
+     "ref": "14:11",
+     "card_en": "John’s head was brought in on a platter and presented to the girl",
+     "ref_en": "14:11"
     },
     {
      "source": "E26",
      "card": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
      "internal_title": "迦南婦人的信心",
-     "ref": "15:22"
+     "ref": "15:22",
+     "card_en": "Lord, Son of David, have mercy on me! My daughter is miserably possessed by a demon.",
+     "ref_en": "15:22"
     },
     {
      "source": "E28",
      "card": "你是基督，是永生神的兒子",
      "internal_title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
-     "ref": "16:16"
+     "ref": "16:16",
+     "card_en": "You are the Christ, the Son of the living God.",
+     "ref_en": "16:16"
     },
     {
      "source": "E29",
      "card": "臉面明亮如日頭，衣裳潔白如光",
      "internal_title": "耶穌在高山上變像",
-     "ref": "17:2"
+     "ref": "17:2",
+     "card_en": "His face shone like the sun, and His clothes became as white as the light.",
+     "ref_en": "17:2"
     },
     {
      "source": "E30",
      "card": "不是到七次，乃是到七十個七次",
      "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
-     "ref": "18:22"
+     "ref": "18:22",
+     "card_en": "not just seven times, but seventy-seven times!",
+     "ref_en": "18:22"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1377,31 +1727,41 @@
      "source": "E31",
      "card": "那少年人聽見這話，就憂憂愁愁地走了",
      "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:22"
+     "ref": "19:22",
+     "card_en": "When the young man heard this, he went away in sorrow",
+     "ref_en": "19:22"
     },
     {
      "source": "E32",
      "card": "和工人講定一天一錢銀子",
      "internal_title": "葡萄園工人的比喻：先來後來的都得一錢銀子",
-     "ref": "20:2"
+     "ref": "20:2",
+     "card_en": "He agreed to pay them a denarius for the day and sent them into his vineyard.",
+     "ref_en": "20:2"
     },
     {
      "source": "E33",
      "card": "眾人多半把衣服鋪在路上",
      "internal_title": "耶穌騎驢進耶路撒冷",
-     "ref": "21:8"
+     "ref": "21:8",
+     "card_en": "A massive crowd spread their cloaks on the road",
+     "ref_en": "21:8"
     },
     {
      "source": "E35",
      "card": "凱撒的物當歸給凱撒；神的物當歸給神",
      "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
-     "ref": "22:21"
+     "ref": "22:21",
+     "card_en": "Give to Caesar what is Caesar’s, and to God what is God’s.",
+     "ref_en": "22:21"
     },
     {
      "source": "E37",
      "card": "蠓蟲你們就濾出來，駱駝你們倒吞下去",
      "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
-     "ref": "23:24"
+     "ref": "23:24",
+     "card_en": "You strain out a gnat but swallow a camel.",
+     "ref_en": "23:24"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1663,5 +2023,15 @@
    ]
   }
  ],
- "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」"
+ "display_rule": "玩家看到的題目、卡片、線索全為原文片段；internal_title 僅供內部，不顯示給玩家；explanation 顯示時標示為「說明」",
+ "name_en": "Matthew",
+ "sections_en": [
+  "Birth and Preparation",
+  "The Sermon on the Mount",
+  "Miracles and the Sending of the Twelve",
+  "Opposition and Kingdom Parables",
+  "Training the Disciples",
+  "On the Way to Jerusalem",
+  "Passion and Resurrection"
+ ]
 }
