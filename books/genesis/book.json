@@ -1,0 +1,11 @@
+{
+ "key": "genesis",
+ "name": "創世記",
+ "chapters": 50,
+ "source_book": "Genesis",
+ "sections": [],
+ "prefix": "gn",
+ "stats_code": "gen",
+ "out_dir": "web/genesis",
+ "note": "書卷設定草案（T 對話 T1，2026-12-10）。key、prefix gn、stats_code gen、out_dir web/genesis 依總規劃配給（D-078）。分段、題量、事件排序參數、feedback_url、圖示款式待使用者決定（見 Project 文件 聖經學習遊戲/書卷/genesis/書卷規格_v0.1草案.md），未決定前不得產生網頁。"
+}
