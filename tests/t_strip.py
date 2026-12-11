@@ -79,9 +79,12 @@ MEASURE = """() => {
   const w = Math.min(...cells.map(c => c.getBoundingClientRect().width));
   const h = Math.min(...cells.map(c => c.getBoundingClientRect().height));
   const clip = cells.filter(c => c.scrollWidth > c.clientWidth + 1).length;
+  const rs = cells.map(c => c.getBoundingClientRect());
+  const overlap = rs.filter((r,i) => i && Math.abs(r.top - rs[i-1].top) < 1 && r.left < rs[i-1].right - 0.5).length
+                + (rs.some(r => r.right > s.getBoundingClientRect().right + 0.5) ? 1 : 0);   // 章格互相重疊或超出章節條（AA）
   const lg = s.parentElement.querySelector('.strip-legend');
   return {n: cells.length, rows: tops.size, perRow, w: Math.round(w*10)/10, h: Math.round(h),
-          clip, legend: lg && getComputedStyle(lg).display !== 'none' ? lg.querySelectorAll('.lg').length : 0,
+          clip, overlap, legend: lg && getComputedStyle(lg).display !== 'none' ? lg.querySelectorAll('.lg').length : 0,
           over: document.documentElement.scrollWidth > innerWidth};
 }"""
 
@@ -110,14 +113,14 @@ try:
         for tag, path, N, _ in books:
             nsec = len(json.load(open(ROOT / {"mt": "books/matthew", "acts": "books/acts", "zz50": "books/zz50"}[tag]
                                       / "book.json", encoding="utf-8"))["sections"])
-            for w in (320, 360, 390, 1200):
+            for w in (320, 360, 390, 641, 768, 900, 1200):   # 641／768／900：平板寬度不溢出（AA）
                 pg = b.new_page(viewport={"width": w, "height": 860 if w > 640 else 760})
                 errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
                 res = screens(pg, "file://" + str(path), tag, w)
                 for scr, m in res.items():
                     lab = f"{tag} {w}px {scr}"
                     print(f"  {lab}: {m}")
-                    check(m["n"] == N and not m["over"] and m["clip"] == 0, f"{lab}：{N} 格、不溢出、章號不超出")
+                    check(m["n"] == N and not m["over"] and m["clip"] == 0 and m["overlap"] == 0, f"{lab}：{N} 格、不溢出、章號不超出、章格不重疊")
                     if N <= 30:
                         want = 14 if w <= 640 else N
                         check(m["perRow"] == want and m["legend"] == 0, f"{lab}：每列 {want} 格、無圖例（與修改前相同）")
