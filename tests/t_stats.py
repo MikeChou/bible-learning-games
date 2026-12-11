@@ -155,7 +155,7 @@ with sync_playwright() as p:
         page.click("[data-w='order']"); play_order(page); page.click("#bk")
         page.click("#bk")
         # 背景音樂打開一次
-        page.click("#bgm")
+        page.click("#setbtn"); page.click("#bgm"); page.keyboard.press("Escape")
         # 帶領者：兩種玩法各 1 題，直接公布答案
         for g in ("locate", "order"):
             page.click(".modes button[data-mode='leader']")

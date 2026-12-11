@@ -48,18 +48,20 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .cell.picked{box-shadow:0 0 0 3px var(--ink) inset;background:color-mix(in srgb,var(--c) 40%,#fff)}
 .cell.picked.correct{box-shadow:0 0 0 3px #fff inset;background:var(--hit)}
 /* 顯示語言切換與英文（需-003 第二期，D-081） */
-/* 語言切換：首頁內容右上角的下拉選單（使用者 X8 試玩意見；只在個人首頁、帶領者設定頁顯示）。
-   頁首在 360px 手機已排滿（書名、模式、音效、音樂、安裝），所以放在內容區右上角 */
-.langrow{display:flex;justify-content:flex-end;margin:-6px 0 6px}
-.langs{position:relative;flex:none}
-.sfx.langbtn{width:auto;padding:0 12px;gap:6px}
-.langbtn .lcur{font-size:.9rem;white-space:nowrap}
-.langbtn .caret{font-size:.7rem;opacity:.6}
-.langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:13.5rem;white-space:nowrap;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,20,.16)}
-.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
-.langmenu button:hover,.langmenu button:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-.langmenu button .ck{width:1em;color:var(--accent);font-weight:700}
-.langmenu button small{color:var(--muted);font-size:.8rem;margin-left:auto}
+/* 設定選單（X9，使用者決定）：頁首一顆 ⚙，打開後有音效、背景音樂、顯示語言；語言只在個人首頁、帶領者設定頁可切換 */
+.setw{position:relative;flex:none}
+.setmenu{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:15.5rem;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(60,40,20,.16)}
+.setmenu .sfx{display:flex;width:100%;height:46px;padding:0 12px;border:0;border-radius:10px;justify-content:flex-start;gap:10px;background:none;color:var(--ink)}
+.setmenu .sfx .sfxt{display:inline}
+.setmenu .sfx .st{margin-left:auto;font-size:.8rem;padding:2px 10px;border-radius:999px;background:var(--accent);color:#fff}
+.setmenu .sfx[aria-pressed="false"] .st{background:var(--line);color:var(--muted)}
+.setmenu .sfx:hover,.setmenu .lopt:hover,.setmenu .sfx:focus-visible,.setmenu .lopt:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.setmenu h4{margin:8px 12px 4px;padding-top:8px;border-top:1px solid var(--line);font-size:.8rem;font-weight:500;color:var(--muted)}
+.lopt{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer;white-space:nowrap}
+.lopt .ck{width:1em;color:var(--accent);font-weight:700}
+.lopt small{color:var(--muted);font-size:.8rem;margin-left:auto}
+.lopt:disabled{cursor:default;opacity:.45}
+.setmenu .lnote{margin:2px 12px 6px;font-size:.8rem;color:var(--muted)}
 .frag.en::before{content:"“"}.frag.en::after{content:"”"}
 .frag.sub{font-size:calc(var(--fs-frag)*.62);color:var(--muted);margin-top:-18px}
 .en2{display:block;font-size:.92em;color:var(--muted);margin-top:3px}
@@ -196,12 +198,12 @@ body.leader header.top{max-width:1280px}
 .sfx .off{display:none}.sfx[aria-pressed="false"] .on{display:none}.sfx[aria-pressed="false"] .off{display:inline}
 .hint{color:var(--muted);font-size:.85rem;margin:14px 0 -6px}
 .level .scope{color:var(--ink);font-weight:500}
-@media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}.sfx.langbtn{width:auto;padding:0 12px}}
+@media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}}
 .brand,.modes button{white-space:nowrap}
 @media (max-width:420px){header.top{gap:6px;padding-inline:12px}.brand{font-size:1.15rem;letter-spacing:0}.modes button{padding:6px 10px;font-size:.9rem}.sfx{width:36px;height:36px}} /* 窄螢幕：音效、音樂、安裝三顆按鈕＋書名＋模式切換排一列 */
 @media (max-width:350px){header.top{gap:4px;padding-inline:8px}.brand{font-size:1rem}.modes{padding:2px}.modes button{padding:5px 8px;font-size:.85rem}.sfx{width:32px;height:32px}}
 .sfx[hidden],.insthelp[hidden]{display:none}
-body.leader #bgm{display:none} /* 背景音樂只在個人模式（Q77） */
+body.leader #bgm,body.leader .setmenu .bgmrow{display:none} /* 背景音樂只在個人模式（Q77） */
 .insthelp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;box-shadow:0 12px 32px rgba(80,40,10,.18);padding:14px 18px;z-index:60;font-size:.95rem}
 .insthelp p{margin:0 0 8px}
 @media (display-mode:standalone){body{padding-top:env(safe-area-inset-top)}}
@@ -218,17 +220,26 @@ body.leader #bgm{display:none} /* 背景音樂只在個人模式（Q77） */
     <button data-mode="solo" aria-pressed="true">個人</button>
     <button data-mode="leader" aria-pressed="false">帶領者</button>
   </div>
-  <button class="sfx" id="sfx" aria-pressed="true" aria-label="音效：開" title="音效開關">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
-      <g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g>
-      <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
-    <span class="sfxt">音效</span>
+  <div class="setw" id="setw">
+  <button class="sfx" id="setbtn" aria-haspopup="true" aria-expanded="false" aria-controls="setmenu" title="設定" aria-label="設定">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    <span class="sfxt">設定</span>
   </button>
-  <button class="sfx" id="bgm" aria-pressed="false" aria-label="背景音樂：關" title="背景音樂（奇異恩典）">
-    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/>
-      <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/></g></svg>
-    <span class="sfxt">音樂</span>
-  </button>
+  <div class="setmenu" id="setmenu" hidden>
+      <button class="sfx" id="sfx" aria-pressed="true" aria-label="音效：開" title="音效開關">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+          <g class="on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></g>
+          <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
+        <span class="sfxt">音效</span><span class="st">開</span>
+      </button>
+      <button class="sfx bgmrow" id="bgm" aria-pressed="false" aria-label="背景音樂：關" title="背景音樂（奇異恩典）">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15.5" r="2.5" fill="currentColor"/>
+          <g class="off" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18"/></g></svg>
+        <span class="sfxt">音樂</span><span class="st">關</span>
+      </button>
+    <div id="langsec"></div>
+  </div>
+  </div>
   <button class="sfx" id="inst" hidden title="安裝成 App">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>
     <span class="sfxt">安裝</span>
@@ -268,7 +279,7 @@ const T = {
   sfx_title: "音效開關", sfx_lab: "音效", sfx_aria: on => `音效：${on?"開":"關"}`,
   bgm_title: "背景音樂（奇異恩典）", bgm_lab: "音樂", bgm_aria: on => `背景音樂：${on?"開":"關"}`,
   inst_title: "安裝成 App", inst_lab: "安裝", insthelp_aria: "安裝說明", insthelp_head: "加到主畫面，像 App 一樣使用", insthelp_ok: "知道了",
-  lang_aria: "顯示語言",
+  lang_aria: "顯示語言", set_lab: "設定", on_off: on => on ? "開" : "關", lang_home_only: "回首頁才能切換語言",
   strip_aria: n => `第 1 到 ${n} 章`, cell_aria: ch => `第 ${ch} 章`, cell_title: (ch,n,avg) => `第 ${ch} 章：答過 ${n} 次，平均 ${avg} 分`,
   note: "說明", note_ext: "說明（經外／詮釋）",
   whole: "全書", scope_label: (name,a,b,all) => all ? `全書（${BOOK()}第 1–${N} 章）` : `${name}（${BOOK()}第 ${a}–${b} 章）`,
@@ -326,7 +337,7 @@ const T = {
   sfx_title: "Sound effects", sfx_lab: "Sound", sfx_aria: on => `Sound effects: ${on?"on":"off"}`,
   bgm_title: "Background music (Amazing Grace)", bgm_lab: "Music", bgm_aria: on => `Background music: ${on?"on":"off"}`,
   inst_title: "Install as an app", inst_lab: "Install", insthelp_aria: "How to install", insthelp_head: "Add it to your home screen and use it like an app", insthelp_ok: "Got it",
-  lang_aria: "Display language",
+  lang_aria: "Display language", set_lab: "Settings", on_off: on => on ? "On" : "Off", lang_home_only: "Go back to the home page to change the language",
   strip_aria: n => `Chapters 1 to ${n}`, cell_aria: ch => `Chapter ${ch}`, cell_title: (ch,n,avg) => `Chapter ${ch}: answered ${n} ${n===1?"time":"times"}, average ${avg} points`,
   note: "Note", note_ext: "Note (background / interpretation)",
   whole: "Whole book", scope_label: (name,a,b,all) => `${name} (${BOOK()} ${a}–${b})`,
@@ -397,42 +408,23 @@ const dag = x => x.td ? `<span class="dag" title="${t("td_title")}">†</span>` 
 const fragI = x => LANG === "zh" ? dag(x)+esc(x.frag) : LANG === "en" ? `<span lang="en">${dag(x)}${esc(x.frag_en)}</span>` : `${dag(x)}${esc(x.frag)}<span class="en2" lang="en">${dag(x)}${esc(x.frag_en)}</span>`;
 /* 出處的節：英文模式用英文片段所在的節 */
 const vOf = x => EN() && x.v_en ? x.v_en : x.v;
-/* 語言切換（X8 改為首頁右上角下拉選單）：個人首頁、帶領者設定頁才有；遊戲進行中不顯示 */
-const LANG_LABEL = { zh: "中", bi: "中英", en: "EN" };
+/* 語言切換（X9 放進頁首 ⚙ 設定選單）：個人首頁、帶領者設定頁放一個 data-langhome 記號，有記號時才能切換（遊戲進行中切換會打斷這一局） */
 const LANG_ITEMS = [["zh", "中文", ""], ["bi", "中英並列", "Bilingual"], ["en", "English", ""]];
-function langBar(){
-  if (!LANG_ON) return "";
-  const lab = `${t("lang_aria")}：${t("lang_names")[LANG]}`;
-  return `<div class="langrow"><div class="langs" id="langw">
-    <button class="sfx langbtn" id="langbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langmenu" title="${lab}" aria-label="${lab}">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
-      <span class="lcur">${LANG_LABEL[LANG]}</span><span class="caret" aria-hidden="true">▾</span></button>
-    <div class="langmenu" id="langmenu" role="menu" aria-label="${t("lang_aria")}" hidden>${LANG_ITEMS.map(([k, name, sub]) =>
-      `<button role="menuitemradio" data-lang="${k}" aria-checked="${LANG===k}" lang="${k==="en"?"en":"zh-Hant"}"><span class="ck" aria-hidden="true">${LANG===k?"✓":""}</span>${name}${sub?`<small lang="en">${sub}</small>`:""}</button>`).join("")}</div>
-  </div></div>`;
+let langRerender = null;
+function langBar(){ return LANG_ON ? `<i data-langhome hidden></i>` : ""; }
+function bindLang(rerender){ langRerender = rerender; }
+function paintLang(){
+  const sec = $("#langsec");
+  if (!LANG_ON) { sec.innerHTML = ""; return; }
+  const can = !!app.querySelector("[data-langhome]");
+  sec.innerHTML = `<h4 id="langh">${t("lang_aria")}</h4><div role="radiogroup" aria-labelledby="langh">${LANG_ITEMS.map(([k, name, sub]) =>
+    `<button class="lopt" role="radio" data-lang="${k}" aria-checked="${LANG===k}" lang="${k==="en"?"en":"zh-Hant"}"${can?"":" disabled"}><span class="ck" aria-hidden="true">${LANG===k?"✓":""}</span>${name}${sub?`<small lang="en">${sub}</small>`:""}</button>`).join("")}</div>${can ? "" : `<p class="lnote">${t("lang_home_only")}</p>`}`;
 }
-function langOpen(open){
-  const m = $("#langmenu"), btn = $("#langbtn"); if (!m) return;
+function setOpen(open){
+  const m = $("#setmenu"), btn = $("#setbtn");
+  if (open) paintLang();
   m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
-  if (open) (m.querySelector('[aria-checked="true"]') || m.querySelector("button")).focus();
 }
-function bindLang(rerender){
-  const btn = $("#langbtn"), m = $("#langmenu"); if (!btn) return;
-  btn.onclick = e => { e.stopPropagation(); langOpen(m.hidden); };
-  m.onclick = e => {
-    const b = e.target.closest("[data-lang]"); if (!b) return;
-    langOpen(false);
-    if (b.dataset.lang === LANG) { btn.focus(); return; }
-    LANG = b.dataset.lang; try{ localStorage.setItem("mt-ch-lang", LANG); }catch(e){}
-    track("lang/" + LANG); applyStatic(); rerender(); const nb = $("#langbtn"); if (nb) nb.focus();
-  };
-  m.onkeydown = e => {
-    const items = [...m.querySelectorAll("button")], i = items.indexOf(document.activeElement);
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
-    if (e.key === "Escape") { langOpen(false); btn.focus(); }
-  };
-}
-document.addEventListener("click", e => { const w = $("#langw"); if (w && !w.contains(e.target)) langOpen(false); });
 
 /* ---------- 匿名使用統計（GoatCounter，站名 mikechou；共用/上線管理規範 v1.0 第 6 節） ----------
    只在正式網址載入（本機檔案、claude.ai 試玩頁不送出）；不用 cookie、不記個人身分、分數或作答內容。
@@ -1123,17 +1115,29 @@ function setMode(m){
 document.querySelectorAll(".modes button").forEach(b => b.onclick = () => b.dataset.mode==="leader" ? leaderSetup() : soloHome());
 /* 右上角音效開關（所有畫面都看得到） */
 const sfxBtn = $("#sfx");
-const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", t("sfx_aria", sfx.on)); };
+const sfxShow = () => { sfxBtn.setAttribute("aria-pressed", sfx.on); sfxBtn.setAttribute("aria-label", t("sfx_aria", sfx.on)); sfxBtn.querySelector(".st").textContent = t("on_off", sfx.on); };
 sfxShow();
 sfxBtn.onclick = () => { sfx.set(!sfx.on); sfxShow(); if (sfx.on) sfx.play("hit"); };   // 打開時試聽一次
 /* 背景音樂開關（只在個人模式顯示）；上次開著時，第一次點畫面後開始播（瀏覽器規定要先有使用者操作） */
 const bgmBtn = $("#bgm");
-const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", t("bgm_aria", bgm.on)); };
+const bgmShow = () => { bgmBtn.setAttribute("aria-pressed", bgm.on); bgmBtn.setAttribute("aria-label", t("bgm_aria", bgm.on)); bgmBtn.querySelector(".st").textContent = t("on_off", bgm.on); };
 bgmShow();
 bgmBtn.onclick = () => { bgm.set(!bgm.on); bgmShow(); bgm.on ? bgm.start() : bgm.stop(); if (bgm.on) track("bgm/on"); };
 document.addEventListener("pointerdown", () => { bgm.gesture = true; bgm.start(); }, { once: true, capture: true });
 document.addEventListener("visibilitychange", () => document.hidden ? bgm.stop() : bgm.start());
 $("#home").onclick = () => document.body.classList.contains("leader") ? leaderSetup() : soloHome();
+/* ⚙ 設定選單 */
+$("#setbtn").onclick = e => { e.stopPropagation(); setOpen($("#setmenu").hidden); };
+$("#setmenu").onclick = e => {
+  const b = e.target.closest("[data-lang]"); if (!b || b.disabled) return;
+  if (b.dataset.lang !== LANG) {
+    LANG = b.dataset.lang; try{ localStorage.setItem("mt-ch-lang", LANG); }catch(e){}
+    track("lang/" + LANG); applyStatic(); if (langRerender) langRerender();
+  }
+  setOpen(false); $("#setbtn").focus();
+};
+document.addEventListener("click", e => { if (!$("#setmenu").hidden && !$("#setw").contains(e.target)) setOpen(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#setmenu").hidden) { setOpen(false); $("#setbtn").focus(); } });
 /* 頁首等固定文字隨顯示語言更新（中文時與原本相同） */
 function applyStatic(){
   const set = (sel, prop, v) => { const el = $(sel); if (el && el[prop] !== v) el[prop] = v; };
@@ -1148,6 +1152,7 @@ function applyStatic(){
   set('.modes [data-mode="leader"]', "textContent", t("leader"));
   attr("#sfx", "title", t("sfx_title")); set("#sfx .sfxt", "textContent", t("sfx_lab"));
   attr("#bgm", "title", t("bgm_title")); set("#bgm .sfxt", "textContent", t("bgm_lab"));
+  attr("#setbtn", "title", t("set_lab")); attr("#setbtn", "aria-label", t("set_lab")); set("#setbtn .sfxt", "textContent", t("set_lab"));
   attr("#inst", "title", t("inst_title")); set("#inst .sfxt", "textContent", t("inst_lab"));
   attr("#insthelp", "aria-label", t("insthelp_aria")); set("#insthelp b", "textContent", t("insthelp_head")); set("#insthelpx", "textContent", t("insthelp_ok"));
   sfxShow(); bgmShow();
