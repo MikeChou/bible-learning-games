@@ -440,10 +440,14 @@ const store = {
 };
 let rec = { seen:{}, wrong:[], wrongOrder:[], wrongScope:{} };
 /* 每次讀寫前先從瀏覽器重新載入，避免同時開著兩個頁面時互相蓋掉（例如答對移除後又被另一頁寫回） */
-function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[], wrongScope:{} }, v); }
+/* 題庫更新後（例：每段組代號改為 ORD-S1-1，Z3），舊紀錄裡已不存在的題號一律略過（聖Q103-a） */
+const LOC_IDS = new Set(DATA.locate.map(q => q.id)), ORD_IDS = new Set(DATA.order.map(o => o.id));
+function load(){ const v = store.get(); if (v) rec = Object.assign({ seen:{}, wrong:[], wrongOrder:[], wrongScope:{} }, v);
+  rec.wrong = (Array.isArray(rec.wrong) ? rec.wrong : []).filter(id => LOC_IDS.has(id));
+  rec.wrongOrder = (Array.isArray(rec.wrongOrder) ? rec.wrongOrder : []).filter(id => ORD_IDS.has(id)); }
 load();
 window.addEventListener("storage", e => { if (e.key==="%%PFX%%-ch-game") load(); });
-const wrongCount = () => { load(); return rec.wrong.length + rec.wrongOrder.length; };
+const wrongCount = () => { load(); return wrongLocate().length + wrongOrder().length; };   // 與首頁、錯題本列出的題數一致（聖Q103-a）
 function record(q, pts){
   load();
   const s = rec.seen[q.ch] || {n:0, sum:0};
