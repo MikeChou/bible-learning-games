@@ -607,7 +607,8 @@
    ],
    "fragment": "{{q:18:22:10:24}}",
    "fragment_en": "{{qe:18:22:29:75}}",
-   "note_ext_en": "The fourth of the five major discourses."
+   "note_ext_en": "The fourth of the five major discourses.",
+   "tr_diff": true
   },
   {
    "id": "E31",

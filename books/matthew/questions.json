@@ -615,7 +615,8 @@
    "prompt_en": "not just seven times, but seventy-seven times!",
    "ref_en": "18:22",
    "explanation_en": "",
-   "explanation_ext_en": "The fourth of the five major discourses."
+   "explanation_ext_en": "The fourth of the five major discourses.",
+   "tr_diff": true
   },
   {
    "qid": "LOC-E31",
@@ -1321,7 +1322,8 @@
      "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
      "ref": "18:22",
      "card_en": "not just seven times, but seventy-seven times!",
-     "ref_en": "18:22"
+     "ref_en": "18:22",
+     "tr_diff": true
     },
     {
      "source": "E35",
@@ -1713,7 +1715,8 @@
      "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
      "ref": "18:22",
      "card_en": "not just seven times, but seventy-seven times!",
-     "ref_en": "18:22"
+     "ref_en": "18:22",
+     "tr_diff": true
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
