@@ -662,7 +662,8 @@
     8
    ],
    "fragment": "{{q:21:8:0:11}}",
-   "fragment_en": "{{qe:21:8:0:47}}"
+   "fragment_en": "{{qe:21:8:0:47}}",
+   "tr_diff": true
   },
   {
    "id": "E34",
@@ -773,7 +774,8 @@
     20
    ],
    "fragment": "{{q:25:20:24:32}}",
-   "fragment_en": "{{qe:25:20:96:131}}"
+   "fragment_en": "{{qe:25:20:96:131}}",
+   "tr_diff": true
   },
   {
    "id": "E40",
@@ -991,6 +993,230 @@
    "fragment": "{{q:28:19:0:16}}",
    "fragment_en": "{{qe:28:19:0:46}}",
    "note_en": "The book closes with the Great Commission."
+  },
+  {
+   "id": "E52",
+   "type": "event",
+   "title": "登山寶訓：論報復，被打臉也不還手",
+   "ref": [
+    5,
+    38,
+    42
+   ],
+   "difficulty": 2,
+   "note": "",
+   "anchor_ref": [
+    5,
+    39
+   ],
+   "fragment": "{{q:5:39:16:34}}",
+   "fragment_en": "{{qe:5:39:45:113}}"
+  },
+  {
+   "id": "E53",
+   "type": "event",
+   "title": "登山寶訓：不能同時服事神和錢財",
+   "ref": [
+    6,
+    24,
+    24
+   ],
+   "difficulty": 2,
+   "note": "",
+   "anchor_ref": [
+    6,
+    24
+   ],
+   "fragment": "{{q:6:24:1:11}}",
+   "fragment_en": "{{qe:6:24:0:28}}"
+  },
+  {
+   "id": "E54",
+   "type": "event",
+   "title": "登山寶訓：論斷人，眼中的刺與樑木",
+   "ref": [
+    7,
+    1,
+    5
+   ],
+   "difficulty": 2,
+   "note": "",
+   "anchor_ref": [
+    7,
+    5
+   ],
+   "fragment": "{{q:7:5:9:19}}",
+   "fragment_en": "{{qe:7:5:15:54}}"
+  },
+  {
+   "id": "E55",
+   "type": "event",
+   "title": "差遣十二使徒：像羊被差到狼中間",
+   "ref": [
+    10,
+    16,
+    16
+   ],
+   "difficulty": 2,
+   "note": "差遣十二使徒時的吩咐，整章（第10章）都是這次差遣的教導。",
+   "anchor_ref": [
+    10,
+    16
+   ],
+   "fragment": "{{q:10:16:1:14}}",
+   "fragment_en": "{{qe:10:16:8:52}}",
+   "note_en": "Part of Jesus’ instructions when He sent out the Twelve; the whole of chapter 10 is devoted to this sending."
+  },
+  {
+   "id": "E56",
+   "type": "event",
+   "title": "責備不悔改的城（哥拉汛、伯賽大）",
+   "ref": [
+    11,
+    20,
+    24
+   ],
+   "difficulty": 2,
+   "note": "耶穌曾在這些城行過許多神蹟，當地的人仍不悔改（11:20）。",
+   "anchor_ref": [
+    11,
+    21
+   ],
+   "fragment": "{{q:11:21:1:21}}",
+   "fragment_en": "{{qe:11:21:1:45}}",
+   "note_en": "Jesus had performed many miracles in these cities, yet the people did not repent (11:20)."
+  },
+  {
+   "id": "E57",
+   "type": "event",
+   "title": "安息日在會堂醫好枯乾一隻手的人",
+   "ref": [
+    12,
+    9,
+    14
+   ],
+   "difficulty": 2,
+   "note": "這件事之後，法利賽人便商量要除掉耶穌（12:14）。",
+   "anchor_ref": [
+    12,
+    13
+   ],
+   "fragment": "{{q:12:13:14:25}}",
+   "fragment_en": "{{qe:12:13:53:108}}",
+   "note_en": "After this, the Pharisees began scheming to get rid of Jesus (12:14)."
+  },
+  {
+   "id": "E58",
+   "type": "event",
+   "title": "耶穌警告門徒提防宗教領袖的酵",
+   "ref": [
+    16,
+    5,
+    12
+   ],
+   "difficulty": 2,
+   "note": "門徒起初以為耶穌在說忘了帶餅的事，後來才明白酵是指法利賽人、撒都該人所教導的（16:12）。注意：第13章另有以麵酵比喻天國的比喻（13:33）。",
+   "anchor_ref": [
+    16,
+    6
+   ],
+   "fragment": "{{q:16:6:8:28}}",
+   "fragment_en": "{{qe:16:6:31:83}}",
+   "note_en": "The disciples first thought Jesus was talking about the bread they had forgotten; later they understood He meant what the Pharisees and Sadducees taught (16:12). Careful: chapter 13 has a different parable that compares the kingdom of heaven to leaven (13:33)."
+  },
+  {
+   "id": "E59",
+   "type": "event",
+   "title": "納丁稅：魚口中得一塊錢",
+   "ref": [
+    17,
+    24,
+    27
+   ],
+   "difficulty": 2,
+   "note": "收丁稅的人先來問彼得（17:24），耶穌就吩咐彼得去釣魚。",
+   "anchor_ref": [
+    17,
+    27
+   ],
+   "fragment": "{{q:17:27:27:49}}",
+   "fragment_en": "{{qe:17:27:65:159}}",
+   "note_en": "The tax collectors first came to ask Peter (17:24); Jesus then told Peter to go fishing."
+  },
+  {
+   "id": "E60",
+   "type": "event",
+   "title": "迷羊的比喻：九十九隻與走失的一隻",
+   "ref": [
+    18,
+    10,
+    14
+   ],
+   "difficulty": 2,
+   "note": "",
+   "anchor_ref": [
+    18,
+    12
+   ],
+   "fragment": "{{q:18:12:0:16}}",
+   "fragment_en": "{{qe:18:12:19:75}}"
+  },
+  {
+   "id": "E61",
+   "type": "event",
+   "title": "耶穌歡迎小孩子到他面前",
+   "ref": [
+    19,
+    13,
+    15
+   ],
+   "difficulty": 2,
+   "note": "有人帶小孩子來請耶穌為他們祝福禱告，門徒卻出面攔阻（19:13）。",
+   "anchor_ref": [
+    19,
+    14
+   ],
+   "fragment": "{{q:19:14:5:21}}",
+   "fragment_en": "{{qe:19:14:17:76}}",
+   "note_en": "People brought little children to Jesus, asking Him to bless them with prayer, but the disciples tried to stop them (19:13)."
+  },
+  {
+   "id": "E62",
+   "type": "event",
+   "title": "為耶路撒冷哀歎：如母雞聚集小雞",
+   "ref": [
+    23,
+    37,
+    39
+   ],
+   "difficulty": 3,
+   "note": "第23章耶穌連番責備宗教領袖的假冒為善，最後以為耶路撒冷哀歎作結（23:37–39）。",
+   "anchor_ref": [
+    23,
+    37
+   ],
+   "fragment": "{{q:23:37:50:64}}",
+   "fragment_en": "{{qe:23:37:135:178}}",
+   "note_en": "In chapter 23 Jesus repeatedly condemns the hypocrisy of the religious leaders, and the chapter closes with His lament over Jerusalem (23:37–39)."
+  },
+  {
+   "id": "E63",
+   "type": "event",
+   "title": "預言聖殿將被徹底拆毀",
+   "ref": [
+    24,
+    1,
+    2
+   ],
+   "difficulty": 2,
+   "note": "接著門徒問這些事何時發生，耶穌講論末後的事（24:3 起，第24–25章）。",
+   "anchor_ref": [
+    24,
+    2
+   ],
+   "fragment": "{{q:24:2:27:50}}",
+   "fragment_en": "{{qe:24:2:62:136}}",
+   "note_en": "Next the disciples ask when these things will happen, and Jesus speaks about the last days (from 24:3; chapters 24–25)."
   },
   {
    "id": "P01",

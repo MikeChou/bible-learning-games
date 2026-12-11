@@ -673,7 +673,8 @@
    "prompt_en": "A massive crowd spread their cloaks on the road",
    "ref_en": "21:8",
    "explanation_en": "",
-   "explanation_ext_en": ""
+   "explanation_ext_en": "",
+   "tr_diff": true
   },
   {
    "qid": "LOC-E34",
@@ -787,7 +788,8 @@
    "prompt_en": "you entrusted me with five talents.",
    "ref_en": "25:20",
    "explanation_en": "",
-   "explanation_ext_en": ""
+   "explanation_ext_en": "",
+   "tr_diff": true
   },
   {
    "qid": "LOC-E40",
@@ -1015,6 +1017,234 @@
    "prompt_en": "Therefore go and make disciples of all nations",
    "ref_en": "28:19",
    "explanation_en": "The book closes with the Great Commission.",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E52",
+   "game": "locate",
+   "source": "E52",
+   "prompt": "有人打你的右臉，連左臉也轉過來由他打",
+   "internal_title": "登山寶訓：論報復，被打臉也不還手",
+   "answer_chapter": 5,
+   "ref": "5:39",
+   "section": 2,
+   "section_name": "登山寶訓",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "If someone slaps you on your right cheek, turn to him the other also",
+   "ref_en": "5:39",
+   "explanation_en": "",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E53",
+   "game": "locate",
+   "source": "E53",
+   "prompt": "一個人不能事奉兩個主",
+   "internal_title": "登山寶訓：不能同時服事神和錢財",
+   "answer_chapter": 6,
+   "ref": "6:24",
+   "section": 2,
+   "section_name": "登山寶訓",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "No one can serve two masters",
+   "ref_en": "6:24",
+   "explanation_en": "",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E54",
+   "game": "locate",
+   "source": "E54",
+   "prompt": "先去掉自己眼中的樑木",
+   "internal_title": "登山寶訓：論斷人，眼中的刺與樑木",
+   "answer_chapter": 7,
+   "ref": "7:5",
+   "section": 2,
+   "section_name": "登山寶訓",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "First take the beam out of your own eye",
+   "ref_en": "7:5",
+   "explanation_en": "",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E55",
+   "game": "locate",
+   "source": "E55",
+   "prompt": "我差你們去，如同羊進入狼群",
+   "internal_title": "差遣十二使徒：像羊被差到狼中間",
+   "answer_chapter": 10,
+   "ref": "10:16",
+   "section": 3,
+   "section_name": "神蹟與差遣",
+   "difficulty": 2,
+   "explanation": "差遣十二使徒時的吩咐，整章（第10章）都是這次差遣的教導。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "I am sending you out like sheep among wolves",
+   "ref_en": "10:16",
+   "explanation_en": "Part of Jesus’ instructions when He sent out the Twelve; the whole of chapter 10 is devoted to this sending.",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E56",
+   "game": "locate",
+   "source": "E56",
+   "prompt": "哥拉汛哪，你有禍了！伯賽大啊，你有禍了！",
+   "internal_title": "責備不悔改的城（哥拉汛、伯賽大）",
+   "answer_chapter": 11,
+   "ref": "11:21",
+   "section": 4,
+   "section_name": "反對與天國比喻",
+   "difficulty": 2,
+   "explanation": "耶穌曾在這些城行過許多神蹟，當地的人仍不悔改（11:20）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "Woe to you, Chorazin! Woe to you, Bethsaida!",
+   "ref_en": "11:21",
+   "explanation_en": "Jesus had performed many miracles in these cities, yet the people did not repent (11:20).",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E57",
+   "game": "locate",
+   "source": "E57",
+   "prompt": "他把手一伸，手就復了原",
+   "internal_title": "安息日在會堂醫好枯乾一隻手的人",
+   "answer_chapter": 12,
+   "ref": "12:13",
+   "section": 4,
+   "section_name": "反對與天國比喻",
+   "difficulty": 2,
+   "explanation": "這件事之後，法利賽人便商量要除掉耶穌（12:14）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "So he stretched it out, and it was restored to full use",
+   "ref_en": "12:13",
+   "explanation_en": "After this, the Pharisees began scheming to get rid of Jesus (12:14).",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E58",
+   "game": "locate",
+   "source": "E58",
+   "prompt": "你們要謹慎，防備法利賽人和撒都該人的酵。",
+   "internal_title": "耶穌警告門徒提防宗教領袖的酵",
+   "answer_chapter": 16,
+   "ref": "16:6",
+   "section": 5,
+   "section_name": "門徒的訓練",
+   "difficulty": 2,
+   "explanation": "門徒起初以為耶穌在說忘了帶餅的事，後來才明白酵是指法利賽人、撒都該人所教導的（16:12）。注意：第13章另有以麵酵比喻天國的比喻（13:33）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "Beware of the leaven of the Pharisees and Sadducees.",
+   "ref_en": "16:6",
+   "explanation_en": "The disciples first thought Jesus was talking about the bread they had forgotten; later they understood He meant what the Pharisees and Sadducees taught (16:12). Careful: chapter 13 has a different parable that compares the kingdom of heaven to leaven (13:33).",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E59",
+   "game": "locate",
+   "source": "E59",
+   "prompt": "把先釣上來的魚拿起來，開了牠的口，必得一塊錢",
+   "internal_title": "納丁稅：魚口中得一塊錢",
+   "answer_chapter": 17,
+   "ref": "17:27",
+   "section": 5,
+   "section_name": "門徒的訓練",
+   "difficulty": 2,
+   "explanation": "收丁稅的人先來問彼得（17:24），耶穌就吩咐彼得去釣魚。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "and take the first fish you catch. When you open its mouth, you will find a four-drachma coin.",
+   "ref_en": "17:27",
+   "explanation_en": "The tax collectors first came to ask Peter (17:24); Jesus then told Peter to go fishing.",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E60",
+   "game": "locate",
+   "source": "E60",
+   "prompt": "一個人若有一百隻羊，一隻走迷了路",
+   "internal_title": "迷羊的比喻：九十九隻與走失的一隻",
+   "answer_chapter": 18,
+   "ref": "18:12",
+   "section": 5,
+   "section_name": "門徒的訓練",
+   "difficulty": 2,
+   "explanation": "",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "If a man has a hundred sheep and one of them goes astray",
+   "ref_en": "18:12",
+   "explanation_en": "",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E61",
+   "game": "locate",
+   "source": "E61",
+   "prompt": "讓小孩子到我這裡來，不要禁止他們",
+   "internal_title": "耶穌歡迎小孩子到他面前",
+   "answer_chapter": 19,
+   "ref": "19:14",
+   "section": 6,
+   "section_name": "往耶路撒冷",
+   "difficulty": 2,
+   "explanation": "有人帶小孩子來請耶穌為他們祝福禱告，門徒卻出面攔阻（19:13）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "Let the little children come to Me, and do not hinder them!",
+   "ref_en": "19:14",
+   "explanation_en": "People brought little children to Jesus, asking Him to bless them with prayer, but the disciples tried to stop them (19:13).",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E62",
+   "game": "locate",
+   "source": "E62",
+   "prompt": "好像母雞把小雞聚集在翅膀底下",
+   "internal_title": "為耶路撒冷哀歎：如母雞聚集小雞",
+   "answer_chapter": 23,
+   "ref": "23:37",
+   "section": 6,
+   "section_name": "往耶路撒冷",
+   "difficulty": 3,
+   "explanation": "第23章耶穌連番責備宗教領袖的假冒為善，最後以為耶路撒冷哀歎作結（23:37–39）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "as a hen gathers her chicks under her wings",
+   "ref_en": "23:37",
+   "explanation_en": "In chapter 23 Jesus repeatedly condemns the hypocrisy of the religious leaders, and the chapter closes with His lament over Jerusalem (23:37–39).",
+   "explanation_ext_en": ""
+  },
+  {
+   "qid": "LOC-E63",
+   "game": "locate",
+   "source": "E63",
+   "prompt": "將來在這裡沒有一塊石頭留在石頭上，不被拆毀了。",
+   "internal_title": "預言聖殿將被徹底拆毀",
+   "answer_chapter": 24,
+   "ref": "24:2",
+   "section": 6,
+   "section_name": "往耶路撒冷",
+   "difficulty": 2,
+   "explanation": "接著門徒問這些事何時發生，耶穌講論末後的事（24:3 起，第24–25章）。",
+   "explanation_ext": "",
+   "confusable": [],
+   "prompt_en": "not one stone here will be left on another; every one will be thrown down.",
+   "ref_en": "24:2",
+   "explanation_en": "Next the disciples ask when these things will happen, and Jesus speaks about the last days (from 24:3; chapters 24–25).",
    "explanation_ext_en": ""
   },
   {
@@ -1261,36 +1491,36 @@
      "ref_en": "1:2"
     },
     {
-     "source": "E11",
-     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
-     "internal_title": "耶穌教導門徒主禱文",
-     "ref": "6:10",
-     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
-     "ref_en": "6:10"
+     "source": "E52",
+     "card": "有人打你的右臉，連左臉也轉過來由他打",
+     "internal_title": "登山寶訓：論報復，被打臉也不還手",
+     "ref": "5:39",
+     "card_en": "If someone slaps you on your right cheek, turn to him the other also",
+     "ref_en": "5:39"
     },
     {
-     "source": "E14",
-     "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
-     "internal_title": "百夫長的僕人得醫治",
-     "ref": "8:6",
-     "card_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
-     "ref_en": "8:6"
+     "source": "E56",
+     "card": "哥拉汛哪，你有禍了！伯賽大啊，你有禍了！",
+     "internal_title": "責備不悔改的城（哥拉汛、伯賽大）",
+     "ref": "11:21",
+     "card_en": "Woe to you, Chorazin! Woe to you, Bethsaida!",
+     "ref_en": "11:21"
     },
     {
-     "source": "E25",
-     "card": "門徒看見他在海面上走，就驚慌了",
-     "internal_title": "耶穌夜裡步行海上，彼得也下船走向他",
-     "ref": "14:26",
-     "card_en": "When the disciples saw Him walking on the sea, they were terrified.",
-     "ref_en": "14:26"
+     "source": "E23",
+     "card": "把頭放在盤子裡，拿來給了女子",
+     "internal_title": "施洗約翰被希律斬首",
+     "ref": "14:11",
+     "card_en": "John’s head was brought in on a platter and presented to the girl",
+     "ref_en": "14:11"
     },
     {
-     "source": "E31",
-     "card": "那少年人聽見這話，就憂憂愁愁地走了",
-     "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:22",
-     "card_en": "When the young man heard this, he went away in sorrow",
-     "ref_en": "19:22"
+     "source": "E51",
+     "card": "所以，你們要去，使萬民作我的門徒",
+     "internal_title": "大使命：「使萬民作我的門徒」",
+     "ref": "28:19",
+     "card_en": "Therefore go and make disciples of all nations",
+     "ref_en": "28:19"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1301,12 +1531,12 @@
    "scope": "全書",
    "items": [
     {
-     "source": "E04",
-     "card": "夜間帶著小孩子和他母親往埃及去",
-     "internal_title": "約瑟連夜帶全家逃到埃及",
-     "ref": "2:14",
-     "card_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
-     "ref_en": "2:14"
+     "source": "E15",
+     "card": "這是怎樣的人？連風和海也聽從他了！",
+     "internal_title": "耶穌平靜風和海",
+     "ref": "8:27",
+     "card_en": "What kind of man is this? Even the winds and the sea obey Him!",
+     "ref_en": "8:27"
     },
     {
      "source": "E21",
@@ -1317,21 +1547,20 @@
      "ref_en": "13:3"
     },
     {
-     "source": "E30",
-     "card": "不是到七次，乃是到七十個七次",
-     "internal_title": "彼得問要饒恕幾次，耶穌說「七十個七次」",
-     "ref": "18:22",
-     "card_en": "not just seven times, but seventy-seven times!",
-     "ref_en": "18:22",
-     "tr_diff": true
+     "source": "E27",
+     "card": "吃的人，除了婦女孩子，共有四千",
+     "internal_title": "七個餅，餵飽四千人",
+     "ref": "15:38",
+     "card_en": "A total of four thousand men were fed, in addition to women and children.",
+     "ref_en": "15:38"
     },
     {
-     "source": "E35",
-     "card": "凱撒的物當歸給凱撒；神的物當歸給神",
-     "internal_title": "納稅給凱撒的問題：「凱撒的物當歸給凱撒；神的物當歸給神」",
-     "ref": "22:21",
-     "card_en": "Give to Caesar what is Caesar’s, and to God what is God’s.",
-     "ref_en": "22:21"
+     "source": "E36",
+     "card": "你要盡心、盡性、盡意愛主─你的神",
+     "internal_title": "律法上最大的誡命是哪一條",
+     "ref": "22:37",
+     "card_en": "Love the Lord your God with all your heart and with all your soul and with all your mind.",
+     "ref_en": "22:37"
     },
     {
      "source": "E43",
@@ -1358,12 +1587,20 @@
      "ref_en": "2:16"
     },
     {
-     "source": "E16",
-     "card": "看見一個人名叫馬太，坐在稅關上",
-     "internal_title": "耶穌呼召稅吏馬太",
-     "ref": "9:9",
-     "card_en": "He saw a man named Matthew sitting at the tax booth.",
-     "ref_en": "9:9"
+     "source": "E12",
+     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
+     "internal_title": "聰明人與愚拙人蓋房子的比喻",
+     "ref": "7:25",
+     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
+     "ref_en": "7:25"
+    },
+    {
+     "source": "E13",
+     "card": "主若肯，必能叫我潔淨了",
+     "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
+     "ref": "8:2",
+     "card_en": "Lord, if You are willing, You can make me clean.",
+     "ref_en": "8:2"
     },
     {
      "source": "E19",
@@ -1374,20 +1611,12 @@
      "ref_en": "11:3"
     },
     {
-     "source": "E23",
-     "card": "把頭放在盤子裡，拿來給了女子",
-     "internal_title": "施洗約翰被希律斬首",
-     "ref": "14:11",
-     "card_en": "John’s head was brought in on a platter and presented to the girl",
-     "ref_en": "14:11"
-    },
-    {
-     "source": "E46",
-     "card": "猶大就把那銀錢丟在殿裡，出去吊死了",
-     "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
-     "ref": "27:5",
-     "card_en": "So Judas threw the silver into the temple and left. Then he went away and hanged himself.",
-     "ref_en": "27:5"
+     "source": "E34",
+     "card": "我的殿必稱為禱告的殿，你們倒使它成為賊窩了",
+     "internal_title": "耶穌潔淨聖殿",
+     "ref": "21:13",
+     "card_en": "‘My house will be called a house of prayer.’ But you are making it ‘a den of robbers.’",
+     "ref_en": "21:13"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1406,36 +1635,36 @@
      "ref_en": "4:18"
     },
     {
-     "source": "E11",
-     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
-     "internal_title": "耶穌教導門徒主禱文",
-     "ref": "6:10",
-     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
-     "ref_en": "6:10"
+     "source": "E53",
+     "card": "一個人不能事奉兩個主",
+     "internal_title": "登山寶訓：不能同時服事神和錢財",
+     "ref": "6:24",
+     "card_en": "No one can serve two masters",
+     "ref_en": "6:24"
     },
     {
-     "source": "E27",
-     "card": "吃的人，除了婦女孩子，共有四千",
-     "internal_title": "七個餅，餵飽四千人",
-     "ref": "15:38",
-     "card_en": "A total of four thousand men were fed, in addition to women and children.",
-     "ref_en": "15:38"
+     "source": "E55",
+     "card": "我差你們去，如同羊進入狼群",
+     "internal_title": "差遣十二使徒：像羊被差到狼中間",
+     "ref": "10:16",
+     "card_en": "I am sending you out like sheep among wolves",
+     "ref_en": "10:16"
     },
     {
-     "source": "E37",
-     "card": "蠓蟲你們就濾出來，駱駝你們倒吞下去",
-     "internal_title": "耶穌一連宣告：「你們這假冒為善的文士和法利賽人有禍了」",
-     "ref": "23:24",
-     "card_en": "You strain out a gnat but swallow a camel.",
-     "ref_en": "23:24"
+     "source": "E59",
+     "card": "把先釣上來的魚拿起來，開了牠的口，必得一塊錢",
+     "internal_title": "納丁稅：魚口中得一塊錢",
+     "ref": "17:27",
+     "card_en": "and take the first fish you catch. When you open its mouth, you will find a four-drachma coin.",
+     "ref_en": "17:27"
     },
     {
-     "source": "E48",
-     "card": "他們既將他釘在十字架上，就拈鬮分他的衣服",
-     "internal_title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
-     "ref": "27:35",
-     "card_en": "When they had crucified Him, they divided up His garments by casting lots.",
-     "ref_en": "27:35"
+     "source": "E50",
+     "card": "他不在這裡，照他所說的，已經復活了",
+     "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
+     "ref": "28:6",
+     "card_en": "He is not here; He has risen, just as He said!",
+     "ref_en": "28:6"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1454,12 +1683,12 @@
      "ref_en": "3:16"
     },
     {
-     "source": "E12",
-     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
-     "internal_title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:25",
-     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
-     "ref_en": "7:25"
+     "source": "E54",
+     "card": "先去掉自己眼中的樑木",
+     "internal_title": "登山寶訓：論斷人，眼中的刺與樑木",
+     "ref": "7:5",
+     "card_en": "First take the beam out of your own eye",
+     "ref_en": "7:5"
     },
     {
      "source": "E17",
@@ -1470,20 +1699,20 @@
      "ref_en": "9:21"
     },
     {
-     "source": "E22",
-     "card": "天國好像一粒芥菜種",
-     "internal_title": "芥菜種的天國比喻",
-     "ref": "13:31",
-     "card_en": "The kingdom of heaven is like a mustard seed that a man planted in his field.",
-     "ref_en": "13:31"
+     "source": "E57",
+     "card": "他把手一伸，手就復了原",
+     "internal_title": "安息日在會堂醫好枯乾一隻手的人",
+     "ref": "12:13",
+     "card_en": "So he stretched it out, and it was restored to full use",
+     "ref_en": "12:13"
     },
     {
-     "source": "E49",
-     "card": "忽然，殿裡的幔子從上到下裂為兩半",
-     "internal_title": "耶穌斷氣時，聖殿的幔子裂為兩半",
-     "ref": "27:51",
-     "card_en": "At that moment the veil of the temple was torn in two from top to bottom.",
-     "ref_en": "27:51"
+     "source": "E44",
+     "card": "你們坐在這裡，等我到那邊去禱告",
+     "internal_title": "耶穌在客西馬尼禱告",
+     "ref": "26:36",
+     "card_en": "Sit here while I go over there and pray.",
+     "ref_en": "26:36"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1502,36 +1731,36 @@
      "ref_en": "4:2"
     },
     {
-     "source": "E13",
-     "card": "主若肯，必能叫我潔淨了",
-     "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
-     "ref": "8:2",
-     "card_en": "Lord, if You are willing, You can make me clean.",
-     "ref_en": "8:2"
+     "source": "E10",
+     "card": "哀慟的人有福了！因為他們必得安慰",
+     "internal_title": "登山寶訓開始：八福",
+     "ref": "5:4",
+     "card_en": "Blessed are those who mourn, for they will be comforted.",
+     "ref_en": "5:4"
     },
     {
-     "source": "E21",
-     "card": "有一個撒種的出去撒種",
-     "internal_title": "撒種的比喻",
-     "ref": "13:3",
-     "card_en": "A farmer went out to sow his seed.",
-     "ref_en": "13:3"
+     "source": "E22",
+     "card": "天國好像一粒芥菜種",
+     "internal_title": "芥菜種的天國比喻",
+     "ref": "13:31",
+     "card_en": "The kingdom of heaven is like a mustard seed that a man planted in his field.",
+     "ref_en": "13:31"
     },
     {
-     "source": "E24",
-     "card": "吃的人，除了婦女孩子，約有五千",
-     "internal_title": "五餅二魚，餵飽五千人",
-     "ref": "14:21",
-     "card_en": "About five thousand men were fed, in addition to women and children.",
-     "ref_en": "14:21"
+     "source": "E38",
+     "card": "天國好比十個童女拿著燈出去迎接新郎",
+     "internal_title": "十個童女的比喻",
+     "ref": "25:1",
+     "card_en": "The foolish ones took their lamps but did not take along any extra oil.",
+     "ref_en": "25:3"
     },
     {
-     "source": "E50",
-     "card": "他不在這裡，照他所說的，已經復活了",
-     "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
-     "ref": "28:6",
-     "card_en": "He is not here; He has risen, just as He said!",
-     "ref_en": "28:6"
+     "source": "E48",
+     "card": "他們既將他釘在十字架上，就拈鬮分他的衣服",
+     "internal_title": "耶穌在各各他被釘十字架，兵丁拈鬮分衣服",
+     "ref": "27:35",
+     "card_en": "When they had crucified Him, they divided up His garments by casting lots.",
+     "ref_en": "27:35"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
@@ -1550,6 +1779,46 @@
      "ref_en": "3:3"
     },
     {
+     "source": "E52",
+     "card": "有人打你的右臉，連左臉也轉過來由他打",
+     "internal_title": "登山寶訓：論報復，被打臉也不還手",
+     "ref": "5:39",
+     "card_en": "If someone slaps you on your right cheek, turn to him the other also",
+     "ref_en": "5:39"
+    },
+    {
+     "source": "E56",
+     "card": "哥拉汛哪，你有禍了！伯賽大啊，你有禍了！",
+     "internal_title": "責備不悔改的城（哥拉汛、伯賽大）",
+     "ref": "11:21",
+     "card_en": "Woe to you, Chorazin! Woe to you, Bethsaida!",
+     "ref_en": "11:21"
+    },
+    {
+     "source": "E25",
+     "card": "門徒看見他在海面上走，就驚慌了",
+     "internal_title": "耶穌夜裡步行海上，彼得也下船走向他",
+     "ref": "14:26",
+     "card_en": "When the disciples saw Him walking on the sea, they were terrified.",
+     "ref_en": "14:26"
+    },
+    {
+     "source": "E46",
+     "card": "猶大就把那銀錢丟在殿裡，出去吊死了",
+     "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
+     "ref": "27:5",
+     "card_en": "So Judas threw the silver into the temple and left. Then he went away and hanged himself.",
+     "ref_en": "27:5"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-08",
+   "game": "order",
+   "scope": "全書",
+   "items": [
+    {
      "source": "E11",
      "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
      "internal_title": "耶穌教導門徒主禱文",
@@ -1558,20 +1827,29 @@
      "ref_en": "6:10"
     },
     {
-     "source": "E14",
-     "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
-     "internal_title": "百夫長的僕人得醫治",
-     "ref": "8:6",
-     "card_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
-     "ref_en": "8:6"
+     "source": "E16",
+     "card": "看見一個人名叫馬太，坐在稅關上",
+     "internal_title": "耶穌呼召稅吏馬太",
+     "ref": "9:9",
+     "card_en": "He saw a man named Matthew sitting at the tax booth.",
+     "ref_en": "9:9"
     },
     {
-     "source": "E26",
-     "card": "主啊，大衛的子孫，可憐我！我女兒被鬼附得甚苦",
-     "internal_title": "迦南婦人的信心",
-     "ref": "15:22",
-     "card_en": "Lord, Son of David, have mercy on me! My daughter is miserably possessed by a demon.",
-     "ref_en": "15:22"
+     "source": "E58",
+     "card": "你們要謹慎，防備法利賽人和撒都該人的酵。",
+     "internal_title": "耶穌警告門徒提防宗教領袖的酵",
+     "ref": "16:6",
+     "card_en": "Beware of the leaven of the Pharisees and Sadducees.",
+     "ref_en": "16:6"
+    },
+    {
+     "source": "E39",
+     "card": "你交給我五千銀子",
+     "internal_title": "按才幹受託銀子的比喻",
+     "ref": "25:20",
+     "card_en": "you entrusted me with five talents.",
+     "ref_en": "25:20",
+     "tr_diff": true
     },
     {
      "source": "E47",
@@ -1585,55 +1863,7 @@
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
   },
   {
-   "qid": "ORD-08",
-   "game": "order",
-   "scope": "全書",
-   "items": [
-    {
-     "source": "E02",
-     "card": "只管娶過你的妻子馬利亞來",
-     "internal_title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
-     "ref": "1:20",
-     "card_en": "do not be afraid to embrace Mary as your wife",
-     "ref_en": "1:20"
-    },
-    {
-     "source": "E12",
-     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
-     "internal_title": "聰明人與愚拙人蓋房子的比喻",
-     "ref": "7:25",
-     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
-     "ref_en": "7:25"
-    },
-    {
-     "source": "E18",
-     "card": "給他們權柄，能趕逐污鬼，並醫治各樣的病症",
-     "internal_title": "耶穌差遣十二使徒",
-     "ref": "10:1",
-     "card_en": "Jesus gave them authority over unclean spirits, so that they could drive them out and heal every disease and sickness.",
-     "ref_en": "10:1"
-    },
-    {
-     "source": "E20",
-     "card": "他的門徒餓了，就掐起麥穗來吃",
-     "internal_title": "門徒在安息日掐麥穗",
-     "ref": "12:1",
-     "card_en": "His disciples were hungry and began to pick the heads of grain and eat them.",
-     "ref_en": "12:1"
-    },
-    {
-     "source": "E42",
-     "card": "我把他交給你們，你們願意給我多少錢",
-     "internal_title": "猶大向祭司長出賣耶穌，收了銀錢",
-     "ref": "26:15",
-     "card_en": "What are you willing to give me if I hand Him over to you?",
-     "ref_en": "26:15"
-    }
-   ],
-   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
-  },
-  {
-   "qid": "ORD-S1",
+   "qid": "ORD-S1-1",
    "game": "order",
    "scope": "降生與預備",
    "items": [
@@ -1673,7 +1903,239 @@
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
   },
   {
-   "qid": "ORD-S5",
+   "qid": "ORD-S1-2",
+   "game": "order",
+   "scope": "降生與預備",
+   "items": [
+    {
+     "source": "E02",
+     "card": "只管娶過你的妻子馬利亞來",
+     "internal_title": "天使在夢中吩咐約瑟娶馬利亞，並為孩子命名",
+     "ref": "1:20",
+     "card_en": "do not be afraid to embrace Mary as your wife",
+     "ref_en": "1:20"
+    },
+    {
+     "source": "E04",
+     "card": "夜間帶著小孩子和他母親往埃及去",
+     "internal_title": "約瑟連夜帶全家逃到埃及",
+     "ref": "2:14",
+     "card_en": "So he got up, took the Child and His mother by night, and withdrew to Egypt",
+     "ref_en": "2:14"
+    },
+    {
+     "source": "E07",
+     "card": "他就看見神的靈彷彿鴿子降下",
+     "internal_title": "耶穌受洗，天上有聲音稱他為愛子",
+     "ref": "3:16",
+     "card_en": "Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him.",
+     "ref_en": "3:16"
+    },
+    {
+     "source": "E09",
+     "card": "我要叫你們得人如得魚一樣",
+     "internal_title": "呼召彼得和安得烈：得人如得魚",
+     "ref": "4:19",
+     "card_en": "He saw two brothers, Simon called Peter and his brother Andrew.",
+     "ref_en": "4:18"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S2-1",
+   "game": "order",
+   "scope": "登山寶訓",
+   "items": [
+    {
+     "source": "E10",
+     "card": "哀慟的人有福了！因為他們必得安慰",
+     "internal_title": "登山寶訓開始：八福",
+     "ref": "5:4",
+     "card_en": "Blessed are those who mourn, for they will be comforted.",
+     "ref_en": "5:4"
+    },
+    {
+     "source": "E11",
+     "card": "願你的國降臨；願你的旨意行在地上，如同行在天上",
+     "internal_title": "耶穌教導門徒主禱文",
+     "ref": "6:10",
+     "card_en": "Your kingdom come, Your will be done, on earth as it is in heaven.",
+     "ref_en": "6:10"
+    },
+    {
+     "source": "E54",
+     "card": "先去掉自己眼中的樑木",
+     "internal_title": "登山寶訓：論斷人，眼中的刺與樑木",
+     "ref": "7:5",
+     "card_en": "First take the beam out of your own eye",
+     "ref_en": "7:5"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S2-2",
+   "game": "order",
+   "scope": "登山寶訓",
+   "items": [
+    {
+     "source": "E52",
+     "card": "有人打你的右臉，連左臉也轉過來由他打",
+     "internal_title": "登山寶訓：論報復，被打臉也不還手",
+     "ref": "5:39",
+     "card_en": "If someone slaps you on your right cheek, turn to him the other also",
+     "ref_en": "5:39"
+    },
+    {
+     "source": "E53",
+     "card": "一個人不能事奉兩個主",
+     "internal_title": "登山寶訓：不能同時服事神和錢財",
+     "ref": "6:24",
+     "card_en": "No one can serve two masters",
+     "ref_en": "6:24"
+    },
+    {
+     "source": "E12",
+     "card": "雨淋，水沖，風吹，撞著那房子，房子總不倒塌",
+     "internal_title": "聰明人與愚拙人蓋房子的比喻",
+     "ref": "7:25",
+     "card_en": "The rain fell, the torrents raged, and the winds blew and beat against that house; yet it did not fall",
+     "ref_en": "7:25"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S3-1",
+   "game": "order",
+   "scope": "神蹟與差遣",
+   "items": [
+    {
+     "source": "E13",
+     "card": "主若肯，必能叫我潔淨了",
+     "internal_title": "耶穌下山後，潔淨一個來拜他的長大痲瘋病人",
+     "ref": "8:2",
+     "card_en": "Lord, if You are willing, You can make me clean.",
+     "ref_en": "8:2"
+    },
+    {
+     "source": "E16",
+     "card": "看見一個人名叫馬太，坐在稅關上",
+     "internal_title": "耶穌呼召稅吏馬太",
+     "ref": "9:9",
+     "card_en": "He saw a man named Matthew sitting at the tax booth.",
+     "ref_en": "9:9"
+    },
+    {
+     "source": "E18",
+     "card": "給他們權柄，能趕逐污鬼，並醫治各樣的病症",
+     "internal_title": "耶穌差遣十二使徒",
+     "ref": "10:1",
+     "card_en": "Jesus gave them authority over unclean spirits, so that they could drive them out and heal every disease and sickness.",
+     "ref_en": "10:1"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S3-2",
+   "game": "order",
+   "scope": "神蹟與差遣",
+   "items": [
+    {
+     "source": "E14",
+     "card": "主啊，我的僕人害癱瘓病，躺在家裡，甚是疼苦",
+     "internal_title": "百夫長的僕人得醫治",
+     "ref": "8:6",
+     "card_en": "Lord, my servant lies at home, paralyzed and in terrible agony.",
+     "ref_en": "8:6"
+    },
+    {
+     "source": "E17",
+     "card": "我只摸他的衣裳，就必痊癒",
+     "internal_title": "患血漏十二年的婦人從背後摸耶穌的衣裳繸子",
+     "ref": "9:21",
+     "card_en": "If only I touch His cloak, I will be healed.",
+     "ref_en": "9:21"
+    },
+    {
+     "source": "E55",
+     "card": "我差你們去，如同羊進入狼群",
+     "internal_title": "差遣十二使徒：像羊被差到狼中間",
+     "ref": "10:16",
+     "card_en": "I am sending you out like sheep among wolves",
+     "ref_en": "10:16"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S4-1",
+   "game": "order",
+   "scope": "反對與天國比喻",
+   "items": [
+    {
+     "source": "E19",
+     "card": "那將要來的是你嗎？還是我們等候別人呢",
+     "internal_title": "施洗約翰在監裡差門徒問耶穌",
+     "ref": "11:3",
+     "card_en": "Are You the One who was to come, or should we look for someone else?",
+     "ref_en": "11:3"
+    },
+    {
+     "source": "E20",
+     "card": "他的門徒餓了，就掐起麥穗來吃",
+     "internal_title": "門徒在安息日掐麥穗",
+     "ref": "12:1",
+     "card_en": "His disciples were hungry and began to pick the heads of grain and eat them.",
+     "ref_en": "12:1"
+    },
+    {
+     "source": "E21",
+     "card": "有一個撒種的出去撒種",
+     "internal_title": "撒種的比喻",
+     "ref": "13:3",
+     "card_en": "A farmer went out to sow his seed.",
+     "ref_en": "13:3"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S4-2",
+   "game": "order",
+   "scope": "反對與天國比喻",
+   "items": [
+    {
+     "source": "E56",
+     "card": "哥拉汛哪，你有禍了！伯賽大啊，你有禍了！",
+     "internal_title": "責備不悔改的城（哥拉汛、伯賽大）",
+     "ref": "11:21",
+     "card_en": "Woe to you, Chorazin! Woe to you, Bethsaida!",
+     "ref_en": "11:21"
+    },
+    {
+     "source": "E57",
+     "card": "他把手一伸，手就復了原",
+     "internal_title": "安息日在會堂醫好枯乾一隻手的人",
+     "ref": "12:13",
+     "card_en": "So he stretched it out, and it was restored to full use",
+     "ref_en": "12:13"
+    },
+    {
+     "source": "E22",
+     "card": "天國好像一粒芥菜種",
+     "internal_title": "芥菜種的天國比喻",
+     "ref": "13:31",
+     "card_en": "The kingdom of heaven is like a mustard seed that a man planted in his field.",
+     "ref_en": "13:31"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S5-1",
    "game": "order",
    "scope": "門徒的訓練",
    "items": [
@@ -1694,12 +2156,12 @@
      "ref_en": "15:22"
     },
     {
-     "source": "E28",
-     "card": "你是基督，是永生神的兒子",
-     "internal_title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
-     "ref": "16:16",
-     "card_en": "You are the Christ, the Son of the living God.",
-     "ref_en": "16:16"
+     "source": "E58",
+     "card": "你們要謹慎，防備法利賽人和撒都該人的酵。",
+     "internal_title": "耶穌警告門徒提防宗教領袖的酵",
+     "ref": "16:6",
+     "card_en": "Beware of the leaven of the Pharisees and Sadducees.",
+     "ref_en": "16:6"
     },
     {
      "source": "E29",
@@ -1708,6 +2170,54 @@
      "ref": "17:2",
      "card_en": "His face shone like the sun, and His clothes became as white as the light.",
      "ref_en": "17:2"
+    },
+    {
+     "source": "E60",
+     "card": "一個人若有一百隻羊，一隻走迷了路",
+     "internal_title": "迷羊的比喻：九十九隻與走失的一隻",
+     "ref": "18:12",
+     "card_en": "If a man has a hundred sheep and one of them goes astray",
+     "ref_en": "18:12"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S5-2",
+   "game": "order",
+   "scope": "門徒的訓練",
+   "items": [
+    {
+     "source": "E24",
+     "card": "吃的人，除了婦女孩子，約有五千",
+     "internal_title": "五餅二魚，餵飽五千人",
+     "ref": "14:21",
+     "card_en": "About five thousand men were fed, in addition to women and children.",
+     "ref_en": "14:21"
+    },
+    {
+     "source": "E27",
+     "card": "吃的人，除了婦女孩子，共有四千",
+     "internal_title": "七個餅，餵飽四千人",
+     "ref": "15:38",
+     "card_en": "A total of four thousand men were fed, in addition to women and children.",
+     "ref_en": "15:38"
+    },
+    {
+     "source": "E28",
+     "card": "你是基督，是永生神的兒子",
+     "internal_title": "在凱撒利亞•腓立比，彼得認耶穌是基督",
+     "ref": "16:16",
+     "card_en": "You are the Christ, the Son of the living God.",
+     "ref_en": "16:16"
+    },
+    {
+     "source": "E59",
+     "card": "把先釣上來的魚拿起來，開了牠的口，必得一塊錢",
+     "internal_title": "納丁稅：魚口中得一塊錢",
+     "ref": "17:27",
+     "card_en": "and take the first fish you catch. When you open its mouth, you will find a four-drachma coin.",
+     "ref_en": "17:27"
     },
     {
      "source": "E30",
@@ -1722,17 +2232,17 @@
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
   },
   {
-   "qid": "ORD-S6",
+   "qid": "ORD-S6-1",
    "game": "order",
    "scope": "往耶路撒冷",
    "items": [
     {
-     "source": "E31",
-     "card": "那少年人聽見這話，就憂憂愁愁地走了",
-     "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
-     "ref": "19:22",
-     "card_en": "When the young man heard this, he went away in sorrow",
-     "ref_en": "19:22"
+     "source": "E61",
+     "card": "讓小孩子到我這裡來，不要禁止他們",
+     "internal_title": "耶穌歡迎小孩子到他面前",
+     "ref": "19:14",
+     "card_en": "Let the little children come to Me, and do not hinder them!",
+     "ref_en": "19:14"
     },
     {
      "source": "E32",
@@ -1748,7 +2258,8 @@
      "internal_title": "耶穌騎驢進耶路撒冷",
      "ref": "21:8",
      "card_en": "A massive crowd spread their cloaks on the road",
-     "ref_en": "21:8"
+     "ref_en": "21:8",
+     "tr_diff": true
     },
     {
      "source": "E35",
@@ -1765,6 +2276,118 @@
      "ref": "23:24",
      "card_en": "You strain out a gnat but swallow a camel.",
      "ref_en": "23:24"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S6-2",
+   "game": "order",
+   "scope": "往耶路撒冷",
+   "items": [
+    {
+     "source": "E31",
+     "card": "那少年人聽見這話，就憂憂愁愁地走了",
+     "internal_title": "少年財主聽了耶穌的話，憂愁地離開",
+     "ref": "19:22",
+     "card_en": "When the young man heard this, he went away in sorrow",
+     "ref_en": "19:22"
+    },
+    {
+     "source": "E36",
+     "card": "你要盡心、盡性、盡意愛主─你的神",
+     "internal_title": "律法上最大的誡命是哪一條",
+     "ref": "22:37",
+     "card_en": "Love the Lord your God with all your heart and with all your soul and with all your mind.",
+     "ref_en": "22:37"
+    },
+    {
+     "source": "E62",
+     "card": "好像母雞把小雞聚集在翅膀底下",
+     "internal_title": "為耶路撒冷哀歎：如母雞聚集小雞",
+     "ref": "23:37",
+     "card_en": "as a hen gathers her chicks under her wings",
+     "ref_en": "23:37"
+    },
+    {
+     "source": "E63",
+     "card": "將來在這裡沒有一塊石頭留在石頭上，不被拆毀了。",
+     "internal_title": "預言聖殿將被徹底拆毀",
+     "ref": "24:2",
+     "card_en": "not one stone here will be left on another; every one will be thrown down.",
+     "ref_en": "24:2"
+    },
+    {
+     "source": "E38",
+     "card": "天國好比十個童女拿著燈出去迎接新郎",
+     "internal_title": "十個童女的比喻",
+     "ref": "25:1",
+     "card_en": "The foolish ones took their lamps but did not take along any extra oil.",
+     "ref_en": "25:3"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S7-1",
+   "game": "order",
+   "scope": "受難與復活",
+   "items": [
+    {
+     "source": "E41",
+     "card": "有一個女人拿著一玉瓶極貴的香膏來",
+     "internal_title": "一個女人用極貴的香膏澆在耶穌頭上",
+     "ref": "26:7",
+     "card_en": "a woman came to Him with an alabaster jar of expensive perfume",
+     "ref_en": "26:7"
+    },
+    {
+     "source": "E46",
+     "card": "猶大就把那銀錢丟在殿裡，出去吊死了",
+     "internal_title": "猶大後悔，把錢丟在殿裡後自盡",
+     "ref": "27:5",
+     "card_en": "So Judas threw the silver into the temple and left. Then he went away and hanged himself.",
+     "ref_en": "27:5"
+    },
+    {
+     "source": "E50",
+     "card": "他不在這裡，照他所說的，已經復活了",
+     "internal_title": "天使在墳墓前向婦女宣告耶穌復活",
+     "ref": "28:6",
+     "card_en": "He is not here; He has risen, just as He said!",
+     "ref_en": "28:6"
+    }
+   ],
+   "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
+  },
+  {
+   "qid": "ORD-S7-2",
+   "game": "order",
+   "scope": "受難與復活",
+   "items": [
+    {
+     "source": "E42",
+     "card": "我把他交給你們，你們願意給我多少錢",
+     "internal_title": "猶大向祭司長出賣耶穌，收了銀錢",
+     "ref": "26:15",
+     "card_en": "What are you willing to give me if I hand Him over to you?",
+     "ref_en": "26:15"
+    },
+    {
+     "source": "E47",
+     "card": "流這義人的血，罪不在我，你們承當吧",
+     "internal_title": "彼拉多當眾洗手",
+     "ref": "27:24",
+     "card_en": "he took water and washed his hands before the crowd.",
+     "ref_en": "27:24"
+    },
+    {
+     "source": "E51",
+     "card": "所以，你們要去，使萬民作我的門徒",
+     "internal_title": "大使命：「使萬民作我的門徒」",
+     "ref": "28:19",
+     "card_en": "Therefore go and make disciples of all nations",
+     "ref_en": "28:19"
     }
    ],
    "note": "items 已依正確順序排列；遊戲中會打亂顯示。"
