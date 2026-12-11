@@ -32,9 +32,9 @@ fails = []
 
 
 def strip_en(x):
-    """遞迴清除 *_en 欄位（book.json 的 name_en、sections_en，questions.json 的英文題目），測試卷只測中文版面（需-004）。"""
+    """遞迴清除 *_en 欄位（book.json 的 name_en、sections_en，questions.json 的英文題目）與 tr_diff，測試卷只測中文版面（需-004、需-006）。"""
     if isinstance(x, dict):
-        return {k: strip_en(v) for k, v in x.items() if not k.endswith("_en")}
+        return {k: strip_en(v) for k, v in x.items() if not (k.endswith("_en") or k == "tr_diff")}
     if isinstance(x, list):
         return [strip_en(v) for v in x]
     return x

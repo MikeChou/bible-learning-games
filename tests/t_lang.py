@@ -38,10 +38,10 @@ fails = []
 
 
 def strip_en(kb):
-    """清除從馬太福音複製來的英文欄位（*_en、names_en），測試卷只保留本測試自己加的英文（需-004）。"""
+    """清除從馬太福音複製來的英文欄位（*_en、names_en）與 tr_diff，測試卷只保留本測試自己加的英文（需-004、需-006）。"""
     kb.pop("names_en", None)
     for r in kb["records"]:
-        for k in [k for k in r if k.endswith("_en")]:
+        for k in [k for k in r if k.endswith("_en") or k == "tr_diff"]:
             del r[k]
     return kb
 
