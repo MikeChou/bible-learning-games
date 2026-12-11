@@ -37,7 +37,7 @@
 | E40 | 25:40 | 25:40 | 這些事你們既做在我這弟兄中一個最小的身上 | whatever you did for one of the least of these brothers of Mine, you did for Me. | 英文片段較長（多後半句） |
 | E46 | 27:5 | 27:5 | 猶大就把那銀錢丟在殿裡，出去吊死了 | So Judas threw the silver into the temple and left. Then he went away and hanged himself. | 英文片段較長（整節） |
 | E47 | 27:24 | 27:24 | 流這義人的血，罪不在我，你們承當吧 | he took water and washed his hands before the crowd. | 同節不同句：中文是彼拉多說的話，英文是洗手的動作 |
-| E57 | 12:13 | 12:13 | 他把手一伸，手就復了原 | “Stretch out your hand.” So he stretched it out, and it was restored to full use | 英文片段較長（多耶穌吩咐的一句，依審核 d090 v01 加入） |
+| E57 | 12:13 | 12:10 | 他把手一伸，手就復了原 | and a man with a withered hand was there. | 中文取 12:13、英文取 12:10（同一事件；依審核 d090 v01、v02 改，避免英文只有代名詞與巢狀引號） |
 | V05 | 7:7 | 7:7 | 你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門 | Ask, and it will be given to you; seek, and you will find | 英文片段較短（少最後一個分句） |
 | V13 | 1:23 | 1:23 | 必有童女懷孕生子；人要稱他的名為以馬內利 | Behold, the virgin will be with child and will give birth to a son | 英文片段較短（少後半句） |
 
