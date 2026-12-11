@@ -46,6 +46,11 @@ def strip_en(kb):
     return kb
 
 
+def pick(pg, lang):
+    """頁首語言下拉選單（X8）：打開選單後點選項。"""
+    pg.click("#langbtn"); pg.click(f'#langmenu [data-lang="{lang}"]')
+
+
 def has_en(key):
     """書卷資料是否應顯示語言切換：book.json 有 name_en，且 knowledge.json 至少一筆有 fragment_en。"""
     bk = Book(key)
@@ -160,9 +165,9 @@ try:
             say = ("有英文資料，" if want else "沒有英文資料，") + show
             pg = b.new_page()
             pg.goto("file://" + str(path)); pg.wait_for_timeout(150)
-            check((pg.locator(".langs").count() > 0) == want, f"{key}：{say}語言切換")
+            check(pg.locator("#langw").is_visible() == want, f"{key}：{say}語言切換")
             pg.click('.modes button[data-mode="leader"]')
-            check((pg.locator(".langs").count() > 0) == want, f"{key}：帶領者設定頁也{show}")
+            check(pg.locator("#langw").is_visible() == want, f"{key}：帶領者設定頁也{show}")
             pg.close()
         url = "file://" + str(ZW / "index.html")
         # 2. 三種模式走過主要畫面
@@ -172,7 +177,14 @@ try:
                 pg.add_init_script(SEED + f"try{{localStorage.setItem('zb-ch-lang','{lang}')}}catch(e){{}}")
                 errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
                 pg.goto(url); pg.wait_for_timeout(150)
-                check(pg.locator(".langs button[aria-pressed=true]").get_attribute("data-lang") == lang, f"{lang} {w}px：切換鈕顯示目前模式")
+                cur = {"zh": "中", "bi": "中英", "en": "EN"}[lang]
+                check(pg.locator("#langbtn .lcur").inner_text() == cur and pg.locator("#langmenu [aria-checked=true]").get_attribute("data-lang") == lang, f"{lang} {w}px：頁首語言鈕顯示目前模式（{cur}）")
+                pg.click("#langbtn")
+                box = pg.locator("#langmenu").bounding_box()
+                check(pg.locator("#langmenu").is_visible() and box["x"] >= 0 and box["x"] + box["width"] <= w + 0.5, f"{lang} {w}px：語言選單打開、在畫面內")
+                pg.mouse.click(5, 600)
+                check(not pg.locator("#langmenu").is_visible(), f"{lang} {w}px：點選單外面會關閉")
+                check(not pg.evaluate("()=>document.documentElement.scrollWidth>innerWidth"), f"{lang} {w}px：頁首不溢出")
                 if w == 360:
                     check(pg.evaluate("document.documentElement.lang") == ("en" if lang == "en" else "zh-Hant"), f"{lang}：<html lang> 正確")
                 shots = walk(pg, lang, w)
@@ -188,15 +200,16 @@ try:
         pg.click('[data-g="locate"]'); pg.click('[data-sc="all"]')
         check(pg.locator(".frag.en").count() == 0, "zh：題目只有中文片段")
         # 4. 切換與保存
-        pg.click("#home"); pg.click('.langs [data-lang="en"]')
+        pg.click("#home"); pick(pg, "en")
         check(pg.evaluate("localStorage.getItem('zb-ch-lang')") == "en" and pg.title().endswith("Which Chapter?"), "按 EN 後設定存為 en、標題改英文")
         check(pg.locator("#home small").inner_text() == "Scripture Game" and pg.locator('.modes [data-mode="leader"]').inner_text() == "Leader", "頁首改英文")
         pg.reload(); pg.wait_for_timeout(150)
         check(pg.evaluate("document.documentElement.lang") == "en", "重新載入後保留英文")
-        pg.click('.langs [data-lang="zh"]')
+        pick(pg, "zh")
         check(pg.locator("#home small").inner_text() == "原文小遊戲" and pg.evaluate("document.documentElement.lang") == "zh-Hant", "切回中文")
         # 5. 中英模式事件排序：▲▼ 與拖曳
-        pg.click('.langs [data-lang="bi"]'); pg.click('[data-g="order"]'); pg.click('[data-sc="all"]')
+        pick(pg, "bi"); pg.click('[data-g="order"]')
+        check(not pg.locator("#langw").is_visible(), "遊戲進行中不顯示語言鈕"); pg.click('[data-sc="all"]')
         keys = lambda: pg.evaluate("()=>[...document.querySelectorAll('#L .ocard')].map(x=>x.dataset.k).join(',')")
         k0 = keys(); pg.locator("#L .ocard").nth(1).locator('[data-mv="up"]').click()
         k1 = keys(); check(k1 != k0 and k1.split(",")[0] == k0.split(",")[1], "中英：▲ 可移動卡片")

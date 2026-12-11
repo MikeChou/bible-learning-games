@@ -48,9 +48,18 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .cell.picked{box-shadow:0 0 0 3px var(--ink) inset;background:color-mix(in srgb,var(--c) 40%,#fff)}
 .cell.picked.correct{box-shadow:0 0 0 3px #fff inset;background:var(--hit)}
 /* 顯示語言切換與英文（需-003 第二期，D-081） */
-.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);margin:0 0 14px}
-.langs button{border:0;background:none;padding:4px 14px;border-radius:999px;font-size:.9rem;white-space:nowrap}
-.langs button[aria-pressed=true]{background:var(--accent);color:#fff}
+/* 語言切換：首頁內容右上角的下拉選單（使用者 X8 試玩意見；只在個人首頁、帶領者設定頁顯示）。
+   頁首在 360px 手機已排滿（書名、模式、音效、音樂、安裝），所以放在內容區右上角 */
+.langrow{display:flex;justify-content:flex-end;margin:-6px 0 6px}
+.langs{position:relative;flex:none}
+.sfx.langbtn{width:auto;padding:0 12px;gap:6px}
+.langbtn .lcur{font-size:.9rem;white-space:nowrap}
+.langbtn .caret{font-size:.7rem;opacity:.6}
+.langmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;min-width:13.5rem;white-space:nowrap;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 28px rgba(60,40,20,.16)}
+.langmenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
+.langmenu button:hover,.langmenu button:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.langmenu button .ck{width:1em;color:var(--accent);font-weight:700}
+.langmenu button small{color:var(--muted);font-size:.8rem;margin-left:auto}
 .frag.en::before{content:"“"}.frag.en::after{content:"”"}
 .frag.sub{font-size:calc(var(--fs-frag)*.62);color:var(--muted);margin-top:-18px}
 .en2{display:block;font-size:.92em;color:var(--muted);margin-top:3px}
@@ -187,7 +196,7 @@ body.leader header.top{max-width:1280px}
 .sfx .off{display:none}.sfx[aria-pressed="false"] .on{display:none}.sfx[aria-pressed="false"] .off{display:inline}
 .hint{color:var(--muted);font-size:.85rem;margin:14px 0 -6px}
 .level .scope{color:var(--ink);font-weight:500}
-@media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}}
+@media (max-width:600px){.sfx{padding:0;width:40px;justify-content:center}.sfx .sfxt{display:none}header.top{gap:10px}.sfx.langbtn{width:auto;padding:0 12px}}
 .brand,.modes button{white-space:nowrap}
 @media (max-width:420px){header.top{gap:6px;padding-inline:12px}.brand{font-size:1.15rem;letter-spacing:0}.modes button{padding:6px 10px;font-size:.9rem}.sfx{width:36px;height:36px}} /* 窄螢幕：音效、音樂、安裝三顆按鈕＋書名＋模式切換排一列 */
 @media (max-width:350px){header.top{gap:4px;padding-inline:8px}.brand{font-size:1rem}.modes{padding:2px}.modes button{padding:5px 8px;font-size:.85rem}.sfx{width:32px;height:32px}}
@@ -388,18 +397,42 @@ const dag = x => x.td ? `<span class="dag" title="${t("td_title")}">†</span>` 
 const fragI = x => LANG === "zh" ? dag(x)+esc(x.frag) : LANG === "en" ? `<span lang="en">${dag(x)}${esc(x.frag_en)}</span>` : `${dag(x)}${esc(x.frag)}<span class="en2" lang="en">${dag(x)}${esc(x.frag_en)}</span>`;
 /* 出處的節：英文模式用英文片段所在的節 */
 const vOf = x => EN() && x.v_en ? x.v_en : x.v;
+/* 語言切換（X8 改為首頁右上角下拉選單）：個人首頁、帶領者設定頁才有；遊戲進行中不顯示 */
+const LANG_LABEL = { zh: "中", bi: "中英", en: "EN" };
+const LANG_ITEMS = [["zh", "中文", ""], ["bi", "中英並列", "Bilingual"], ["en", "English", ""]];
 function langBar(){
   if (!LANG_ON) return "";
-  return `<div class="langs" role="group" aria-label="${t("lang_aria")}">${[["zh","中"],["bi","中英"],["en","EN"]].map(([k,l]) =>
-    `<button data-lang="${k}" aria-pressed="${LANG===k}" lang="${k==="en"?"en":"zh-Hant"}" title="${t("lang_names")[k]}" aria-label="${t("lang_names")[k]}">${l}</button>`).join("")}</div>`;
+  const lab = `${t("lang_aria")}：${t("lang_names")[LANG]}`;
+  return `<div class="langrow"><div class="langs" id="langw">
+    <button class="sfx langbtn" id="langbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="langmenu" title="${lab}" aria-label="${lab}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      <span class="lcur">${LANG_LABEL[LANG]}</span><span class="caret" aria-hidden="true">▾</span></button>
+    <div class="langmenu" id="langmenu" role="menu" aria-label="${t("lang_aria")}" hidden>${LANG_ITEMS.map(([k, name, sub]) =>
+      `<button role="menuitemradio" data-lang="${k}" aria-checked="${LANG===k}" lang="${k==="en"?"en":"zh-Hant"}"><span class="ck" aria-hidden="true">${LANG===k?"✓":""}</span>${name}${sub?`<small lang="en">${sub}</small>`:""}</button>`).join("")}</div>
+  </div></div>`;
+}
+function langOpen(open){
+  const m = $("#langmenu"), btn = $("#langbtn"); if (!m) return;
+  m.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+  if (open) (m.querySelector('[aria-checked="true"]') || m.querySelector("button")).focus();
 }
 function bindLang(rerender){
-  app.querySelectorAll("[data-lang]").forEach(b => b.onclick = () => {
-    if (b.dataset.lang === LANG) return;
+  const btn = $("#langbtn"), m = $("#langmenu"); if (!btn) return;
+  btn.onclick = e => { e.stopPropagation(); langOpen(m.hidden); };
+  m.onclick = e => {
+    const b = e.target.closest("[data-lang]"); if (!b) return;
+    langOpen(false);
+    if (b.dataset.lang === LANG) { btn.focus(); return; }
     LANG = b.dataset.lang; try{ localStorage.setItem("ac-ch-lang", LANG); }catch(e){}
-    track("lang/" + LANG); applyStatic(); rerender();
-  });
+    track("lang/" + LANG); applyStatic(); rerender(); const nb = $("#langbtn"); if (nb) nb.focus();
+  };
+  m.onkeydown = e => {
+    const items = [...m.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(i + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length].focus(); }
+    if (e.key === "Escape") { langOpen(false); btn.focus(); }
+  };
 }
+document.addEventListener("click", e => { const w = $("#langw"); if (w && !w.contains(e.target)) langOpen(false); });
 
 /* ---------- 匿名使用統計（GoatCounter，站名 mikechou；共用/上線管理規範 v1.0 第 6 節） ----------
    只在正式網址載入（本機檔案、claude.ai 試玩頁不送出）；不用 cookie、不記個人身分、分數或作答內容。
