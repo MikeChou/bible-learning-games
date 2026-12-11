@@ -61,6 +61,9 @@ header.top{display:flex;align-items:center;gap:16px;padding:18px 20px;max-width:
 .lopt .ck{width:1em;color:var(--accent);font-weight:700}
 .lopt small{color:var(--muted);font-size:.8rem;margin-left:auto}
 .lopt:disabled{cursor:default;opacity:.45}
+/* 頁首「關於」（Z4，使用者決定）：在 ⚙ 設定右邊，只顯示兩個字；只在個人首頁、帶領者設定頁可按（遊戲中按下會打斷這一局） */
+.abtn{flex:none;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;white-space:nowrap;cursor:pointer}
+.abtn:disabled{cursor:default;opacity:.45}
 .setmenu .lnote{margin:2px 12px 6px;font-size:.8rem;color:var(--muted)}
 .frag.en::before{content:"“"}.frag.en::after{content:"”"}
 .frag.sub{font-size:calc(var(--fs-frag)*.62);color:var(--muted);margin-top:-18px}
@@ -202,6 +205,10 @@ body.leader header.top{max-width:1280px}
 .brand,.modes button{white-space:nowrap}
 @media (max-width:420px){header.top{gap:6px;padding-inline:12px}.brand{font-size:1.15rem;letter-spacing:0}.modes button{padding:6px 10px;font-size:.9rem}.sfx{width:36px;height:36px}} /* 窄螢幕：音效、音樂、安裝三顆按鈕＋書名＋模式切換排一列 */
 @media (max-width:350px){header.top{gap:4px;padding-inline:8px}.brand{font-size:1rem}.modes{padding:2px}.modes button{padding:5px 8px;font-size:.85rem}.sfx{width:32px;height:32px}}
+/* 頁首「關於」窄螢幕（Z4）：放在原有頁首窄螢幕規則之後才會生效 */
+@media (max-width:420px){.abtn{height:36px;padding:0 9px;font-size:.88rem}}
+@media (max-width:380px) and (min-width:351px){header.top{gap:4px}.abtn{padding:0 7px}.modes button{padding:6px 8px}}
+@media (max-width:350px){.abtn{height:32px;padding:0 6px;font-size:.82rem}}
 .sfx[hidden],.insthelp[hidden]{display:none}
 body.leader #bgm,body.leader .setmenu .bgmrow{display:none} /* 背景音樂只在個人模式（Q77） */
 .insthelp{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 32px));background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:16px;box-shadow:0 12px 32px rgba(80,40,10,.18);padding:14px 18px;z-index:60;font-size:.95rem}
@@ -240,6 +247,7 @@ body.leader #bgm,body.leader .setmenu .bgmrow{display:none} /* 背景音樂只�
     <div id="langsec"></div>
   </div>
   </div>
+  <button class="abtn" id="about-link" title="關於・意見回饋" aria-label="關於・意見回饋">關於</button>
   <button class="sfx" id="inst" hidden title="安裝成 App">
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>
     <span class="sfxt">安裝</span>
@@ -291,7 +299,7 @@ const T = {
   lang_names: { zh: "中文", bi: "中英並列", en: "英文" },
   td_title: "† 中英譯本此處內容不同，各依原譯本呈現（見「關於」）",
   mastery_h: "我的熟練度", mastery_legend: "色條越深，表示這一章答得越準。紀錄只存在這台裝置的瀏覽器。",
-  about_link: "關於・意見回饋", about: "關於", back: "返回", back_home: "回首頁", back_wrong: "回錯題本",
+  about_link: "關於・意見回饋", about: "關於", about_home_only: "回首頁才能看「關於」", back: "返回", back_home: "回首頁", back_wrong: "回錯題本",
   choose_scope: "選擇範圍", ch_range: (a,b) => `第 ${a}–${b} 章`, sep: "，", none_yet: "這個範圍還沒有題目", per_round: k => `，每局抽 ${k} 題`,
   wl_line: n => `${n} 題沒有答對${n>10?"，每局抽 10 題":""}`, wo_line: n => `${n} 組沒有全對`, scope_pre: "範圍：",
   answers_after: "答案（出處）要作答後才會顯示。",
@@ -349,7 +357,7 @@ const T = {
   lang_names: { zh: "Chinese", bi: "Chinese and English", en: "English" },
   td_title: "† The Chinese and English translations differ here; each is shown as in its own translation (see About)",
   mastery_h: "My progress", mastery_legend: "The darker the bar, the better you know that chapter. Records stay in this device’s browser only.",
-  about_link: "About · Feedback", about: "About", back: "Back", back_home: "Home", back_wrong: "Back to Missed Questions",
+  about_link: "About · Feedback", about: "About", about_home_only: "Go back to the home page to open About", back: "Back", back_home: "Home", back_wrong: "Back to Missed Questions",
   choose_scope: "Choose a range", ch_range: (a,b) => `Chapters ${a}–${b}`, sep: ", ", none_yet: "no questions in this range yet", per_round: k => `; ${k} per round`,
   wl_line: n => `${n} missed${n>10?"; 10 per round":""}`, wo_line: n => `${n} not fully correct`, scope_pre: "Range: ",
   answers_after: "Answers (references) appear after you answer.",
@@ -662,15 +670,23 @@ function soloHome(){
     <h2>${t("mastery_h")}</h2>
     <div id="mastery"></div>
     <p class="legend">${t("mastery_legend")}</p>
-    ${FOOT()}`;
+    ${FOOT("solo")}`;
   $("#mastery").append(strip({mastery:true}));
   app.querySelectorAll("[data-g]").forEach(b => b.onclick = () => b.dataset.g==="wrong" ? wrongHome() : scopePick(b.dataset.g));
-  $("#about-link").onclick = () => aboutPage(soloHome);
   bindLang(soloHome);
 }
 
 /* ---------- 關於：意見回饋、使用統計、來源與授權（共用/上線管理規範 v1.0 第 7 節） ---------- */
-const FOOT = () => `<div class="foot"><button class="link" id="about-link">${t("about_link")}</button></div>`;
+/* 「關於」按鈕在頁首（Z4）；個人首頁、帶領者設定頁放 data-abouthome 記號，記號在才可按，返回原畫面 */
+const FOOT = which => `<i data-abouthome="${which}" hidden></i>`;
+function paintAbout(){
+  const b = $("#about-link"), mk = app.querySelector("[data-abouthome]");
+  b.disabled = !mk; b.textContent = t("about");
+  const tip = mk ? t("about_link") : t("about_home_only");
+  b.title = tip; b.setAttribute("aria-label", tip);
+}
+$("#about-link").onclick = () => { const mk = app.querySelector("[data-abouthome]"); if (mk) aboutPage(mk.dataset.abouthome === "leader" ? leaderSetup : soloHome); };
+new MutationObserver(paintAbout).observe(app, { childList: true });
 const FEEDBACK = "https://forms.gle/hzz2XwAc46ukq77Z7";
 function aboutPage(back){
   if (EN()) return aboutPageEn(back);
@@ -937,8 +953,7 @@ function leaderSetup(){
     </div>
     <p class="legend" id="avail"></p>
     <div class="actions" style="justify-content:flex-start"><button class="btn" id="go">${t("start")}</button></div>
-    ${FOOT()}`;
-  $("#about-link").onclick = () => aboutPage(leaderSetup);
+    ${FOOT("leader")}`;
   bindLang(leaderSetup);
   const read = () => {
     const sc = SCOPES.find(x => x.key===$("#sc0").value) || SCOPES[0];
