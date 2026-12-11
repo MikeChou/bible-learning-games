@@ -1058,14 +1058,14 @@
     16
    ],
    "difficulty": 2,
-   "note": "差遣十二使徒時的吩咐，整章（第10章）都是這次差遣的教導。",
+   "note": "第10章先列出十二位使徒（10:2–4），接著是差遣他們時的教導（10:5 起）；本句是其中的吩咐。",
    "anchor_ref": [
     10,
     16
    ],
    "fragment": "{{q:10:16:1:14}}",
    "fragment_en": "{{qe:10:16:8:52}}",
-   "note_en": "Part of Jesus’ instructions when He sent out the Twelve; the whole of chapter 10 is devoted to this sending."
+   "note_en": "Chapter 10 first lists the twelve apostles (10:2–4) and then gives Jesus’ instructions for sending them out (from 10:5); this saying is part of those instructions."
   },
   {
    "id": "E56",
@@ -1102,7 +1102,7 @@
     13
    ],
    "fragment": "{{q:12:13:14:25}}",
-   "fragment_en": "{{qe:12:13:53:108}}",
+   "fragment_en": "{{qe:12:13:28:108}}",
    "note_en": "After this, the Pharisees began scheming to get rid of Jesus (12:14)."
   },
   {
@@ -1134,14 +1134,14 @@
     27
    ],
    "difficulty": 2,
-   "note": "收丁稅的人先來問彼得（17:24），耶穌就吩咐彼得去釣魚。",
+   "note": "收丁稅的人先來問彼得（17:24）；耶穌與彼得談過納稅的事（17:25–26）後，吩咐他去釣魚。",
    "anchor_ref": [
     17,
     27
    ],
    "fragment": "{{q:17:27:27:49}}",
    "fragment_en": "{{qe:17:27:65:159}}",
-   "note_en": "The tax collectors first came to ask Peter (17:24); Jesus then told Peter to go fishing."
+   "note_en": "Collectors of the temple tax first came to Peter (17:24); after talking with Peter about the tax (17:25–26), Jesus told him to go fishing."
   },
   {
    "id": "E60",
@@ -1153,13 +1153,14 @@
     14
    ],
    "difficulty": 2,
-   "note": "",
+   "note": "注意：12:11 也提到羊（安息日落坑的羊），那是另一處講論；本比喻在第18章。",
    "anchor_ref": [
     18,
     12
    ],
    "fragment": "{{q:18:12:0:16}}",
-   "fragment_en": "{{qe:18:12:19:75}}"
+   "fragment_en": "{{qe:18:12:19:75}}",
+   "note_en": "Careful: 12:11 also mentions a sheep (one rescued on the Sabbath), but that is a different saying; this parable is in chapter 18."
   },
   {
    "id": "E61",
@@ -1171,14 +1172,14 @@
     15
    ],
    "difficulty": 2,
-   "note": "有人帶小孩子來請耶穌為他們祝福禱告，門徒卻出面攔阻（19:13）。",
+   "note": "有人帶小孩子來求耶穌按手禱告，結果被門徒責備（19:13）。注意：第18章門徒問誰最大時，耶穌也以小孩子為例（18:2–5）。",
    "anchor_ref": [
     19,
     14
    ],
    "fragment": "{{q:19:14:5:21}}",
    "fragment_en": "{{qe:19:14:17:76}}",
-   "note_en": "People brought little children to Jesus, asking Him to bless them with prayer, but the disciples tried to stop them (19:13)."
+   "note_en": "People brought little children so that Jesus would lay hands on them in prayer, but the disciples scolded the people who had brought them (19:13). Careful: in chapter 18 Jesus also points to a little child, when the disciples ask who is the greatest (18:2–5)."
   },
   {
    "id": "E62",

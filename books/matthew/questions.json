@@ -1087,12 +1087,12 @@
    "section": 3,
    "section_name": "神蹟與差遣",
    "difficulty": 2,
-   "explanation": "差遣十二使徒時的吩咐，整章（第10章）都是這次差遣的教導。",
+   "explanation": "第10章先列出十二位使徒（10:2–4），接著是差遣他們時的教導（10:5 起）；本句是其中的吩咐。",
    "explanation_ext": "",
    "confusable": [],
    "prompt_en": "I am sending you out like sheep among wolves",
    "ref_en": "10:16",
-   "explanation_en": "Part of Jesus’ instructions when He sent out the Twelve; the whole of chapter 10 is devoted to this sending.",
+   "explanation_en": "Chapter 10 first lists the twelve apostles (10:2–4) and then gives Jesus’ instructions for sending them out (from 10:5); this saying is part of those instructions.",
    "explanation_ext_en": ""
   },
   {
@@ -1128,7 +1128,7 @@
    "explanation": "這件事之後，法利賽人便商量要除掉耶穌（12:14）。",
    "explanation_ext": "",
    "confusable": [],
-   "prompt_en": "So he stretched it out, and it was restored to full use",
+   "prompt_en": "“Stretch out your hand.” So he stretched it out, and it was restored to full use",
    "ref_en": "12:13",
    "explanation_en": "After this, the Pharisees began scheming to get rid of Jesus (12:14).",
    "explanation_ext_en": ""
@@ -1163,12 +1163,12 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
-   "explanation": "收丁稅的人先來問彼得（17:24），耶穌就吩咐彼得去釣魚。",
+   "explanation": "收丁稅的人先來問彼得（17:24）；耶穌與彼得談過納稅的事（17:25–26）後，吩咐他去釣魚。",
    "explanation_ext": "",
    "confusable": [],
    "prompt_en": "and take the first fish you catch. When you open its mouth, you will find a four-drachma coin.",
    "ref_en": "17:27",
-   "explanation_en": "The tax collectors first came to ask Peter (17:24); Jesus then told Peter to go fishing.",
+   "explanation_en": "Collectors of the temple tax first came to Peter (17:24); after talking with Peter about the tax (17:25–26), Jesus told him to go fishing.",
    "explanation_ext_en": ""
   },
   {
@@ -1182,12 +1182,12 @@
    "section": 5,
    "section_name": "門徒的訓練",
    "difficulty": 2,
-   "explanation": "",
+   "explanation": "注意：12:11 也提到羊（安息日落坑的羊），那是另一處講論；本比喻在第18章。",
    "explanation_ext": "",
    "confusable": [],
    "prompt_en": "If a man has a hundred sheep and one of them goes astray",
    "ref_en": "18:12",
-   "explanation_en": "",
+   "explanation_en": "Careful: 12:11 also mentions a sheep (one rescued on the Sabbath), but that is a different saying; this parable is in chapter 18.",
    "explanation_ext_en": ""
   },
   {
@@ -1201,12 +1201,12 @@
    "section": 6,
    "section_name": "往耶路撒冷",
    "difficulty": 2,
-   "explanation": "有人帶小孩子來請耶穌為他們祝福禱告，門徒卻出面攔阻（19:13）。",
+   "explanation": "有人帶小孩子來求耶穌按手禱告，結果被門徒責備（19:13）。注意：第18章門徒問誰最大時，耶穌也以小孩子為例（18:2–5）。",
    "explanation_ext": "",
    "confusable": [],
    "prompt_en": "Let the little children come to Me, and do not hinder them!",
    "ref_en": "19:14",
-   "explanation_en": "People brought little children to Jesus, asking Him to bless them with prayer, but the disciples tried to stop them (19:13).",
+   "explanation_en": "People brought little children so that Jesus would lay hands on them in prayer, but the disciples scolded the people who had brought them (19:13). Careful: in chapter 18 Jesus also points to a little child, when the disciples ask who is the greatest (18:2–5).",
    "explanation_ext_en": ""
   },
   {
@@ -1703,7 +1703,7 @@
      "card": "他把手一伸，手就復了原",
      "internal_title": "安息日在會堂醫好枯乾一隻手的人",
      "ref": "12:13",
-     "card_en": "So he stretched it out, and it was restored to full use",
+     "card_en": "“Stretch out your hand.” So he stretched it out, and it was restored to full use",
      "ref_en": "12:13"
     },
     {
@@ -2120,7 +2120,7 @@
      "card": "他把手一伸，手就復了原",
      "internal_title": "安息日在會堂醫好枯乾一隻手的人",
      "ref": "12:13",
-     "card_en": "So he stretched it out, and it was restored to full use",
+     "card_en": "“Stretch out your hand.” So he stretched it out, and it was restored to full use",
      "ref_en": "12:13"
     },
     {

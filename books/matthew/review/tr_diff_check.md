@@ -28,24 +28,25 @@
 
 | 代號 | 中文出處 | 英文出處 | 和合本片段 | BSB 片段 | 差異 |
 |---|---|---|---|---|---|
+| E02 | 1:20 | 1:20 | 只管娶過你的妻子馬利亞來 | do not be afraid to embrace Mary as your wife | 片段範圍略不同（英文多前半句；審核 d090 v01 建議改列） |
+| E04 | 2:14 | 2:14 | 夜間帶著小孩子和他母親往埃及去 | So he got up, took the Child and His mother by night, and withdrew to Egypt | 片段範圍略不同（英文為整節；審核 d090 v01 建議改列） |
+| E05 | 2:16 | 2:16 | 凡兩歲以裡的，都殺盡了 | he put to death all the boys in Bethlehem and its vicinity who were two years old and under | 片段範圍略不同（英文含前半句；審核 d090 v01 建議改列） |
 | E07 | 3:16 | 3:16 | 他就看見神的靈彷彿鴿子降下 | Suddenly the heavens were opened, and He saw the Spirit of God descending like a dove and resting on Him. | 英文片段較長（多前半句，依審核加入） |
 | E09 | 4:19 | 4:18 | 我要叫你們得人如得魚一樣 | He saw two brothers, Simon called Peter and his brother Andrew. | 中文取 4:19、英文取 4:18（W 審核時為與 10:2 區分而改） |
 | E38 | 25:1 | 25:3 | 天國好比十個童女拿著燈出去迎接新郎 | The foolish ones took their lamps but did not take along any extra oil. | 中文取 25:1、英文取 25:3（25:1 英文整節 23 字無子句界線，超過上限） |
 | E40 | 25:40 | 25:40 | 這些事你們既做在我這弟兄中一個最小的身上 | whatever you did for one of the least of these brothers of Mine, you did for Me. | 英文片段較長（多後半句） |
 | E46 | 27:5 | 27:5 | 猶大就把那銀錢丟在殿裡，出去吊死了 | So Judas threw the silver into the temple and left. Then he went away and hanged himself. | 英文片段較長（整節） |
 | E47 | 27:24 | 27:24 | 流這義人的血，罪不在我，你們承當吧 | he took water and washed his hands before the crowd. | 同節不同句：中文是彼拉多說的話，英文是洗手的動作 |
+| E57 | 12:13 | 12:13 | 他把手一伸，手就復了原 | “Stretch out your hand.” So he stretched it out, and it was restored to full use | 英文片段較長（多耶穌吩咐的一句，依審核 d090 v01 加入） |
 | V05 | 7:7 | 7:7 | 你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門 | Ask, and it will be given to you; seek, and you will find | 英文片段較短（少最後一個分句） |
 | V13 | 1:23 | 1:23 | 必有童女懷孕生子；人要稱他的名為以馬內利 | Behold, the virgin will be with child and will give birth to a son | 英文片段較短（少後半句） |
 
-## 一致（59 筆）
+## 一致（55 筆）
 
 | 代號 | 出處 | 和合本片段 | BSB 片段 |
 |---|---|---|---|
 | E01 | 1:2 | 亞伯拉罕生以撒；以撒生雅各 | Abraham was the father of Isaac, Isaac the father of Jacob |
-| E02 | 1:20 | 只管娶過你的妻子馬利亞來 | do not be afraid to embrace Mary as your wife |
 | E03 | 2:2 | 我們在東方看見他的星，特來拜他 | We saw His star in the east and have come to worship Him. |
-| E04 | 2:14 | 夜間帶著小孩子和他母親往埃及去 | So he got up, took the Child and His mother by night, and withdrew to Egypt |
-| E05 | 2:16 | 凡兩歲以裡的，都殺盡了 | he put to death all the boys in Bethlehem and its vicinity who were two years old and under |
 | E06 | 3:3 | 預備主的道，修直他的路！ | Prepare the way for the Lord, make straight paths for Him. |
 | E08 | 4:2 | 他禁食四十晝夜，後來就餓了 | After fasting forty days and forty nights, He was hungry. |
 | E10 | 5:4 | 哀慟的人有福了！因為他們必得安慰 | Blessed are those who mourn, for they will be comforted. |
@@ -87,7 +88,6 @@
 | E54 | 7:5 | 先去掉自己眼中的樑木 | First take the beam out of your own eye |
 | E55 | 10:16 | 我差你們去，如同羊進入狼群 | I am sending you out like sheep among wolves |
 | E56 | 11:21 | 哥拉汛哪，你有禍了！伯賽大啊，你有禍了！ | Woe to you, Chorazin! Woe to you, Bethsaida! |
-| E57 | 12:13 | 他把手一伸，手就復了原 | So he stretched it out, and it was restored to full use |
 | E58 | 16:6 | 你們要謹慎，防備法利賽人和撒都該人的酵。 | Beware of the leaven of the Pharisees and Sadducees. |
 | E60 | 18:12 | 一個人若有一百隻羊，一隻走迷了路 | If a man has a hundred sheep and one of them goes astray |
 | E61 | 19:14 | 讓小孩子到我這裡來，不要禁止他們 | Let the little children come to Me, and do not hinder them! |

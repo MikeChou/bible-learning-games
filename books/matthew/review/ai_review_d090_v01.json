@@ -1,0 +1,334 @@
+{
+ "reviewer": "independent-agent",
+ "model": "Claude Opus 5.5 (claude-opus-5-5)",
+ "kb_version": "1.0+en+d090",
+ "reviewed": "2026-12-11",
+ "prompt_file": "books/matthew/review/ai_review_d090_v01_prompt.md",
+ "summary": "12 筆新增經文定位題的答案章數、中英片段出處與事件範圍全部正確，片段切點大致自然；說明經用原文核對沒有會誤導玩家的事實錯誤，但 E61 用詞（祝福、攔阻）與 19:13 不完全相符、E59 英文 tax collectors 易被誤解為稅吏、E55 稱整章都是差遣教導略不精確。辨識度方面主要問題是 E57 英文片段只有代名詞 it（英文模式不易辨識），E60、E61 宜加說明提醒同書他章的易混淆內容（12:11；18:2–5）。22 組排序的順序全部正確，同段兩組卡片完全不重複，卡片數符合規則（S1 為 4 張，S2、S3、S4、S7 為 3 張，S5、S6 為 5 張）；ORD-S5-2 兩次分餅的卡片過於相似，ORD-01 與 ORD-07 共用兩張卡（程式抽法，記錄）。tr_diff：E30、E33、E39 加 † 均可接受（E33 程度較輕）。E39 與 B 類 E59 性質相同（皆為錢幣／計量單位的譯法，且中英並列時都會看到不同數字），建議統一標準：或 E59 加 †，或以說明解釋錢幣。B 類 E32、V04、V11、V12 判為不加，我同意。「一致」類中 E05（英文片段多出伯利恆一帶的男孩，中文片段未含）、E02（英文含不要怕，中文片段未含）、E04（英文多出起身一語）實為片段範圍略不同，宜改列 C 類，但都不需加 †；未發現其他漏標。",
+ "items": [
+  {
+   "id": "LOC-E52",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆取自 5:39 後半，在事件範圍 5:38–42 內，指同一教導；answer_chapter 5 正確。切點自然。本書無易混淆字句（平行記載在路加 6:29，不影響本書作答）。無說明亦可。中英內容一致。",
+   "evidence": "5:39; 5:38–42",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E53",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆為 6:24 開頭句，在範圍內、同一意思；answer_chapter 6 正確。切點自然。登山寶訓第 5～7 章之間需靠熟悉度分辨，屬 difficulty 2 合理範圍；路加 16:13 有平行記載，不影響。中英一致。",
+   "evidence": "6:24",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E54",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆取自 7:5，在範圍 7:1–5 內；answer_chapter 7 正確。7:3–4 同章亦提樑木，不造成跨章混淆。切點自然。中英一致。",
+   "evidence": "7:5; 7:3–4",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E55",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "片段與答案正確（10:16，中英同義，切點自然；英文去掉句首感嘆詞後仍通順）。說明稱整章（第10章）都是差遣的教導，略不精確：10:1–4 是授權與列出十二使徒名單，吩咐的教導從 10:5 開始，到 11:1 才結束。另路加 10:3 在差遣七十人時有相近說法，熟悉其他福音書的玩家可能混淆。",
+   "evidence": "10:1–5; 10:16; 11:1",
+   "suggestion": "中文說明可改為「差遣十二使徒時的吩咐；第10章從第5節起都是這次差遣的教導（10:5–42）。」英文相應改為 Part of Jesus’ instructions when He sent out the Twelve; His charge to them runs from 10:5 through 10:42. 可視需要再加一句提醒：路加福音另有差遣七十人的類似記載。"
+  },
+  {
+   "id": "LOC-E56",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆為 11:21 開頭的兩句禍哉，在範圍 11:20–24 內；answer_chapter 11 正確。說明事實（在這些城行過許多異能、仍不悔改，11:20）經核對正確，中英意思一致、英文自然。城名本身即強線索；路加 10:13 有平行，不影響本書作答。",
+   "evidence": "11:20–21",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E57",
+   "verdict": "flag",
+   "severity": "medium",
+   "clue_sufficient": false,
+   "issue": "中文片段（12:13）含「手」字，能辨識；但英文片段只有代名詞 it，未出現 hand，在「英」模式下只看片段無法確定是醫治枯乾的手，且 15:31 英文同樣有 restored 一字描述殘疾得醫治，易混淆。answer_chapter 12 正確；說明（12:14 法利賽人商議除滅耶穌）核對正確，中英一致、英文自然。",
+   "evidence": "12:10; 12:13; 12:14; 15:31",
+   "suggestion": "英文片段起點往前移，讓片段包含 12:13 中耶穌吩咐那人伸手的子句（含 hand 一字），在 fragment_rules 字數限制內調整；或在 note／note_en 補一句指出這是會堂裡那隻枯乾的手（12:10）。"
+  },
+  {
+   "id": "LOC-E58",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆取自 16:6 耶穌的警告，在範圍 16:5–12 內；answer_chapter 16 正確（16:11 同章重述，不影響）。說明經核對：門徒先以為與沒帶餅有關（16:7），後明白是指教訓（16:12），正確；「注意」提醒 13:33 為天國像麵酵的比喻，出處正確、提醒恰當。中英意思一致，英文自然。",
+   "evidence": "16:5–12; 13:33",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E59",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "片段與答案正確（17:27，中英同一動作，魚口中得錢獨特，辨識度足）。英文以小寫 and 開頭、含兩句，可接受。三點小問題：(1) 中文說明「耶穌就吩咐彼得去釣魚」略過 17:25–26 耶穌先與彼得談君王向誰收稅的對話；(2) 英文說明 The tax collectors 在英文讀者心中多指稅吏（publicans，如 9:9–10 馬太），而 17:24 是收丁稅（two-drachma，殿稅）的人，易誤解；(3) 錢幣：和合本作一塊錢、BSB 作 four-drachma coin，與 17:24 的半塊錢／two drachmas 成比例，判為同一錢幣、意思相同，我同意不屬譯本內容差異；但在中英並列模式中玩家會看到「一」與「四」兩個數字，表面差異與已加 † 的 E39 同類，處理標準宜一致。",
+   "evidence": "17:24–27; 9:9–10; 25:20",
+   "suggestion": "中文說明改為「收丁稅的人先來問彼得（17:24）；耶穌和彼得談過君王向誰收稅之後（17:25–26），才吩咐他去釣魚。」英文改為 The collectors of the temple tax first approached Peter (17:24); after talking with Peter about whom kings tax (17:25–26), Jesus told him to go fishing. 錢幣差異可在說明補一句「這枚錢正好付兩個人的丁稅」（英文 The coin was enough to pay the tax for two people.），不必加 †；若要與 E39 標準一致，則改加 tr_diff。"
+  },
+  {
+   "id": "LOC-E60",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": true,
+   "issue": "中英片段皆為 18:12 前半，在範圍 18:10–14 內；answer_chapter 18 正確，切點自然、中英一致。辨識度：迷羊比喻在路加 15:4 更為人熟知，且本書 12:11（安息日羊掉在坑裡）、10:6 與 15:24（差往迷失的以色列人）都有「羊」的字句，熟悉度不足的玩家可能選錯章；目前無說明。",
+   "evidence": "18:10–14; 12:11; 10:6; 15:24",
+   "suggestion": "加說明：中文例「在馬太福音，這個比喻屬於第18章論『這小子』的教導（18:10、18:14）。注意：第12章另有安息日救起掉進坑裡的羊的話（12:11）。」英文相應：In Matthew this parable belongs to the chapter 18 teaching about the little ones (18:10, 18:14). Careful: chapter 12 has a different saying about pulling a sheep out of a pit on a Sabbath day (12:11)."
+  },
+  {
+   "id": "LOC-E61",
+   "verdict": "flag",
+   "severity": "medium",
+   "clue_sufficient": true,
+   "issue": "片段與答案正確（19:14，中英同句，切點自然）。說明不精確：19:13 記載的是請耶穌按手禱告，「祝福」不是本節用詞（較接近馬可的平行記載）；門徒是責備帶孩子來的人，說明寫成出面攔阻也略有出入。另 18:2–5（耶穌讓一個孩童站在門徒中間、教導要像孩童一樣謙卑）是同書相鄰一章的易混淆內容，說明未提醒。",
+   "evidence": "19:13–15; 18:2–5",
+   "suggestion": "中文說明改為「有人帶小孩子來，請耶穌按手在孩子身上並禱告，門徒卻責備帶孩子來的人（19:13）。注意：第18章另有耶穌讓一個孩童站在門徒中間的教導（18:2–5）。」英文改為 People brought little children so that Jesus would lay hands on the children and pray for them, but the disciples scolded those who brought them (19:13). Careful: in chapter 18 Jesus has a child stand among the disciples as an example (18:2–5)."
+  },
+  {
+   "id": "LOC-E62",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆取自 23:37 母雞的比喻，在範圍 23:37–39 內；answer_chapter 23 正確，英文以小寫 as 開頭可接受。說明（第23章連番責備假冒為善、以哀歎作結）經核對正確，中英一致、英文自然。路加 13:34 有平行記載且位置較早，但 difficulty 3 已反映此難度，說明已點出第23章脈絡。",
+   "evidence": "23:13–39; 23:37",
+   "suggestion": ""
+  },
+  {
+   "id": "LOC-E63",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": true,
+   "issue": "中英片段皆取自 24:2 後半，在範圍 24:1–2 內；answer_chapter 24 正確，切點自然。說明（門徒在 24:3 問何時有這些事，其後講論延續到第25章）經核對正確，中英一致；英文用現在式敘述可接受。26:61、27:40 拆毀聖殿的指控用語不同，不易混淆。",
+   "evidence": "24:1–3; 26:61; 27:40",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-01",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 1:2→5:39→11:21→14:11→28:19 正確，中英卡片同節同事。卡片各自可辨識，無過度相似。與 ORD-07 重複兩張卡（記錄於 ORD-07）。",
+   "evidence": "1:2; 5:39; 11:21; 14:11; 28:19",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-02",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 8:27→13:3→15:38→22:37→26:26 正確，中英同事件；卡片可辨識。",
+   "evidence": "8:27; 13:3; 15:38; 22:37; 26:26",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-03",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 2:16→7:25→8:2→11:3→21:13 正確，中英同事件；7:25 與 8:2 相鄰但分屬不同章與不同事件，可辨識。",
+   "evidence": "2:16; 7:25; 8:2; 11:3; 21:13",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-04",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 4:19→6:24→10:16→17:27→28:6 正確。E09 中文取 4:19、英文取 4:18，屬已知 C 類（同一事件，不影響排序）。E59 英文卡以小寫 and 開頭，可接受。",
+   "evidence": "4:18–19; 6:24; 10:16; 17:27; 28:6",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-05",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "順序 3:16→7:5→9:21→12:13→26:36 正確，中英同事件。但 E57 英文卡只有代名詞 it、沒有 hand，在英文模式單獨看難以辨識是哪件醫治（見 LOC-E57）。",
+   "evidence": "12:13; 15:31",
+   "suggestion": "隨 LOC-E57 一併調整英文片段。"
+  },
+  {
+   "id": "ORD-06",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 4:2→5:4→13:31→25:1→27:35 正確。E38 中文取 25:1、英文取 25:3，屬已知 C 類，同一比喻，不影響排序。",
+   "evidence": "4:2; 5:4; 13:31; 25:1–3; 27:35",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-07",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "順序 3:3→5:39→11:21→14:26→27:5 正確。與 ORD-01 有兩張相同卡片（E52 5:39、E56 11:21），且在兩組中相對位置相同，玩家做過一組後另一組的辨識負擔降低；屬程式亂數抽法，只作記錄。",
+   "evidence": "5:39; 11:21",
+   "suggestion": "可考慮在抽組程式加入「全書組之間同一事件最多出現一次」或「兩組最多共用一張」的限制後重抽。"
+  },
+  {
+   "id": "ORD-08",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "順序 6:10→9:9→16:6→25:20→27:24 正確。E39 卡帶 tr_diff；E47 中英取同節不同句（已知 C 類）。卡片可辨識。",
+   "evidence": "6:10; 9:9; 16:6; 25:20; 27:24",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S1-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "4 張（第1–4章各一）符合規則，順序 1:2→2:2→3:3→4:2 正確；與 S1-2 無重複。",
+   "evidence": "1:2; 2:2; 3:3; 4:2",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S1-2",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "4 張符合規則，順序 1:20→2:14→3:16→4:18–19 正確；與 S1-1 無重複；E09 中英取不同節屬已知 C 類。",
+   "evidence": "1:20; 2:14; 3:16; 4:18–19",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S2-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 5:4→6:10→7:5 正確；與 S2-2 無重複，卡片各自可辨識。",
+   "evidence": "5:4; 6:10; 7:5",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S2-2",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 5:39→6:24→7:25 正確；與 S2-1 無重複。",
+   "evidence": "5:39; 6:24; 7:25",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S3-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 8:2→9:9→10:1 正確；與 S3-2 無重複。",
+   "evidence": "8:2; 9:9; 10:1",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S3-2",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 8:6→9:21→10:16 正確；與 S3-1 無重複。",
+   "evidence": "8:6; 9:21; 10:16",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S4-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 11:3→12:1→13:3 正確；與 S4-2 無重複。",
+   "evidence": "11:3; 12:1; 13:3",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S4-2",
+   "verdict": "flag",
+   "severity": "low",
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 11:21→12:13→13:31 正確，與 S4-1 無重複。E57 英文卡只有代名詞 it，英文模式單獨看辨識度弱（見 LOC-E57）。",
+   "evidence": "11:21; 12:13; 13:31",
+   "suggestion": "隨 LOC-E57 一併調整英文片段。"
+  },
+  {
+   "id": "ORD-S5-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "5 張，順序 14:11→15:22→16:6→17:2→18:12 正確；與 S5-2 無重複，卡片各自可辨識。",
+   "evidence": "14:11; 15:22; 16:6; 17:2; 18:12",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S5-2",
+   "verdict": "flag",
+   "severity": "medium",
+   "clue_sufficient": null,
+   "issue": "5 張，順序 14:21→15:38→16:16→17:27→18:22 正確，與 S5-1 無重複。但 E24（14:21）與 E27（15:38）兩張卡片句型幾乎相同，中英文都只差人數與一個副詞，是全題庫最相似的一對；排序時只能靠記得五千在前、四千在後，否則等於二選一，且兩卡並排易被誤認為重複。",
+   "evidence": "14:21; 15:38",
+   "suggestion": "若排序組允許換卡，S5-2 的第14章或第15章改用其他事件（例如把 E24 換成 E25 14:26，S5-1 相應調整），讓兩次分餅不在同一組；若保留，可在排序結果的說明中點出五千人在第14章、四千人在第15章。"
+  },
+  {
+   "id": "ORD-S6-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "5 張，順序 19:14→20:2→21:8→22:21→23:24 正確；與 S6-2 無重複；E33 帶 tr_diff。第19–25章共 7 章取 5 張，符合 section_cards。",
+   "evidence": "19:14; 20:2; 21:8; 22:21; 23:24",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S6-2",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "5 張，順序 19:22→22:37→23:37→24:2→25:1 正確；與 S6-1 無重複。E62（23:37）與 E63（24:2）為相鄰段落，但分屬兩章、內容不同，可排序。E38 中英取不同節屬已知 C 類。",
+   "evidence": "19:22; 22:37; 23:37; 24:2; 25:1–3",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S7-1",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 26:7→27:5→28:6 正確；與 S7-2 無重複。",
+   "evidence": "26:7; 27:5; 28:6",
+   "suggestion": ""
+  },
+  {
+   "id": "ORD-S7-2",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "3 張符合規則，順序 26:15→27:24→28:19 正確；與 S7-1 無重複；E47 中英取同節不同句屬已知 C 類。",
+   "evidence": "26:15; 27:24; 28:19",
+   "suggestion": ""
+  },
+  {
+   "id": "TRDIFF-E33",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "中英片段同為 21:8 開頭、範圍相同；和合本作眾人中的大多數，BSB 作一大群人，一指比例、一指規模，是同一原文的不同理解，內容確有差異，加 † 可接受。屬程度較輕的差異，關於頁說明宜寫成「譯法不同」而非「人數不同」。",
+   "evidence": "21:8",
+   "suggestion": ""
+  },
+  {
+   "id": "TRDIFF-E39",
+   "verdict": "pass",
+   "severity": null,
+   "clue_sufficient": null,
+   "issue": "中英片段同取 25:20 中僕人對主人說的那句，範圍相同；和合本以「千」表示他連得的單位，BSB 直接作 talents，中英並列時玩家看到的數字相差很大（五千對五），加 † 合理。嚴格說這是計量單位的譯法而非經文內容不同，與 E59（一塊錢對 four-drachma）性質相近，標準宜一致（見 LOC-E59）。",
+   "evidence": "25:15–20",
+   "suggestion": ""
+  }
+ ]
+}

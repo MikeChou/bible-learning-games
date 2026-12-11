@@ -1,0 +1,17 @@
+{
+ "review": "books/matthew/review/ai_review_d090_v01.json",
+ "handled": "2026-12-11",
+ "by": "已上線書卷線 Y 對話（S20261211-01）",
+ "items": [
+  {"id": "LOC-E57", "severity": "medium", "action": "改：英文片段起點前移，含耶穌吩咐伸手的子句（12:13 子句 1–3）"},
+  {"id": "ORD-05", "severity": "low", "action": "隨 LOC-E57 一併解決"},
+  {"id": "ORD-S4-2", "severity": "low", "action": "隨 LOC-E57 一併解決"},
+  {"id": "LOC-E61", "severity": "medium", "action": "改：中英說明依 19:13 改寫（按手禱告、門徒責備），加注意 18:2–5"},
+  {"id": "ORD-S5-2", "severity": "medium", "action": "待使用者決定（卷Q7）：五千人、四千人兩張卡同組；generate.py 依章節自動選事件，本線不能改引擎"},
+  {"id": "LOC-E55", "severity": "low", "action": "改：說明改為先列名單（10:2–4）、10:5 起為差遣教導"},
+  {"id": "LOC-E59", "severity": "low", "action": "改：中文說明補 17:25–26 的對話；英文改 collectors of the temple tax。錢幣名稱差異維持不加 †（E39 為數量不同，標準不同）"},
+  {"id": "LOC-E60", "severity": "low", "action": "改：加中英說明，注意 12:11 的羊"},
+  {"id": "ORD-07", "severity": "low", "action": "只記錄：全書組由程式亂數抽出，與 ORD-01 共用 E52、E56"},
+  {"id": "TRDIFF-E33/E39", "severity": null, "action": "維持 tr_diff；比對表 E02、E04、E05 依建議改列 C 類（不加 †）"}
+ ]
+}
